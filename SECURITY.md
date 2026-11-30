@@ -20,7 +20,7 @@ We will reply as soon as we can and credit you in the fix, unless you prefer to 
 
 ## Scope
 
-In scope: the backend API, the input sanitizer and taint tracker (SC1), the OPA policies, the data pipeline scripts and the attack simulator.
+In scope: the backend API, the agent swarm and its tools, the input sanitizer and taint tracker (SC1), the OPA policies (SC2), the memory poisoning guard (SC3), the background methods N1 to N5, the website and dashboard, the data pipeline scripts and the Red-Team Lab.
 
 Findings that bypass the agent defences, such as a prompt injection that gets past SC1 or a tool call that gets past the OPA policies, are especially welcome because they help the research.
 

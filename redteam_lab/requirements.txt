@@ -1,0 +1,7 @@
+# The stress-test view runs the backend guardrails in-process, so the lab also needs the backend packages.
+-r ../backend/requirements.txt
+
+streamlit>=1.32.0
+httpx>=0.27.0
+pandas>=2.2.0
+python-dotenv>=1.0.1

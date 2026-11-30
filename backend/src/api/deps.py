@@ -4,9 +4,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 import redis.asyncio as aioredis
 from qdrant_client import AsyncQdrantClient
 
-from src.knowledge.db import get_db_session
-from src.knowledge.cache import get_redis_client
-from src.knowledge.vector import get_qdrant_client
+from src.storage.postgres_db import get_db_session
+from src.storage.redis_cache import get_redis_client
+from src.storage.qdrant_vector import get_qdrant_client
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
@@ -20,4 +20,3 @@ async def get_redis() -> aioredis.Redis:
 
 async def get_vector_db() -> AsyncQdrantClient:
     return await get_qdrant_client()
-

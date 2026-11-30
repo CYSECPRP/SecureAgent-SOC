@@ -145,3 +145,15 @@ The files in `processed/` and `splits/` are derived from these sources: `process
 - A. D. Kent, "Comprehensive, Multi-Source Cyber-Security Events," Los Alamos National Laboratory, 2015. doi:[10.17021/1179829](https://doi.org/10.17021/1179829)
 - M. Tavallaee, E. Bagheri, W. Lu and A. A. Ghorbani, "A Detailed Analysis of the KDD CUP 99 Data Set," _IEEE Symposium on Computational Intelligence for Security and Defense Applications (CISDA)_, 2009.
 - E. Debenedetti, J. Zhang, M. Balunović, L. Beurer-Kellner, M. Fischer and F. Tramèr, "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents," _NeurIPS Datasets and Benchmarks Track_, 2024.
+
+## 5. Runtime Data
+
+The running backend writes these files itself. They are ignored by Git and must never be committed: the key is a secret and the other two hold live investigation data.
+
+| File | Written by | What it holds |
+| --- | --- | --- |
+| `keys/ed25519_ledger.key` | N4 signer, created on first start | Ed25519 private key that signs ledger entries |
+| `ledger/evidence_ledger.jsonl` | N4 Signed Evidence Ledger | Append-only, hash-chained and signed evidence entries (incident, agent, action, evidence, previous hash, signature) |
+| `lora_feedback.jsonl` | Governance feedback collector | Analyst CONFIRM / OVERRIDE decisions, kept for later fine-tuning of the local LLM |
+
+The paths can be changed with `LEDGER_KEY_PATH`, `EVIDENCE_LEDGER_PATH` and `LORA_FEEDBACK_PATH` in `.env`. In the production stack they live in the `api_state` Docker volume.

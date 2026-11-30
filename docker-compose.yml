@@ -55,7 +55,7 @@ services:
       - "--addr=0.0.0.0:8181"
       - "/policies"
     volumes:
-      - ./backend/src/security/opa_policies:/policies:ro
+      - ./backend/src/security_controls/sc2_opa_policies:/policies:ro
 
 volumes:
   postgres_data:

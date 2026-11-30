@@ -1,4 +1,4 @@
-# API on https://DOMAIN, Red-Team Lab on https://lab.DOMAIN (password protected).
+# Website and API on https://DOMAIN, Red-Team Lab on https://lab.DOMAIN (password protected).
 # Caddy gets and renews the HTTPS certificates automatically.
 
 (security_headers) {
@@ -14,7 +14,20 @@
 	encode zstd gzip
 	import security_headers
 	header X-Frame-Options "DENY"
-	reverse_proxy api:8000
+
+	# API, live feed and API docs go to the backend.
+	@backend path /api/* /ws/* /docs /docs/* /redoc /openapi.json
+	handle @backend {
+		reverse_proxy api:8000
+	}
+
+	# Everything else is the website (a single-page app built into this image).
+	handle {
+		header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
 }
 
 lab.{$DOMAIN} {

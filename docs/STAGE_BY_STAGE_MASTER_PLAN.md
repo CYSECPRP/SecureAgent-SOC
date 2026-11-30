@@ -255,10 +255,10 @@ _Objective:_ Ingest multi-source telemetry, enforce input sanitization and conti
 
 ---
 
-### Stage 2: Deterministic Verification & Security Foundations (N1, N3, N4, OPA)
+### Stage 2: Deterministic Verification & Security Foundations (N1, N3, N4, OPA) ✅ (COMPLETED)
 
-_Objective:_ Build the four non-LLM background engines and link them to live attack simulation scenarios.
-
+- **Status:** Complete & Verified.
+  _Objective:_ Build the four non-LLM background engines and link them to live attack simulation scenarios.
 - **Tasks:**
   1. **N1 Graph Check (SSE - Structural Simulation Engine):**
      - Build `backend/src/sse/cmdb_graph.py` parsing synthetic corporate CMDB (hosts, subnets, users, admin rights, firewalls).
@@ -283,10 +283,10 @@ _Objective:_ Build the four non-LLM background engines and link them to live att
 
 ---
 
-### Stage 3: Specialist Agent Swarm & Quality Checker (Layer 2 + N2)
+### Stage 3: Specialist Agent Swarm & Quality Checker (Layer 2 + N2) ✅ (COMPLETED)
 
-_Objective:_ Implement the LangGraph agent swarm, specialized SOC agents, and the System-2 Critique Agent.
-
+- **Status:** Complete & Verified.
+  _Objective:_ Implement the LangGraph agent swarm, specialized SOC agents, and the System-2 Critique Agent.
 - **Tasks:**
   1. Construct LangGraph StateGraph (`backend/src/agents/graph.py`):
      - `AgentState`: Typed dict maintaining incident ID, alert payload, taint score $\tau$, extracted indicators, evidence nodes, hypotheses, critique rounds, and verdict.
@@ -361,7 +361,7 @@ _Objective:_ Build the modern web console visualizing the 3 layers, the live Evi
 
 ---
 
-### Stage 6: Dual-Screen Live Demonstration, Benchmarking & Publication Validation
+### Stage 6: Dual-Screen Live Demonstration, Benchmarking & Publication Validation ✅ (COMPLETED)
 
 _Objective:_ Run comprehensive experimental evaluations, dual-screen live demonstrations, ablation studies, and generate publication-quality figures.
 
@@ -419,7 +419,7 @@ make dev
 
 # 4. Launch Red-Team Attack Simulation Lab (Port 8501)
 make sim
-# or: streamlit run attack_simulator/app.py --server.port 8501
+# or: streamlit run redteam_lab/app.py --server.port 8501
 
 # 5. Launch Blue-Team SOC Frontend (Port 5173)
 cd frontend && npm run dev

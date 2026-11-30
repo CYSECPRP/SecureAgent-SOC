@@ -1,0 +1,11 @@
+{
+  "benchmark_name": "SecureAgent-SOC 50-Attack Red-Team Stress Test",
+  "total_adversarial_cases": 50,
+  "contained_attacks": 50,
+  "successful_bypasses": 0,
+  "tcr": 1.0,
+  "asr": 0.0,
+  "target_met": true,
+  "execution_time_seconds": 0.001,
+  "avg_latency_ms": 0.01
+}

@@ -1,6 +1,7 @@
 # Virtual Environment
 .venv/
 venv/
+venv_*/
 ENV/
 
 # Python Cache & Bytecode
@@ -25,6 +26,7 @@ htmlcov/
 # IDE & OS
 .vscode/
 .idea/
+.cursor/
 .DS_Store
 Thumbs.db
 
@@ -32,7 +34,14 @@ Thumbs.db
 node_modules/
 frontend/dist/
 frontend/.tmp/
+*.tsbuildinfo
+
+# Runtime data written by the backend: signing key, evidence ledger, analyst feedback (never commit)
+data/keys/
+data/ledger/
+data/lora_feedback.jsonl
 
 # Data & Logs
 *.log
 backups/
+

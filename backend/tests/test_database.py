@@ -3,7 +3,7 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
-from src.models.database import (
+from src.schemas.orm_tables import (
     AlertModel,
     IncidentModel,
     EvidenceNodeModel,
@@ -11,7 +11,7 @@ from src.models.database import (
     AgentMetricModel,
     GeneratedRuleModel,
 )
-from src.models.enums import (
+from src.schemas.enums import (
     AlertSeverity,
     AlertStatus,
     TelemetrySource,

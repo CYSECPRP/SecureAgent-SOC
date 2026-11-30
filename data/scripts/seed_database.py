@@ -27,7 +27,7 @@ BACKEND_DIR = PROJECT_DIR / "backend"
 sys.path.insert(0, str(BACKEND_DIR))
 
 from src.config import settings
-from src.models.database import Base
+from src.schemas.orm_tables import Base
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("seed_db")

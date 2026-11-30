@@ -1,0 +1,8 @@
+# The lab image is built from the repository root; send only the files its Dockerfile copies.
+*
+!redteam_lab/requirements.lock
+!redteam_lab/app.py
+!backend/src
+!evaluation
+**/__pycache__
+**/*.py[cod]

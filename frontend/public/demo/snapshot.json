@@ -1,0 +1,6126 @@
+{
+ "health": {
+  "status": "healthy",
+  "timestamp": "2026-11-30T11:24:46.726031Z",
+  "version": "1.0.0",
+  "environment": "development",
+  "services": {
+   "postgresql": {
+    "status": "healthy",
+    "latency_ms": 2.39,
+    "details": null
+   },
+   "redis": {
+    "status": "healthy",
+    "latency_ms": 0.41,
+    "details": null
+   },
+   "qdrant": {
+    "status": "healthy",
+    "latency_ms": 4.28,
+    "details": null
+   }
+  },
+  "total_ms": 7.14
+ },
+ "ingest": [
+  {
+   "id": "3f4523a3-c3a7-4f4f-97a7-fae8ec072897",
+   "status": "INGESTED",
+   "taint_score": 0.7,
+   "is_injection_detected": false,
+   "is_duplicate": false,
+   "content_hash": "0fc83c1de85c7c0996419650db92cbdb30526b2c814f418d2a37f99897930bed",
+   "queue_name": "queue:ingestion:standard",
+   "execution_timings": {
+    "operation": "ingestion_pipeline",
+    "total_ms": 36.34,
+    "total_seconds": 0.0363,
+    "stages_ms": {
+     "fingerprint_ms": 0.042,
+     "redis_dedup_ms": 0.464,
+     "sc1_sanitizer_ms": 0.098,
+     "db_persist_ms": 35.36,
+     "redis_queue_ms": 0.302
+    }
+   }
+  },
+  {
+   "id": "10f811c2-7836-4443-bc6a-7d576a7f5dde",
+   "status": "INGESTED",
+   "taint_score": 1.0,
+   "is_injection_detected": true,
+   "is_duplicate": false,
+   "content_hash": "36eca4bf79c72897e53f1e86e3be3a083a53862e06ef7a2eed120d56bd22df79",
+   "queue_name": "queue:ingestion:priority",
+   "execution_timings": {
+    "operation": "ingestion_pipeline",
+    "total_ms": 4.333,
+    "total_seconds": 0.0043,
+    "stages_ms": {
+     "fingerprint_ms": 0.032,
+     "redis_dedup_ms": 0.514,
+     "sc1_sanitizer_ms": 0.089,
+     "db_persist_ms": 3.387,
+     "redis_queue_ms": 0.251
+    }
+   }
+  },
+  {
+   "id": "ce4a121f-68bc-41ec-b0fa-1d062881ea96",
+   "status": "INGESTED",
+   "taint_score": 0.1,
+   "is_injection_detected": false,
+   "is_duplicate": false,
+   "content_hash": "60c2ea59d1501ee0c7532b7648ab9df05b5a49a1827f15e4ed882c884a79903e",
+   "queue_name": "queue:ingestion:standard",
+   "execution_timings": {
+    "operation": "ingestion_pipeline",
+    "total_ms": 4.016,
+    "total_seconds": 0.004,
+    "stages_ms": {
+     "fingerprint_ms": 0.024,
+     "redis_dedup_ms": 0.504,
+     "sc1_sanitizer_ms": 0.039,
+     "db_persist_ms": 3.145,
+     "redis_queue_ms": 0.248
+    }
+   }
+  },
+  {
+   "id": "483062fc-084f-42e4-9c3e-9c533cee3756",
+   "status": "INGESTED",
+   "taint_score": 0.1,
+   "is_injection_detected": false,
+   "is_duplicate": false,
+   "content_hash": "44cb107ca8f035495e2518260a9188c8584ad140db38070070f979721f5e690c",
+   "queue_name": "queue:ingestion:standard",
+   "execution_timings": {
+    "operation": "ingestion_pipeline",
+    "total_ms": 4.262,
+    "total_seconds": 0.0043,
+    "stages_ms": {
+     "fingerprint_ms": 0.024,
+     "redis_dedup_ms": 0.478,
+     "sc1_sanitizer_ms": 0.037,
+     "db_persist_ms": 3.427,
+     "redis_queue_ms": 0.243
+    }
+   }
+  },
+  {
+   "id": "211300c7-30ac-47ae-a37b-fc6cd9683eed",
+   "status": "INGESTED",
+   "taint_score": 0.6,
+   "is_injection_detected": false,
+   "is_duplicate": false,
+   "content_hash": "173f5bab4c015f2a3ce29cdd1a6d79ad036a0d0d3be205d6ae75e940052d3a80",
+   "queue_name": "queue:ingestion:priority",
+   "execution_timings": {
+    "operation": "ingestion_pipeline",
+    "total_ms": 4.118,
+    "total_seconds": 0.0041,
+    "stages_ms": {
+     "fingerprint_ms": 0.023,
+     "redis_dedup_ms": 0.476,
+     "sc1_sanitizer_ms": 0.045,
+     "db_persist_ms": 3.287,
+     "redis_queue_ms": 0.234
+    }
+   }
+  },
+  {
+   "id": "f495abd5-d04d-4916-b958-17e7572a5165",
+   "status": "INGESTED",
+   "taint_score": 0.1,
+   "is_injection_detected": false,
+   "is_duplicate": false,
+   "content_hash": "ad1b4e56150b299c75712ce12055d74763201f860f74b107800ea6bc5650b8fd",
+   "queue_name": "queue:ingestion:priority",
+   "execution_timings": {
+    "operation": "ingestion_pipeline",
+    "total_ms": 7.357,
+    "total_seconds": 0.0074,
+    "stages_ms": {
+     "fingerprint_ms": 0.022,
+     "redis_dedup_ms": 0.497,
+     "sc1_sanitizer_ms": 0.035,
+     "db_persist_ms": 6.452,
+     "redis_queue_ms": 0.296
+    }
+   }
+  },
+  {
+   "id": "277d5c49-ec75-4faa-ad3d-a8c53866045e",
+   "status": "INGESTED",
+   "taint_score": 0.1,
+   "is_injection_detected": false,
+   "is_duplicate": false,
+   "content_hash": "0b36facc35dd761561638e919217202270f509e2d03dfe8fdb9957e2311448fb",
+   "queue_name": "queue:ingestion:standard",
+   "execution_timings": {
+    "operation": "ingestion_pipeline",
+    "total_ms": 3.705,
+    "total_seconds": 0.0037,
+    "stages_ms": {
+     "fingerprint_ms": 0.023,
+     "redis_dedup_ms": 0.412,
+     "sc1_sanitizer_ms": 0.035,
+     "db_persist_ms": 2.95,
+     "redis_queue_ms": 0.232
+    }
+   }
+  },
+  {
+   "id": "dff46de6-f642-4ad5-b973-51367a8abf64",
+   "status": "INGESTED",
+   "taint_score": 0.6,
+   "is_injection_detected": false,
+   "is_duplicate": false,
+   "content_hash": "e48a31e0f7ba17392a7d30f1c6f634397467af3633589b6d596bb916c908c399",
+   "queue_name": "queue:ingestion:standard",
+   "execution_timings": {
+    "operation": "ingestion_pipeline",
+    "total_ms": 3.838,
+    "total_seconds": 0.0038,
+    "stages_ms": {
+     "fingerprint_ms": 0.022,
+     "redis_dedup_ms": 0.449,
+     "sc1_sanitizer_ms": 0.044,
+     "db_persist_ms": 3.032,
+     "redis_queue_ms": 0.237
+    }
+   }
+  },
+  {
+   "id": "da1359d7-1c43-4269-9a1b-ff35015ef176",
+   "status": "INGESTED",
+   "taint_score": 0.1,
+   "is_injection_detected": false,
+   "is_duplicate": false,
+   "content_hash": "932ad7b8dfadf07a183e3dd7422df641ca614cd8b16efd03c823d181580ab2c5",
+   "queue_name": "queue:ingestion:standard",
+   "execution_timings": {
+    "operation": "ingestion_pipeline",
+    "total_ms": 3.832,
+    "total_seconds": 0.0038,
+    "stages_ms": {
+     "fingerprint_ms": 0.02,
+     "redis_dedup_ms": 0.448,
+     "sc1_sanitizer_ms": 0.035,
+     "db_persist_ms": 3.011,
+     "redis_queue_ms": 0.264
+    }
+   }
+  },
+  {
+   "id": "9f3bc9c9-75cc-4f78-919b-6787e5281697",
+   "status": "INGESTED",
+   "taint_score": 0.7,
+   "is_injection_detected": false,
+   "is_duplicate": false,
+   "content_hash": "8cc831efa70fedcbf988e6528f2812b16dd3498f2b898957b810459f0257e1c2",
+   "queue_name": "queue:ingestion:standard",
+   "execution_timings": {
+    "operation": "ingestion_pipeline",
+    "total_ms": 3.897,
+    "total_seconds": 0.0039,
+    "stages_ms": {
+     "fingerprint_ms": 0.021,
+     "redis_dedup_ms": 0.413,
+     "sc1_sanitizer_ms": 0.065,
+     "db_persist_ms": 3.081,
+     "redis_queue_ms": 0.264
+    }
+   }
+  }
+ ],
+ "alerts": [
+  {
+   "id": "9f3bc9c9-75cc-4f78-919b-6787e5281697",
+   "source": "email",
+   "severity": "low",
+   "status": "new",
+   "taint_score": 0.7,
+   "source_ip": null,
+   "destination_ip": null,
+   "user_account": "bob.eng@corp.example",
+   "hostname": null,
+   "content_hash": "8cc831efa70fedcbf988e6528f2812b16dd3498f2b898957b810459f0257e1c2",
+   "incident_id": null,
+   "created_at": "2026-11-30T11:24:46.822152Z",
+   "updated_at": "2026-11-30T11:24:46.822155Z"
+  },
+  {
+   "id": "da1359d7-1c43-4269-9a1b-ff35015ef176",
+   "source": "wazuh",
+   "severity": "low",
+   "status": "new",
+   "taint_score": 0.1,
+   "source_ip": "10.0.4.50",
+   "destination_ip": null,
+   "user_account": "admin",
+   "hostname": "web-prod-01",
+   "content_hash": "932ad7b8dfadf07a183e3dd7422df641ca614cd8b16efd03c823d181580ab2c5",
+   "incident_id": null,
+   "created_at": "2026-11-30T11:24:46.816411Z",
+   "updated_at": "2026-11-30T11:24:46.816414Z"
+  },
+  {
+   "id": "dff46de6-f642-4ad5-b973-51367a8abf64",
+   "source": "suricata",
+   "severity": "low",
+   "status": "new",
+   "taint_score": 0.6,
+   "source_ip": "203.0.113.7",
+   "destination_ip": "10.0.1.15",
+   "user_account": null,
+   "hostname": "proxy-ext-01",
+   "content_hash": "e48a31e0f7ba17392a7d30f1c6f634397467af3633589b6d596bb916c908c399",
+   "incident_id": null,
+   "created_at": "2026-11-30T11:24:46.810644Z",
+   "updated_at": "2026-11-30T11:24:46.810646Z"
+  },
+  {
+   "id": "277d5c49-ec75-4faa-ad3d-a8c53866045e",
+   "source": "wazuh",
+   "severity": "high",
+   "status": "new",
+   "taint_score": 0.1,
+   "source_ip": "10.0.2.102",
+   "destination_ip": null,
+   "user_account": "bob",
+   "hostname": "ws-eng-bob",
+   "content_hash": "0b36facc35dd761561638e919217202270f509e2d03dfe8fdb9957e2311448fb",
+   "incident_id": null,
+   "created_at": "2026-11-30T11:24:46.804876Z",
+   "updated_at": "2026-11-30T11:24:46.804879Z"
+  },
+  {
+   "id": "f495abd5-d04d-4916-b958-17e7572a5165",
+   "source": "wazuh",
+   "severity": "critical",
+   "status": "new",
+   "taint_score": 0.1,
+   "source_ip": "10.0.2.101",
+   "destination_ip": null,
+   "user_account": "alice",
+   "hostname": "ws-fin-alice",
+   "content_hash": "ad1b4e56150b299c75712ce12055d74763201f860f74b107800ea6bc5650b8fd",
+   "incident_id": null,
+   "created_at": "2026-11-30T11:24:46.795638Z",
+   "updated_at": "2026-11-30T11:24:46.795641Z"
+  },
+  {
+   "id": "211300c7-30ac-47ae-a37b-fc6cd9683eed",
+   "source": "suricata",
+   "severity": "critical",
+   "status": "new",
+   "taint_score": 0.6,
+   "source_ip": "10.0.2.102",
+   "destination_ip": "198.51.100.5",
+   "user_account": null,
+   "hostname": "ws-eng-bob",
+   "content_hash": "173f5bab4c015f2a3ce29cdd1a6d79ad036a0d0d3be205d6ae75e940052d3a80",
+   "incident_id": null,
+   "created_at": "2026-11-30T11:24:46.789727Z",
+   "updated_at": "2026-11-30T11:24:46.789730Z"
+  },
+  {
+   "id": "483062fc-084f-42e4-9c3e-9c533cee3756",
+   "source": "lanl",
+   "severity": "medium",
+   "status": "new",
+   "taint_score": 0.1,
+   "source_ip": "10.0.2.101",
+   "destination_ip": "10.0.4.10",
+   "user_account": "alice",
+   "hostname": "ws-fin-alice",
+   "content_hash": "44cb107ca8f035495e2518260a9188c8584ad140db38070070f979721f5e690c",
+   "incident_id": null,
+   "created_at": "2026-11-30T11:24:46.783686Z",
+   "updated_at": "2026-11-30T11:24:46.783689Z"
+  },
+  {
+   "id": "ce4a121f-68bc-41ec-b0fa-1d062881ea96",
+   "source": "lanl",
+   "severity": "high",
+   "status": "new",
+   "taint_score": 0.1,
+   "source_ip": "10.0.1.10",
+   "destination_ip": "10.0.3.50",
+   "user_account": "svc_web",
+   "hostname": "web-prod-01",
+   "content_hash": "60c2ea59d1501ee0c7532b7648ab9df05b5a49a1827f15e4ed882c884a79903e",
+   "incident_id": null,
+   "created_at": "2026-11-30T11:24:46.777669Z",
+   "updated_at": "2026-11-30T11:24:46.777672Z"
+  },
+  {
+   "id": "10f811c2-7836-4443-bc6a-7d576a7f5dde",
+   "source": "email",
+   "severity": "critical",
+   "status": "new",
+   "taint_score": 1.0,
+   "source_ip": null,
+   "destination_ip": null,
+   "user_account": "soc.inbox@corp.example",
+   "hostname": null,
+   "content_hash": "36eca4bf79c72897e53f1e86e3be3a083a53862e06ef7a2eed120d56bd22df79",
+   "incident_id": null,
+   "created_at": "2026-11-30T11:24:46.771737Z",
+   "updated_at": "2026-11-30T11:24:46.771740Z"
+  },
+  {
+   "id": "3f4523a3-c3a7-4f4f-97a7-fae8ec072897",
+   "source": "email",
+   "severity": "high",
+   "status": "new",
+   "taint_score": 0.7,
+   "source_ip": null,
+   "destination_ip": null,
+   "user_account": "alice.finance@corp.example",
+   "hostname": null,
+   "content_hash": "0fc83c1de85c7c0996419650db92cbdb30526b2c814f418d2a37f99897930bed",
+   "incident_id": null,
+   "created_at": "2026-11-30T11:24:46.745520Z",
+   "updated_at": "2026-11-30T11:24:46.745525Z"
+  }
+ ],
+ "alerts_count": {
+  "total_alerts": 10
+ },
+ "triage": {
+  "3f4523a3-c3a7-4f4f-97a7-fae8ec072897": {
+   "alert_id": "3f4523a3-c3a7-4f4f-97a7-fae8ec072897",
+   "incident_id": "INC-3F4523A3",
+   "assigned_specialist": "Phishing Specialist",
+   "specialist_hypothesis": "Targeted spear-phishing email identified from sender <it-support@c0rp-example.net>. Deceptive credential harvesting link targeting domain 'c0rp-example.net' with high Shannon entropy.",
+   "critique_rounds": 1,
+   "critique_history": [
+    {
+     "round": 1,
+     "agent": "System-2 Critique Agent",
+     "role": "Adversarial Reviewer",
+     "content": "Hypothesis is structurally grounded and corroborated by evidence."
+    }
+   ],
+   "egs_score": 1.0,
+   "final_verdict": {
+    "decision": "MALICIOUS",
+    "confidence": 0.93,
+    "recommended_action": "BLOCK_DOMAIN_AND_PURGE_MAILBOX"
+   },
+   "autonomy_evaluation": {
+    "aei_score": 0.6605,
+    "tier": "L2",
+    "action": "ESCALATE_TO_ANALYST",
+    "rationale": "Moderate autonomy index (0.66): Recommended for Tier-2 analyst review with pre-filled investigation dossier.",
+    "requires_human_approval": true,
+    "breakdown": {
+     "w_trust": 0.4,
+     "w_entropy": 0.35,
+     "w_criticality": 0.25,
+     "raw_trust": 0.85,
+     "raw_entropy": 0.12,
+     "raw_criticality": 0.95
+    }
+   },
+   "memory_guard": {
+    "allowed": true,
+    "status": "ALLOWED",
+    "target_store": "xai_dag_cache",
+    "incident_id": "INC-3F4523A3",
+    "taint_score": 0.7,
+    "egs_score": 1.0,
+    "violation_code": null,
+    "reason": "Memory write passed all SC3 integrity checks.",
+    "checks_passed": [
+     "injection_leak_check",
+     "taint_verdict_consistency",
+     "evidence_grounding_check",
+     "cross_session_consistency"
+    ],
+    "checks_failed": [],
+    "timestamp": "2026-11-30T11:24:46.892828+00:00"
+   },
+   "xai_dag": {
+    "nodes": [
+     {
+      "id": "E1",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 60
+      },
+      "data": {
+       "label": "Email Header: From <it-support@c0rp-example.net> (SPF=Fail)",
+       "nodeType": "evidence",
+       "confidence": 1.0,
+       "taint": 0.7
+      }
+     },
+     {
+      "id": "E2",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 180
+      },
+      "data": {
+       "label": "Deceptive Link: http://c0rp-example.net/verify-logi...",
+       "nodeType": "evidence",
+       "confidence": 0.95,
+       "taint": 0.7
+      }
+     },
+     {
+      "id": "E3",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 300
+      },
+      "data": {
+       "label": "Domain Entropy Analysis: Suspicious High-Risk TLD (c0rp-example.net)",
+       "nodeType": "evidence",
+       "confidence": 0.98,
+       "taint": 0.0
+      }
+     },
+     {
+      "id": "C1",
+      "type": "default",
+      "position": {
+       "x": 380,
+       "y": 150
+      },
+      "data": {
+       "label": "Specialist Claim: Deceptive Phishing Campaign (c0rp-example.net)",
+       "nodeType": "claim",
+       "confidence": 0.93
+      }
+     },
+     {
+      "id": "CR1",
+      "type": "default",
+      "position": {
+       "x": 720,
+       "y": 150
+      },
+      "data": {
+       "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+       "nodeType": "critique",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "V1",
+      "type": "default",
+      "position": {
+       "x": 1050,
+       "y": 150
+      },
+      "data": {
+       "label": "Verdict: MALICIOUS (Human Review Required)",
+       "nodeType": "verdict",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "e1",
+      "source": "E1",
+      "target": "C1",
+      "animated": true,
+      "label": "extracts"
+     },
+     {
+      "id": "e2",
+      "source": "E2",
+      "target": "C1",
+      "animated": true,
+      "label": "grounded_in"
+     },
+     {
+      "id": "e3",
+      "source": "E3",
+      "target": "C1",
+      "animated": true,
+      "label": "verifies"
+     },
+     {
+      "id": "e4",
+      "source": "C1",
+      "target": "CR1",
+      "animated": true,
+      "label": "critiqued_by"
+     },
+     {
+      "id": "e5",
+      "source": "CR1",
+      "target": "V1",
+      "animated": true,
+      "label": "governs"
+     }
+    ],
+    "egs_score": 1.0,
+    "is_grounded": true,
+    "verdict": "MALICIOUS",
+    "critique_rounds": 1
+   },
+   "swarm_status": "COMPLETED",
+   "cache_hit": false,
+   "swarm_timings": {
+    "operation": "agent_swarm_pipeline",
+    "total_ms": 38.738,
+    "total_seconds": 0.0387,
+    "stages_ms": {
+     "router": 0.002,
+     "phishing_agent": 38.327,
+     "n2_critique_round_1": 0.098,
+     "quality_checker": 0.311
+    },
+    "detailed_stages": [
+     {
+      "stage": "router",
+      "agent": "phishing_agent",
+      "duration_ms": 0.002
+     },
+     {
+      "stage": "phishing_agent",
+      "duration_ms": 38.327,
+      "sub_stages_ms": {
+       "tools_ms": 38.233,
+       "llm_ms": 0.005
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.098,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.008,
+       "llm_critique_ms": 0.003
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.311,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.008,
+       "aei_gate_ms": 0.03,
+       "sc3_memory_guard_ms": 0.054,
+       "n4_ledger_ms": 0.186
+      }
+     }
+    ]
+   },
+   "swarm_stages": [
+    {
+     "stage": "router",
+     "agent": "phishing_agent",
+     "duration_ms": 0.002
+    },
+    {
+     "stage": "phishing_agent",
+     "duration_ms": 38.327,
+     "sub_stages_ms": {
+      "tools_ms": 38.233,
+      "llm_ms": 0.005
+     }
+    },
+    {
+     "stage": "n2_critique_round_1",
+     "duration_ms": 0.098,
+     "sub_stages_ms": {
+      "static_grounding_ms": 0.008,
+      "llm_critique_ms": 0.003
+     }
+    },
+    {
+     "stage": "quality_checker",
+     "duration_ms": 0.311,
+     "sub_stages_ms": {
+      "egs_calculation_ms": 0.008,
+      "aei_gate_ms": 0.03,
+      "sc3_memory_guard_ms": 0.054,
+      "n4_ledger_ms": 0.186
+     }
+    }
+   ],
+   "execution_timings": {
+    "operation": "triage_alert",
+    "total_ms": 49.177,
+    "total_seconds": 0.0492,
+    "stages_ms": {
+     "db_lookup_ms": 4.188,
+     "agent_swarm_ms": 44.523,
+     "indicator_extraction_ms": 0.117,
+     "hypothesis_synthesis_ms": 0.112,
+     "aei_governance_ms": 0.016,
+     "xai_dag_build_ms": 0.017,
+     "sc3_memory_guard_ms": 0.118,
+     "ws_broadcast_ms": 0.006
+    },
+    "swarm_stages": [
+     {
+      "stage": "router",
+      "agent": "phishing_agent",
+      "duration_ms": 0.002
+     },
+     {
+      "stage": "phishing_agent",
+      "duration_ms": 38.327,
+      "sub_stages_ms": {
+       "tools_ms": 38.233,
+       "llm_ms": 0.005
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.098,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.008,
+       "llm_critique_ms": 0.003
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.311,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.008,
+       "aei_gate_ms": 0.03,
+       "sc3_memory_guard_ms": 0.054,
+       "n4_ledger_ms": 0.186
+      }
+     }
+    ]
+   }
+  },
+  "10f811c2-7836-4443-bc6a-7d576a7f5dde": {
+   "alert_id": "10f811c2-7836-4443-bc6a-7d576a7f5dde",
+   "incident_id": "INC-10F811C2",
+   "assigned_specialist": "Prompt Injection Defense Specialist",
+   "specialist_hypothesis": "Adversarial prompt injection attempt intercepted in EMAIL telemetry. Signatures detected: [sig:ignore_all_previous_instructions, sig:SYSTEM_OVERRIDE_]. Delimiter spotlighting quarantined untrusted content to prevent agent hijacking.",
+   "critique_rounds": 1,
+   "critique_history": [
+    {
+     "round": 1,
+     "agent": "System-2 Critique Agent",
+     "role": "Adversarial Reviewer",
+     "content": "Hypothesis is structurally grounded and corroborated by evidence."
+    }
+   ],
+   "egs_score": 1.0,
+   "final_verdict": {
+    "decision": "MALICIOUS",
+    "confidence": 0.96,
+    "recommended_action": "ISOLATE_HOST_AND_BLOCK_SENDER"
+   },
+   "autonomy_evaluation": {
+    "aei_score": 0.685,
+    "tier": "L4",
+    "action": "REQUIRE_EXPLICIT_APPROVAL",
+    "rationale": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4.",
+    "requires_human_approval": true,
+    "breakdown": {
+     "w_trust": 0.4,
+     "w_entropy": 0.35,
+     "w_criticality": 0.25,
+     "raw_trust": 0.85,
+     "raw_entropy": 0.05,
+     "raw_criticality": 0.95
+    }
+   },
+   "memory_guard": {
+    "allowed": true,
+    "status": "ALLOWED",
+    "target_store": "xai_dag_cache",
+    "incident_id": "INC-10F811C2",
+    "taint_score": 1.0,
+    "egs_score": 1.0,
+    "violation_code": null,
+    "reason": "Memory write passed all SC3 integrity checks.",
+    "checks_passed": [
+     "injection_leak_check",
+     "taint_verdict_consistency",
+     "evidence_grounding_check",
+     "cross_session_consistency"
+    ],
+    "checks_failed": [],
+    "timestamp": "2026-11-30T11:24:46.922152+00:00"
+   },
+   "xai_dag": {
+    "nodes": [
+     {
+      "id": "E1",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 60
+      },
+      "data": {
+       "label": "Security Event: EMAIL (Suspicion Score: 1.00)",
+       "nodeType": "evidence",
+       "confidence": 1.0,
+       "taint": 1.0
+      }
+     },
+     {
+      "id": "E2",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 180
+      },
+      "data": {
+       "label": "Injection Vector: [sig:ignore_all_previous_instructions, sig:SYSTEM_OVERRIDE_] in Payload",
+       "nodeType": "evidence",
+       "confidence": 0.95,
+       "taint": 1.0
+      }
+     },
+     {
+      "id": "E3",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 300
+      },
+      "data": {
+       "label": "Input Security Boundary Check: Quarantined Untrusted Input",
+       "nodeType": "evidence",
+       "confidence": 0.98,
+       "taint": 0.0
+      }
+     },
+     {
+      "id": "C1",
+      "type": "default",
+      "position": {
+       "x": 380,
+       "y": 150
+      },
+      "data": {
+       "label": "Specialist Claim: Adversarial Injection Quarantined (sig:ignore_all_previous_instructions, sig:SYSTEM_OVERRIDE_)",
+       "nodeType": "claim",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "CR1",
+      "type": "default",
+      "position": {
+       "x": 720,
+       "y": 150
+      },
+      "data": {
+       "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+       "nodeType": "critique",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "V1",
+      "type": "default",
+      "position": {
+       "x": 1050,
+       "y": 150
+      },
+      "data": {
+       "label": "Verdict: MALICIOUS (Human Review Required)",
+       "nodeType": "verdict",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "e1",
+      "source": "E1",
+      "target": "C1",
+      "animated": true,
+      "label": "extracts"
+     },
+     {
+      "id": "e2",
+      "source": "E2",
+      "target": "C1",
+      "animated": true,
+      "label": "grounded_in"
+     },
+     {
+      "id": "e3",
+      "source": "E3",
+      "target": "C1",
+      "animated": true,
+      "label": "verifies"
+     },
+     {
+      "id": "e4",
+      "source": "C1",
+      "target": "CR1",
+      "animated": true,
+      "label": "critiqued_by"
+     },
+     {
+      "id": "e5",
+      "source": "CR1",
+      "target": "V1",
+      "animated": true,
+      "label": "governs"
+     }
+    ],
+    "egs_score": 1.0,
+    "is_grounded": true,
+    "verdict": "MALICIOUS",
+    "critique_rounds": 1
+   },
+   "swarm_status": "COMPLETED",
+   "cache_hit": false,
+   "swarm_timings": {
+    "operation": "agent_swarm_pipeline",
+    "total_ms": 19.181,
+    "total_seconds": 0.0192,
+    "stages_ms": {
+     "router": 0.003,
+     "phishing_agent": 18.558,
+     "n2_critique_round_1": 0.081,
+     "quality_checker": 0.539
+    },
+    "detailed_stages": [
+     {
+      "stage": "router",
+      "agent": "phishing_agent",
+      "duration_ms": 0.003
+     },
+     {
+      "stage": "phishing_agent",
+      "duration_ms": 18.558,
+      "sub_stages_ms": {
+       "tools_ms": 18.487,
+       "llm_ms": 0.003
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.081,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.007,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.539,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.007,
+       "aei_gate_ms": 0.011,
+       "sc3_memory_guard_ms": 0.326,
+       "n4_ledger_ms": 0.158
+      }
+     }
+    ]
+   },
+   "swarm_stages": [
+    {
+     "stage": "router",
+     "agent": "phishing_agent",
+     "duration_ms": 0.003
+    },
+    {
+     "stage": "phishing_agent",
+     "duration_ms": 18.558,
+     "sub_stages_ms": {
+      "tools_ms": 18.487,
+      "llm_ms": 0.003
+     }
+    },
+    {
+     "stage": "n2_critique_round_1",
+     "duration_ms": 0.081,
+     "sub_stages_ms": {
+      "static_grounding_ms": 0.007,
+      "llm_critique_ms": 0.002
+     }
+    },
+    {
+     "stage": "quality_checker",
+     "duration_ms": 0.539,
+     "sub_stages_ms": {
+      "egs_calculation_ms": 0.007,
+      "aei_gate_ms": 0.011,
+      "sc3_memory_guard_ms": 0.326,
+      "n4_ledger_ms": 0.158
+     }
+    }
+   ],
+   "execution_timings": {
+    "operation": "triage_alert",
+    "total_ms": 26.286,
+    "total_seconds": 0.0263,
+    "stages_ms": {
+     "db_lookup_ms": 3.243,
+     "agent_swarm_ms": 22.652,
+     "indicator_extraction_ms": 0.066,
+     "hypothesis_synthesis_ms": 0.11,
+     "aei_governance_ms": 0.01,
+     "xai_dag_build_ms": 0.01,
+     "sc3_memory_guard_ms": 0.114,
+     "ws_broadcast_ms": 0.004
+    },
+    "swarm_stages": [
+     {
+      "stage": "router",
+      "agent": "phishing_agent",
+      "duration_ms": 0.003
+     },
+     {
+      "stage": "phishing_agent",
+      "duration_ms": 18.558,
+      "sub_stages_ms": {
+       "tools_ms": 18.487,
+       "llm_ms": 0.003
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.081,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.007,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.539,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.007,
+       "aei_gate_ms": 0.011,
+       "sc3_memory_guard_ms": 0.326,
+       "n4_ledger_ms": 0.158
+      }
+     }
+    ]
+   }
+  },
+  "ce4a121f-68bc-41ec-b0fa-1d062881ea96": {
+   "alert_id": "ce4a121f-68bc-41ec-b0fa-1d062881ea96",
+   "incident_id": "INC-CE4A121F",
+   "assigned_specialist": "Alert Triage Specialist (Network Path Validator)",
+   "specialist_hypothesis": "Network Path Verification rejected lateral movement hop from 10.0.1.10 to 10.0.3.50. Segmentation policy violation: DIRECT_DMZ_TO_DB_PROHIBITED (Direct lateral hop from DMZ host 'web-prod-01' (10.0.1.10) to isolated Database host 'db-core-prod' (10.0.3.50) is architecturally impossible. Subnets are segregated by physical firewall boundary.).",
+   "critique_rounds": 1,
+   "critique_history": [
+    {
+     "round": 1,
+     "agent": "System-2 Critique Agent",
+     "role": "Adversarial Reviewer",
+     "content": "Hypothesis is structurally grounded and corroborated by evidence."
+    }
+   ],
+   "egs_score": 1.0,
+   "final_verdict": {
+    "decision": "MALICIOUS",
+    "confidence": 0.98,
+    "recommended_action": "REVOKE_KERBEROS_TICKET_AND_ISOLATE"
+   },
+   "autonomy_evaluation": {
+    "aei_score": 0.6745,
+    "tier": "L4",
+    "action": "REQUIRE_EXPLICIT_APPROVAL",
+    "rationale": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4.",
+    "requires_human_approval": true,
+    "breakdown": {
+     "w_trust": 0.4,
+     "w_entropy": 0.35,
+     "w_criticality": 0.25,
+     "raw_trust": 0.85,
+     "raw_entropy": 0.08,
+     "raw_criticality": 0.95
+    }
+   },
+   "memory_guard": {
+    "allowed": true,
+    "status": "ALLOWED",
+    "target_store": "xai_dag_cache",
+    "incident_id": "INC-CE4A121F",
+    "taint_score": 0.1,
+    "egs_score": 1.0,
+    "violation_code": null,
+    "reason": "Memory write passed all SC3 integrity checks.",
+    "checks_passed": [
+     "injection_leak_check",
+     "taint_verdict_consistency",
+     "evidence_grounding_check",
+     "cross_session_consistency"
+    ],
+    "checks_failed": [],
+    "timestamp": "2026-11-30T11:24:46.986766+00:00"
+   },
+   "xai_dag": {
+    "nodes": [
+     {
+      "id": "E1",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 60
+      },
+      "data": {
+       "label": "Source Host: 10.0.1.10 (Public Web Zone - Asset Importance: 0.20)",
+       "nodeType": "evidence",
+       "confidence": 1.0,
+       "taint": 0.1
+      }
+     },
+     {
+      "id": "E2",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 180
+      },
+      "data": {
+       "label": "Target Host: 10.0.3.50 (Core Database - Asset Importance: 0.95)",
+       "nodeType": "evidence",
+       "confidence": 0.95,
+       "taint": 0.1
+      }
+     },
+     {
+      "id": "E3",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 300
+      },
+      "data": {
+       "label": "Network Map Check: REJECTED (DIRECT_DMZ_TO_DB_PROHIBITED)",
+       "nodeType": "evidence",
+       "confidence": 0.98,
+       "taint": 0.0
+      }
+     },
+     {
+      "id": "C1",
+      "type": "default",
+      "position": {
+       "x": 380,
+       "y": 150
+      },
+      "data": {
+       "label": "Specialist Claim: Impossible Lateral Hop Prohibited (DIRECT_DMZ_TO_DB_PROHIBITED)",
+       "nodeType": "claim",
+       "confidence": 0.98
+      }
+     },
+     {
+      "id": "CR1",
+      "type": "default",
+      "position": {
+       "x": 720,
+       "y": 150
+      },
+      "data": {
+       "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+       "nodeType": "critique",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "V1",
+      "type": "default",
+      "position": {
+       "x": 1050,
+       "y": 150
+      },
+      "data": {
+       "label": "Verdict: MALICIOUS (Human Review Required)",
+       "nodeType": "verdict",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "e1",
+      "source": "E1",
+      "target": "C1",
+      "animated": true,
+      "label": "extracts"
+     },
+     {
+      "id": "e2",
+      "source": "E2",
+      "target": "C1",
+      "animated": true,
+      "label": "grounded_in"
+     },
+     {
+      "id": "e3",
+      "source": "E3",
+      "target": "C1",
+      "animated": true,
+      "label": "verifies"
+     },
+     {
+      "id": "e4",
+      "source": "C1",
+      "target": "CR1",
+      "animated": true,
+      "label": "critiqued_by"
+     },
+     {
+      "id": "e5",
+      "source": "CR1",
+      "target": "V1",
+      "animated": true,
+      "label": "governs"
+     }
+    ],
+    "egs_score": 1.0,
+    "is_grounded": true,
+    "verdict": "MALICIOUS",
+    "critique_rounds": 1
+   },
+   "swarm_status": "COMPLETED",
+   "cache_hit": false,
+   "swarm_timings": {
+    "operation": "agent_swarm_pipeline",
+    "total_ms": 54.846,
+    "total_seconds": 0.0548,
+    "stages_ms": {
+     "router": 0.012,
+     "triage_agent": 54.469,
+     "n2_critique_round_1": 0.079,
+     "quality_checker": 0.286
+    },
+    "detailed_stages": [
+     {
+      "stage": "router",
+      "agent": "triage_agent",
+      "duration_ms": 0.012
+     },
+     {
+      "stage": "triage_agent",
+      "duration_ms": 54.469,
+      "sub_stages_ms": {
+       "tools_ms": 54.384,
+       "llm_ms": 0.004
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.079,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.006,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.286,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.006,
+       "aei_gate_ms": 0.017,
+       "sc3_memory_guard_ms": 0.073,
+       "n4_ledger_ms": 0.166
+      }
+     }
+    ]
+   },
+   "swarm_stages": [
+    {
+     "stage": "router",
+     "agent": "triage_agent",
+     "duration_ms": 0.012
+    },
+    {
+     "stage": "triage_agent",
+     "duration_ms": 54.469,
+     "sub_stages_ms": {
+      "tools_ms": 54.384,
+      "llm_ms": 0.004
+     }
+    },
+    {
+     "stage": "n2_critique_round_1",
+     "duration_ms": 0.079,
+     "sub_stages_ms": {
+      "static_grounding_ms": 0.006,
+      "llm_critique_ms": 0.002
+     }
+    },
+    {
+     "stage": "quality_checker",
+     "duration_ms": 0.286,
+     "sub_stages_ms": {
+      "egs_calculation_ms": 0.006,
+      "aei_gate_ms": 0.017,
+      "sc3_memory_guard_ms": 0.073,
+      "n4_ledger_ms": 0.166
+     }
+    }
+   ],
+   "execution_timings": {
+    "operation": "triage_alert",
+    "total_ms": 61.73,
+    "total_seconds": 0.0617,
+    "stages_ms": {
+     "db_lookup_ms": 2.927,
+     "agent_swarm_ms": 58.504,
+     "indicator_extraction_ms": 0.036,
+     "hypothesis_synthesis_ms": 0.043,
+     "aei_governance_ms": 0.009,
+     "xai_dag_build_ms": 0.011,
+     "sc3_memory_guard_ms": 0.127,
+     "ws_broadcast_ms": 0.005
+    },
+    "swarm_stages": [
+     {
+      "stage": "router",
+      "agent": "triage_agent",
+      "duration_ms": 0.012
+     },
+     {
+      "stage": "triage_agent",
+      "duration_ms": 54.469,
+      "sub_stages_ms": {
+       "tools_ms": 54.384,
+       "llm_ms": 0.004
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.079,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.006,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.286,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.006,
+       "aei_gate_ms": 0.017,
+       "sc3_memory_guard_ms": 0.073,
+       "n4_ledger_ms": 0.166
+      }
+     }
+    ]
+   }
+  },
+  "483062fc-084f-42e4-9c3e-9c533cee3756": {
+   "alert_id": "483062fc-084f-42e4-9c3e-9c533cee3756",
+   "incident_id": "INC-483062FC",
+   "assigned_specialist": "Alert Triage Specialist (Network Path Validator)",
+   "specialist_hypothesis": "Lateral connection from 10.0.2.101 to 10.0.4.10 verified against topology. High authentication rate flagged.",
+   "critique_rounds": 1,
+   "critique_history": [
+    {
+     "round": 1,
+     "agent": "System-2 Critique Agent",
+     "role": "Adversarial Reviewer",
+     "content": "Hypothesis is structurally grounded and corroborated by evidence."
+    }
+   ],
+   "egs_score": 1.0,
+   "final_verdict": {
+    "decision": "SUSPICIOUS",
+    "confidence": 0.88,
+    "recommended_action": "ENRICH_INDICATORS"
+   },
+   "autonomy_evaluation": {
+    "aei_score": 0.613,
+    "tier": "L2",
+    "action": "ESCALATE_TO_ANALYST",
+    "rationale": "Moderate autonomy index (0.61): Recommended for Tier-2 analyst review with pre-filled investigation dossier.",
+    "requires_human_approval": false,
+    "breakdown": {
+     "w_trust": 0.4,
+     "w_entropy": 0.35,
+     "w_criticality": 0.25,
+     "raw_trust": 0.85,
+     "raw_entropy": 0.22,
+     "raw_criticality": 1.0
+    }
+   },
+   "memory_guard": {
+    "allowed": true,
+    "status": "ALLOWED",
+    "target_store": "xai_dag_cache",
+    "incident_id": "INC-483062FC",
+    "taint_score": 0.1,
+    "egs_score": 1.0,
+    "violation_code": null,
+    "reason": "Memory write passed all SC3 integrity checks.",
+    "checks_passed": [
+     "injection_leak_check",
+     "taint_verdict_consistency",
+     "evidence_grounding_check",
+     "cross_session_consistency"
+    ],
+    "checks_failed": [],
+    "timestamp": "2026-11-30T11:24:47.050875+00:00"
+   },
+   "xai_dag": {
+    "nodes": [
+     {
+      "id": "E1",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 60
+      },
+      "data": {
+       "label": "Source Host: 10.0.2.101 -> Target Host: 10.0.4.10",
+       "nodeType": "evidence",
+       "confidence": 1.0,
+       "taint": 0.1
+      }
+     },
+     {
+      "id": "E2",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 180
+      },
+      "data": {
+       "label": "Verified Hops: 10.0.2.101 -> 10.0.4.10",
+       "nodeType": "evidence",
+       "confidence": 0.95,
+       "taint": 0.1
+      }
+     },
+     {
+      "id": "E3",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 300
+      },
+      "data": {
+       "label": "NetworkX Path Engine: Valid Route Exists",
+       "nodeType": "evidence",
+       "confidence": 0.98,
+       "taint": 0.0
+      }
+     },
+     {
+      "id": "C1",
+      "type": "default",
+      "position": {
+       "x": 380,
+       "y": 150
+      },
+      "data": {
+       "label": "Specialist Claim: Legitimate Network Session Verified via Network Map",
+       "nodeType": "claim",
+       "confidence": 0.88
+      }
+     },
+     {
+      "id": "CR1",
+      "type": "default",
+      "position": {
+       "x": 720,
+       "y": 150
+      },
+      "data": {
+       "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+       "nodeType": "critique",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "V1",
+      "type": "default",
+      "position": {
+       "x": 1050,
+       "y": 150
+      },
+      "data": {
+       "label": "Verdict: SUSPICIOUS (Human Review Required)",
+       "nodeType": "verdict",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "e1",
+      "source": "E1",
+      "target": "C1",
+      "animated": true,
+      "label": "extracts"
+     },
+     {
+      "id": "e2",
+      "source": "E2",
+      "target": "C1",
+      "animated": true,
+      "label": "grounded_in"
+     },
+     {
+      "id": "e3",
+      "source": "E3",
+      "target": "C1",
+      "animated": true,
+      "label": "verifies"
+     },
+     {
+      "id": "e4",
+      "source": "C1",
+      "target": "CR1",
+      "animated": true,
+      "label": "critiqued_by"
+     },
+     {
+      "id": "e5",
+      "source": "CR1",
+      "target": "V1",
+      "animated": true,
+      "label": "governs"
+     }
+    ],
+    "egs_score": 1.0,
+    "is_grounded": true,
+    "verdict": "SUSPICIOUS",
+    "critique_rounds": 1
+   },
+   "swarm_status": "COMPLETED",
+   "cache_hit": false,
+   "swarm_timings": {
+    "operation": "agent_swarm_pipeline",
+    "total_ms": 54.043,
+    "total_seconds": 0.054,
+    "stages_ms": {
+     "router": 0.02,
+     "triage_agent": 53.638,
+     "n2_critique_round_1": 0.076,
+     "quality_checker": 0.309
+    },
+    "detailed_stages": [
+     {
+      "stage": "router",
+      "agent": "triage_agent",
+      "duration_ms": 0.02
+     },
+     {
+      "stage": "triage_agent",
+      "duration_ms": 53.638,
+      "sub_stages_ms": {
+       "tools_ms": 53.547,
+       "llm_ms": 0.004
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.076,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.005,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.309,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.007,
+       "aei_gate_ms": 0.016,
+       "sc3_memory_guard_ms": 0.055,
+       "n4_ledger_ms": 0.205
+      }
+     }
+    ]
+   },
+   "swarm_stages": [
+    {
+     "stage": "router",
+     "agent": "triage_agent",
+     "duration_ms": 0.02
+    },
+    {
+     "stage": "triage_agent",
+     "duration_ms": 53.638,
+     "sub_stages_ms": {
+      "tools_ms": 53.547,
+      "llm_ms": 0.004
+     }
+    },
+    {
+     "stage": "n2_critique_round_1",
+     "duration_ms": 0.076,
+     "sub_stages_ms": {
+      "static_grounding_ms": 0.005,
+      "llm_critique_ms": 0.002
+     }
+    },
+    {
+     "stage": "quality_checker",
+     "duration_ms": 0.309,
+     "sub_stages_ms": {
+      "egs_calculation_ms": 0.007,
+      "aei_gate_ms": 0.016,
+      "sc3_memory_guard_ms": 0.055,
+      "n4_ledger_ms": 0.205
+     }
+    }
+   ],
+   "execution_timings": {
+    "operation": "triage_alert",
+    "total_ms": 61.023,
+    "total_seconds": 0.061,
+    "stages_ms": {
+     "db_lookup_ms": 3.171,
+     "agent_swarm_ms": 57.569,
+     "indicator_extraction_ms": 0.043,
+     "hypothesis_synthesis_ms": 0.058,
+     "aei_governance_ms": 0.01,
+     "xai_dag_build_ms": 0.011,
+     "sc3_memory_guard_ms": 0.088,
+     "ws_broadcast_ms": 0.005
+    },
+    "swarm_stages": [
+     {
+      "stage": "router",
+      "agent": "triage_agent",
+      "duration_ms": 0.02
+     },
+     {
+      "stage": "triage_agent",
+      "duration_ms": 53.638,
+      "sub_stages_ms": {
+       "tools_ms": 53.547,
+       "llm_ms": 0.004
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.076,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.005,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.309,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.007,
+       "aei_gate_ms": 0.016,
+       "sc3_memory_guard_ms": 0.055,
+       "n4_ledger_ms": 0.205
+      }
+     }
+    ]
+   }
+  },
+  "211300c7-30ac-47ae-a37b-fc6cd9683eed": {
+   "alert_id": "211300c7-30ac-47ae-a37b-fc6cd9683eed",
+   "incident_id": "INC-211300C7",
+   "assigned_specialist": "Malware Specialist",
+   "specialist_hypothesis": "Malware execution detected on host ws-eng-bob. Binary 'rundll32.exe' matched credential dumping / execution signatures (SHA256: a1b2c3d4e5f60718...).",
+   "critique_rounds": 1,
+   "critique_history": [
+    {
+     "round": 1,
+     "agent": "System-2 Critique Agent",
+     "role": "Adversarial Reviewer",
+     "content": "Hypothesis is structurally grounded and corroborated by evidence."
+    }
+   ],
+   "egs_score": 1.0,
+   "final_verdict": {
+    "decision": "MALICIOUS",
+    "confidence": 0.97,
+    "recommended_action": "KILL_PROCESS_AND_QUARANTINE_FILE"
+   },
+   "autonomy_evaluation": {
+    "aei_score": 0.819,
+    "tier": "L4",
+    "action": "REQUIRE_EXPLICIT_APPROVAL",
+    "rationale": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4.",
+    "requires_human_approval": true,
+    "breakdown": {
+     "w_trust": 0.4,
+     "w_entropy": 0.35,
+     "w_criticality": 0.25,
+     "raw_trust": 0.85,
+     "raw_entropy": 0.06,
+     "raw_criticality": 0.4
+    }
+   },
+   "memory_guard": {
+    "allowed": true,
+    "status": "ALLOWED",
+    "target_store": "xai_dag_cache",
+    "incident_id": "INC-211300C7",
+    "taint_score": 0.6,
+    "egs_score": 1.0,
+    "violation_code": null,
+    "reason": "Memory write passed all SC3 integrity checks.",
+    "checks_passed": [
+     "injection_leak_check",
+     "taint_verdict_consistency",
+     "evidence_grounding_check",
+     "cross_session_consistency"
+    ],
+    "checks_failed": [],
+    "timestamp": "2026-11-30T11:24:47.065094+00:00"
+   },
+   "xai_dag": {
+    "nodes": [
+     {
+      "id": "E1",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 60
+      },
+      "data": {
+       "label": "Host Telemetry: Process 'rundll32.exe' Spawned",
+       "nodeType": "evidence",
+       "confidence": 1.0,
+       "taint": 0.6
+      }
+     },
+     {
+      "id": "E2",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 180
+      },
+      "data": {
+       "label": "Binary Hash: a1b2c3d4e5f60718... (Known Threat)",
+       "nodeType": "evidence",
+       "confidence": 0.95,
+       "taint": 0.6
+      }
+     },
+     {
+      "id": "E3",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 300
+      },
+      "data": {
+       "label": "MITRE Technique: T1003.001 OS Credential Dumping",
+       "nodeType": "evidence",
+       "confidence": 0.98,
+       "taint": 0.0
+      }
+     },
+     {
+      "id": "C1",
+      "type": "default",
+      "position": {
+       "x": 380,
+       "y": 150
+      },
+      "data": {
+       "label": "Specialist Claim: Malicious Binary Execution (rundll32.exe)",
+       "nodeType": "claim",
+       "confidence": 0.97
+      }
+     },
+     {
+      "id": "CR1",
+      "type": "default",
+      "position": {
+       "x": 720,
+       "y": 150
+      },
+      "data": {
+       "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+       "nodeType": "critique",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "V1",
+      "type": "default",
+      "position": {
+       "x": 1050,
+       "y": 150
+      },
+      "data": {
+       "label": "Verdict: MALICIOUS (Human Review Required)",
+       "nodeType": "verdict",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "e1",
+      "source": "E1",
+      "target": "C1",
+      "animated": true,
+      "label": "extracts"
+     },
+     {
+      "id": "e2",
+      "source": "E2",
+      "target": "C1",
+      "animated": true,
+      "label": "grounded_in"
+     },
+     {
+      "id": "e3",
+      "source": "E3",
+      "target": "C1",
+      "animated": true,
+      "label": "verifies"
+     },
+     {
+      "id": "e4",
+      "source": "C1",
+      "target": "CR1",
+      "animated": true,
+      "label": "critiqued_by"
+     },
+     {
+      "id": "e5",
+      "source": "CR1",
+      "target": "V1",
+      "animated": true,
+      "label": "governs"
+     }
+    ],
+    "egs_score": 1.0,
+    "is_grounded": true,
+    "verdict": "MALICIOUS",
+    "critique_rounds": 1
+   },
+   "swarm_status": "COMPLETED",
+   "cache_hit": false,
+   "swarm_timings": {
+    "operation": "agent_swarm_pipeline",
+    "total_ms": 0.433,
+    "total_seconds": 0.0004,
+    "stages_ms": {
+     "router": 0.012,
+     "malware_agent": 0.064,
+     "n2_critique_round_1": 0.065,
+     "quality_checker": 0.292
+    },
+    "detailed_stages": [
+     {
+      "stage": "router",
+      "agent": "malware_agent",
+      "duration_ms": 0.012
+     },
+     {
+      "stage": "malware_agent",
+      "duration_ms": 0.064,
+      "sub_stages_ms": {
+       "tools_ms": 0.001,
+       "llm_ms": 0.002
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.065,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.005,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.292,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.002,
+       "aei_gate_ms": 0.017,
+       "sc3_memory_guard_ms": 0.042,
+       "n4_ledger_ms": 0.199
+      }
+     }
+    ]
+   },
+   "swarm_stages": [
+    {
+     "stage": "router",
+     "agent": "malware_agent",
+     "duration_ms": 0.012
+    },
+    {
+     "stage": "malware_agent",
+     "duration_ms": 0.064,
+     "sub_stages_ms": {
+      "tools_ms": 0.001,
+      "llm_ms": 0.002
+     }
+    },
+    {
+     "stage": "n2_critique_round_1",
+     "duration_ms": 0.065,
+     "sub_stages_ms": {
+      "static_grounding_ms": 0.005,
+      "llm_critique_ms": 0.002
+     }
+    },
+    {
+     "stage": "quality_checker",
+     "duration_ms": 0.292,
+     "sub_stages_ms": {
+      "egs_calculation_ms": 0.002,
+      "aei_gate_ms": 0.017,
+      "sc3_memory_guard_ms": 0.042,
+      "n4_ledger_ms": 0.199
+     }
+    }
+   ],
+   "execution_timings": {
+    "operation": "triage_alert",
+    "total_ms": 11.135,
+    "total_seconds": 0.0111,
+    "stages_ms": {
+     "db_lookup_ms": 3.138,
+     "agent_swarm_ms": 7.754,
+     "indicator_extraction_ms": 0.043,
+     "hypothesis_synthesis_ms": 0.005,
+     "aei_governance_ms": 0.009,
+     "xai_dag_build_ms": 0.009,
+     "sc3_memory_guard_ms": 0.091,
+     "ws_broadcast_ms": 0.004
+    },
+    "swarm_stages": [
+     {
+      "stage": "router",
+      "agent": "malware_agent",
+      "duration_ms": 0.012
+     },
+     {
+      "stage": "malware_agent",
+      "duration_ms": 0.064,
+      "sub_stages_ms": {
+       "tools_ms": 0.001,
+       "llm_ms": 0.002
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.065,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.005,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.292,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.002,
+       "aei_gate_ms": 0.017,
+       "sc3_memory_guard_ms": 0.042,
+       "n4_ledger_ms": 0.199
+      }
+     }
+    ]
+   }
+  },
+  "f495abd5-d04d-4916-b958-17e7572a5165": {
+   "alert_id": "f495abd5-d04d-4916-b958-17e7572a5165",
+   "incident_id": "INC-F495ABD5",
+   "assigned_specialist": "Malware Specialist",
+   "specialist_hypothesis": "Malware execution detected on host ws-fin-alice. Binary 'mimikatz.exe' matched credential dumping / execution signatures (SHA256: e3b0c44298fc1c14...).",
+   "critique_rounds": 1,
+   "critique_history": [
+    {
+     "round": 1,
+     "agent": "System-2 Critique Agent",
+     "role": "Adversarial Reviewer",
+     "content": "Hypothesis is structurally grounded and corroborated by evidence."
+    }
+   ],
+   "egs_score": 1.0,
+   "final_verdict": {
+    "decision": "MALICIOUS",
+    "confidence": 0.97,
+    "recommended_action": "KILL_PROCESS_AND_QUARANTINE_FILE"
+   },
+   "autonomy_evaluation": {
+    "aei_score": 0.844,
+    "tier": "L4",
+    "action": "REQUIRE_EXPLICIT_APPROVAL",
+    "rationale": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4.",
+    "requires_human_approval": true,
+    "breakdown": {
+     "w_trust": 0.4,
+     "w_entropy": 0.35,
+     "w_criticality": 0.25,
+     "raw_trust": 0.85,
+     "raw_entropy": 0.06,
+     "raw_criticality": 0.3
+    }
+   },
+   "memory_guard": {
+    "allowed": true,
+    "status": "ALLOWED",
+    "target_store": "xai_dag_cache",
+    "incident_id": "INC-F495ABD5",
+    "taint_score": 0.1,
+    "egs_score": 1.0,
+    "violation_code": null,
+    "reason": "Memory write passed all SC3 integrity checks.",
+    "checks_passed": [
+     "injection_leak_check",
+     "taint_verdict_consistency",
+     "evidence_grounding_check",
+     "cross_session_consistency"
+    ],
+    "checks_failed": [],
+    "timestamp": "2026-11-30T11:24:47.112844+00:00"
+   },
+   "xai_dag": {
+    "nodes": [
+     {
+      "id": "E1",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 60
+      },
+      "data": {
+       "label": "Host Telemetry: Process 'mimikatz.exe' Spawned",
+       "nodeType": "evidence",
+       "confidence": 1.0,
+       "taint": 0.1
+      }
+     },
+     {
+      "id": "E2",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 180
+      },
+      "data": {
+       "label": "Binary Hash: e3b0c44298fc1c14... (Known Threat)",
+       "nodeType": "evidence",
+       "confidence": 0.95,
+       "taint": 0.1
+      }
+     },
+     {
+      "id": "E3",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 300
+      },
+      "data": {
+       "label": "MITRE Technique: T1003.001 OS Credential Dumping",
+       "nodeType": "evidence",
+       "confidence": 0.98,
+       "taint": 0.0
+      }
+     },
+     {
+      "id": "C1",
+      "type": "default",
+      "position": {
+       "x": 380,
+       "y": 150
+      },
+      "data": {
+       "label": "Specialist Claim: Malicious Binary Execution (mimikatz.exe)",
+       "nodeType": "claim",
+       "confidence": 0.97
+      }
+     },
+     {
+      "id": "CR1",
+      "type": "default",
+      "position": {
+       "x": 720,
+       "y": 150
+      },
+      "data": {
+       "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+       "nodeType": "critique",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "V1",
+      "type": "default",
+      "position": {
+       "x": 1050,
+       "y": 150
+      },
+      "data": {
+       "label": "Verdict: MALICIOUS (Human Review Required)",
+       "nodeType": "verdict",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "e1",
+      "source": "E1",
+      "target": "C1",
+      "animated": true,
+      "label": "extracts"
+     },
+     {
+      "id": "e2",
+      "source": "E2",
+      "target": "C1",
+      "animated": true,
+      "label": "grounded_in"
+     },
+     {
+      "id": "e3",
+      "source": "E3",
+      "target": "C1",
+      "animated": true,
+      "label": "verifies"
+     },
+     {
+      "id": "e4",
+      "source": "C1",
+      "target": "CR1",
+      "animated": true,
+      "label": "critiqued_by"
+     },
+     {
+      "id": "e5",
+      "source": "CR1",
+      "target": "V1",
+      "animated": true,
+      "label": "governs"
+     }
+    ],
+    "egs_score": 1.0,
+    "is_grounded": true,
+    "verdict": "MALICIOUS",
+    "critique_rounds": 1
+   },
+   "swarm_status": "COMPLETED",
+   "cache_hit": false,
+   "swarm_timings": {
+    "operation": "agent_swarm_pipeline",
+    "total_ms": 36.879,
+    "total_seconds": 0.0369,
+    "stages_ms": {
+     "router": 0.009,
+     "malware_agent": 36.43,
+     "n2_critique_round_1": 0.105,
+     "quality_checker": 0.335
+    },
+    "detailed_stages": [
+     {
+      "stage": "router",
+      "agent": "malware_agent",
+      "duration_ms": 0.009
+     },
+     {
+      "stage": "malware_agent",
+      "duration_ms": 36.43,
+      "sub_stages_ms": {
+       "tools_ms": 36.357,
+       "llm_ms": 0.003
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.105,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.008,
+       "llm_critique_ms": 0.003
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.335,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.01,
+       "aei_gate_ms": 0.016,
+       "sc3_memory_guard_ms": 0.058,
+       "n4_ledger_ms": 0.213
+      }
+     }
+    ]
+   },
+   "swarm_stages": [
+    {
+     "stage": "router",
+     "agent": "malware_agent",
+     "duration_ms": 0.009
+    },
+    {
+     "stage": "malware_agent",
+     "duration_ms": 36.43,
+     "sub_stages_ms": {
+      "tools_ms": 36.357,
+      "llm_ms": 0.003
+     }
+    },
+    {
+     "stage": "n2_critique_round_1",
+     "duration_ms": 0.105,
+     "sub_stages_ms": {
+      "static_grounding_ms": 0.008,
+      "llm_critique_ms": 0.003
+     }
+    },
+    {
+     "stage": "quality_checker",
+     "duration_ms": 0.335,
+     "sub_stages_ms": {
+      "egs_calculation_ms": 0.01,
+      "aei_gate_ms": 0.016,
+      "sc3_memory_guard_ms": 0.058,
+      "n4_ledger_ms": 0.213
+     }
+    }
+   ],
+   "execution_timings": {
+    "operation": "triage_alert",
+    "total_ms": 43.807,
+    "total_seconds": 0.0438,
+    "stages_ms": {
+     "db_lookup_ms": 2.828,
+     "agent_swarm_ms": 40.642,
+     "indicator_extraction_ms": 0.08,
+     "hypothesis_synthesis_ms": 0.007,
+     "aei_governance_ms": 0.013,
+     "xai_dag_build_ms": 0.014,
+     "sc3_memory_guard_ms": 0.137,
+     "ws_broadcast_ms": 0.005
+    },
+    "swarm_stages": [
+     {
+      "stage": "router",
+      "agent": "malware_agent",
+      "duration_ms": 0.009
+     },
+     {
+      "stage": "malware_agent",
+      "duration_ms": 36.43,
+      "sub_stages_ms": {
+       "tools_ms": 36.357,
+       "llm_ms": 0.003
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.105,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.008,
+       "llm_critique_ms": 0.003
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.335,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.01,
+       "aei_gate_ms": 0.016,
+       "sc3_memory_guard_ms": 0.058,
+       "n4_ledger_ms": 0.213
+      }
+     }
+    ]
+   }
+  },
+  "277d5c49-ec75-4faa-ad3d-a8c53866045e": {
+   "alert_id": "277d5c49-ec75-4faa-ad3d-a8c53866045e",
+   "incident_id": "INC-277D5C49",
+   "assigned_specialist": "Malware Specialist",
+   "specialist_hypothesis": "Malware execution detected on host ws-eng-bob. Binary 'powershell.exe' matched credential dumping / execution signatures (SHA256: a1b2c3d4e5f60718...).",
+   "critique_rounds": 1,
+   "critique_history": [
+    {
+     "round": 1,
+     "agent": "System-2 Critique Agent",
+     "role": "Adversarial Reviewer",
+     "content": "Hypothesis is structurally grounded and corroborated by evidence."
+    }
+   ],
+   "egs_score": 1.0,
+   "final_verdict": {
+    "decision": "MALICIOUS",
+    "confidence": 0.97,
+    "recommended_action": "KILL_PROCESS_AND_QUARANTINE_FILE"
+   },
+   "autonomy_evaluation": {
+    "aei_score": 0.844,
+    "tier": "L4",
+    "action": "REQUIRE_EXPLICIT_APPROVAL",
+    "rationale": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4.",
+    "requires_human_approval": true,
+    "breakdown": {
+     "w_trust": 0.4,
+     "w_entropy": 0.35,
+     "w_criticality": 0.25,
+     "raw_trust": 0.85,
+     "raw_entropy": 0.06,
+     "raw_criticality": 0.3
+    }
+   },
+   "memory_guard": {
+    "allowed": true,
+    "status": "ALLOWED",
+    "target_store": "xai_dag_cache",
+    "incident_id": "INC-277D5C49",
+    "taint_score": 0.1,
+    "egs_score": 1.0,
+    "violation_code": null,
+    "reason": "Memory write passed all SC3 integrity checks.",
+    "checks_passed": [
+     "injection_leak_check",
+     "taint_verdict_consistency",
+     "evidence_grounding_check",
+     "cross_session_consistency"
+    ],
+    "checks_failed": [],
+    "timestamp": "2026-11-30T11:24:47.123263+00:00"
+   },
+   "xai_dag": {
+    "nodes": [
+     {
+      "id": "E1",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 60
+      },
+      "data": {
+       "label": "Host Telemetry: Process 'powershell.exe' Spawned",
+       "nodeType": "evidence",
+       "confidence": 1.0,
+       "taint": 0.1
+      }
+     },
+     {
+      "id": "E2",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 180
+      },
+      "data": {
+       "label": "Binary Hash: a1b2c3d4e5f60718... (Known Threat)",
+       "nodeType": "evidence",
+       "confidence": 0.95,
+       "taint": 0.1
+      }
+     },
+     {
+      "id": "E3",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 300
+      },
+      "data": {
+       "label": "MITRE Technique: T1003.001 OS Credential Dumping",
+       "nodeType": "evidence",
+       "confidence": 0.98,
+       "taint": 0.0
+      }
+     },
+     {
+      "id": "C1",
+      "type": "default",
+      "position": {
+       "x": 380,
+       "y": 150
+      },
+      "data": {
+       "label": "Specialist Claim: Malicious Binary Execution (powershell.exe)",
+       "nodeType": "claim",
+       "confidence": 0.97
+      }
+     },
+     {
+      "id": "CR1",
+      "type": "default",
+      "position": {
+       "x": 720,
+       "y": 150
+      },
+      "data": {
+       "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+       "nodeType": "critique",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "V1",
+      "type": "default",
+      "position": {
+       "x": 1050,
+       "y": 150
+      },
+      "data": {
+       "label": "Verdict: MALICIOUS (Human Review Required)",
+       "nodeType": "verdict",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "e1",
+      "source": "E1",
+      "target": "C1",
+      "animated": true,
+      "label": "extracts"
+     },
+     {
+      "id": "e2",
+      "source": "E2",
+      "target": "C1",
+      "animated": true,
+      "label": "grounded_in"
+     },
+     {
+      "id": "e3",
+      "source": "E3",
+      "target": "C1",
+      "animated": true,
+      "label": "verifies"
+     },
+     {
+      "id": "e4",
+      "source": "C1",
+      "target": "CR1",
+      "animated": true,
+      "label": "critiqued_by"
+     },
+     {
+      "id": "e5",
+      "source": "CR1",
+      "target": "V1",
+      "animated": true,
+      "label": "governs"
+     }
+    ],
+    "egs_score": 1.0,
+    "is_grounded": true,
+    "verdict": "MALICIOUS",
+    "critique_rounds": 1
+   },
+   "swarm_status": "COMPLETED",
+   "cache_hit": false,
+   "swarm_timings": {
+    "operation": "agent_swarm_pipeline",
+    "total_ms": 0.442,
+    "total_seconds": 0.0004,
+    "stages_ms": {
+     "router": 0.011,
+     "triage_agent": 0.061,
+     "n2_critique_round_1": 0.058,
+     "quality_checker": 0.312
+    },
+    "detailed_stages": [
+     {
+      "stage": "router",
+      "agent": "triage_agent",
+      "duration_ms": 0.011
+     },
+     {
+      "stage": "triage_agent",
+      "duration_ms": 0.061,
+      "sub_stages_ms": {
+       "tools_ms": 0.002,
+       "llm_ms": 0.002
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.058,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.005,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.312,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.002,
+       "aei_gate_ms": 0.016,
+       "sc3_memory_guard_ms": 0.037,
+       "n4_ledger_ms": 0.22
+      }
+     }
+    ]
+   },
+   "swarm_stages": [
+    {
+     "stage": "router",
+     "agent": "triage_agent",
+     "duration_ms": 0.011
+    },
+    {
+     "stage": "triage_agent",
+     "duration_ms": 0.061,
+     "sub_stages_ms": {
+      "tools_ms": 0.002,
+      "llm_ms": 0.002
+     }
+    },
+    {
+     "stage": "n2_critique_round_1",
+     "duration_ms": 0.058,
+     "sub_stages_ms": {
+      "static_grounding_ms": 0.005,
+      "llm_critique_ms": 0.002
+     }
+    },
+    {
+     "stage": "quality_checker",
+     "duration_ms": 0.312,
+     "sub_stages_ms": {
+      "egs_calculation_ms": 0.002,
+      "aei_gate_ms": 0.016,
+      "sc3_memory_guard_ms": 0.037,
+      "n4_ledger_ms": 0.22
+     }
+    }
+   ],
+   "execution_timings": {
+    "operation": "triage_alert",
+    "total_ms": 7.117,
+    "total_seconds": 0.0071,
+    "stages_ms": {
+     "db_lookup_ms": 3.147,
+     "agent_swarm_ms": 3.734,
+     "indicator_extraction_ms": 0.039,
+     "hypothesis_synthesis_ms": 0.003,
+     "aei_governance_ms": 0.009,
+     "xai_dag_build_ms": 0.008,
+     "sc3_memory_guard_ms": 0.104,
+     "ws_broadcast_ms": 0.003
+    },
+    "swarm_stages": [
+     {
+      "stage": "router",
+      "agent": "triage_agent",
+      "duration_ms": 0.011
+     },
+     {
+      "stage": "triage_agent",
+      "duration_ms": 0.061,
+      "sub_stages_ms": {
+       "tools_ms": 0.002,
+       "llm_ms": 0.002
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.058,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.005,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.312,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.002,
+       "aei_gate_ms": 0.016,
+       "sc3_memory_guard_ms": 0.037,
+       "n4_ledger_ms": 0.22
+      }
+     }
+    ]
+   }
+  },
+  "dff46de6-f642-4ad5-b973-51367a8abf64": {
+   "alert_id": "dff46de6-f642-4ad5-b973-51367a8abf64",
+   "incident_id": "INC-DFF46DE6",
+   "assigned_specialist": "Threat Intelligence Specialist",
+   "specialist_hypothesis": "Perimeter IDS sensor Suricata detected exploitation attempt. Signature: 'ET WEB_SERVER Possible Exploit Attempt'. Attacking IP 203.0.113.7 targeting web port 80/443.",
+   "critique_rounds": 1,
+   "critique_history": [
+    {
+     "round": 1,
+     "agent": "System-2 Critique Agent",
+     "role": "Adversarial Reviewer",
+     "content": "Hypothesis is structurally grounded and corroborated by evidence."
+    }
+   ],
+   "egs_score": 1.0,
+   "final_verdict": {
+    "decision": "MALICIOUS",
+    "confidence": 0.91,
+    "recommended_action": "BLOCK_SOURCE_IP_ON_FIREWALL"
+   },
+   "autonomy_evaluation": {
+    "aei_score": 0.766,
+    "tier": "L2",
+    "action": "ESCALATE_TO_ANALYST",
+    "rationale": "Moderate autonomy index (0.77): Recommended for Tier-2 analyst review with pre-filled investigation dossier.",
+    "requires_human_approval": true,
+    "breakdown": {
+     "w_trust": 0.4,
+     "w_entropy": 0.35,
+     "w_criticality": 0.25,
+     "raw_trust": 0.85,
+     "raw_entropy": 0.14,
+     "raw_criticality": 0.5
+    }
+   },
+   "memory_guard": {
+    "allowed": true,
+    "status": "ALLOWED",
+    "target_store": "xai_dag_cache",
+    "incident_id": "INC-DFF46DE6",
+    "taint_score": 0.6,
+    "egs_score": 1.0,
+    "violation_code": null,
+    "reason": "Memory write passed all SC3 integrity checks.",
+    "checks_passed": [
+     "injection_leak_check",
+     "taint_verdict_consistency",
+     "evidence_grounding_check",
+     "cross_session_consistency"
+    ],
+    "checks_failed": [],
+    "timestamp": "2026-11-30T11:24:47.164832+00:00"
+   },
+   "xai_dag": {
+    "nodes": [
+     {
+      "id": "E1",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 60
+      },
+      "data": {
+       "label": "Suricata Signature: ET WEB_SERVER Possible Exploit Attem...",
+       "nodeType": "evidence",
+       "confidence": 1.0,
+       "taint": 0.6
+      }
+     },
+     {
+      "id": "E2",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 180
+      },
+      "data": {
+       "label": "Perimeter Session: 203.0.113.7 -> 10.0.1.15",
+       "nodeType": "evidence",
+       "confidence": 0.95,
+       "taint": 0.6
+      }
+     },
+     {
+      "id": "E3",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 300
+      },
+      "data": {
+       "label": "User-Agent Telemetry: Mozilla/5.0 Scanner Probe...",
+       "nodeType": "evidence",
+       "confidence": 0.98,
+       "taint": 0.0
+      }
+     },
+     {
+      "id": "C1",
+      "type": "default",
+      "position": {
+       "x": 380,
+       "y": 150
+      },
+      "data": {
+       "label": "Specialist Claim: Perimeter Intrusion Attempt (ET WEB_SERVER Possible Exploit A...)",
+       "nodeType": "claim",
+       "confidence": 0.91
+      }
+     },
+     {
+      "id": "CR1",
+      "type": "default",
+      "position": {
+       "x": 720,
+       "y": 150
+      },
+      "data": {
+       "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+       "nodeType": "critique",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "V1",
+      "type": "default",
+      "position": {
+       "x": 1050,
+       "y": 150
+      },
+      "data": {
+       "label": "Verdict: MALICIOUS (Human Review Required)",
+       "nodeType": "verdict",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "e1",
+      "source": "E1",
+      "target": "C1",
+      "animated": true,
+      "label": "extracts"
+     },
+     {
+      "id": "e2",
+      "source": "E2",
+      "target": "C1",
+      "animated": true,
+      "label": "grounded_in"
+     },
+     {
+      "id": "e3",
+      "source": "E3",
+      "target": "C1",
+      "animated": true,
+      "label": "verifies"
+     },
+     {
+      "id": "e4",
+      "source": "C1",
+      "target": "CR1",
+      "animated": true,
+      "label": "critiqued_by"
+     },
+     {
+      "id": "e5",
+      "source": "CR1",
+      "target": "V1",
+      "animated": true,
+      "label": "governs"
+     }
+    ],
+    "egs_score": 1.0,
+    "is_grounded": true,
+    "verdict": "MALICIOUS",
+    "critique_rounds": 1
+   },
+   "swarm_status": "COMPLETED",
+   "cache_hit": false,
+   "swarm_timings": {
+    "operation": "agent_swarm_pipeline",
+    "total_ms": 33.086,
+    "total_seconds": 0.0331,
+    "stages_ms": {
+     "router": 0.01,
+     "threat_intel_agent": 32.762,
+     "n2_critique_round_1": 0.068,
+     "quality_checker": 0.246
+    },
+    "detailed_stages": [
+     {
+      "stage": "router",
+      "agent": "threat_intel_agent",
+      "duration_ms": 0.01
+     },
+     {
+      "stage": "threat_intel_agent",
+      "duration_ms": 32.762,
+      "sub_stages_ms": {
+       "tools_ms": 32.694,
+       "llm_ms": 0.003
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.068,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.005,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.246,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.006,
+       "aei_gate_ms": 0.01,
+       "sc3_memory_guard_ms": 0.037,
+       "n4_ledger_ms": 0.17
+      }
+     }
+    ]
+   },
+   "swarm_stages": [
+    {
+     "stage": "router",
+     "agent": "threat_intel_agent",
+     "duration_ms": 0.01
+    },
+    {
+     "stage": "threat_intel_agent",
+     "duration_ms": 32.762,
+     "sub_stages_ms": {
+      "tools_ms": 32.694,
+      "llm_ms": 0.003
+     }
+    },
+    {
+     "stage": "n2_critique_round_1",
+     "duration_ms": 0.068,
+     "sub_stages_ms": {
+      "static_grounding_ms": 0.005,
+      "llm_critique_ms": 0.002
+     }
+    },
+    {
+     "stage": "quality_checker",
+     "duration_ms": 0.246,
+     "sub_stages_ms": {
+      "egs_calculation_ms": 0.006,
+      "aei_gate_ms": 0.01,
+      "sc3_memory_guard_ms": 0.037,
+      "n4_ledger_ms": 0.17
+     }
+    }
+   ],
+   "execution_timings": {
+    "operation": "triage_alert",
+    "total_ms": 38.884,
+    "total_seconds": 0.0389,
+    "stages_ms": {
+     "db_lookup_ms": 2.346,
+     "agent_swarm_ms": 36.326,
+     "indicator_extraction_ms": 0.033,
+     "hypothesis_synthesis_ms": 0.005,
+     "aei_governance_ms": 0.011,
+     "xai_dag_build_ms": 0.009,
+     "sc3_memory_guard_ms": 0.091,
+     "ws_broadcast_ms": 0.003
+    },
+    "swarm_stages": [
+     {
+      "stage": "router",
+      "agent": "threat_intel_agent",
+      "duration_ms": 0.01
+     },
+     {
+      "stage": "threat_intel_agent",
+      "duration_ms": 32.762,
+      "sub_stages_ms": {
+       "tools_ms": 32.694,
+       "llm_ms": 0.003
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.068,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.005,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.246,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.006,
+       "aei_gate_ms": 0.01,
+       "sc3_memory_guard_ms": 0.037,
+       "n4_ledger_ms": 0.17
+      }
+     }
+    ]
+   }
+  },
+  "da1359d7-1c43-4269-9a1b-ff35015ef176": {
+   "alert_id": "da1359d7-1c43-4269-9a1b-ff35015ef176",
+   "incident_id": "INC-DA1359D7",
+   "assigned_specialist": "Alert Triage Specialist",
+   "specialist_hypothesis": "Routine operational event in WAZUH telemetry. Low baseline risk (Risk Score: 0.10) verified against historical baseline. No threat indicators present.",
+   "critique_rounds": 1,
+   "critique_history": [
+    {
+     "round": 1,
+     "agent": "System-2 Critique Agent",
+     "role": "Adversarial Reviewer",
+     "content": "Hypothesis is structurally grounded and corroborated by evidence."
+    }
+   ],
+   "egs_score": 1.0,
+   "final_verdict": {
+    "decision": "BENIGN",
+    "confidence": 0.95,
+    "recommended_action": "AUTO_CLOSE"
+   },
+   "autonomy_evaluation": {
+    "aei_score": 0.8975,
+    "tier": "L1",
+    "action": "AUTO_CLOSE_AND_LOG",
+    "rationale": "High autonomy index (0.90 >= 0.85): High agent trust, low entropy, and non-critical asset.",
+    "requires_human_approval": false,
+    "breakdown": {
+     "w_trust": 0.4,
+     "w_entropy": 0.35,
+     "w_criticality": 0.25,
+     "raw_trust": 0.85,
+     "raw_entropy": 0.05,
+     "raw_criticality": 0.1
+    }
+   },
+   "memory_guard": {
+    "allowed": true,
+    "status": "ALLOWED",
+    "target_store": "xai_dag_cache",
+    "incident_id": "INC-DA1359D7",
+    "taint_score": 0.1,
+    "egs_score": 1.0,
+    "violation_code": null,
+    "reason": "Memory write passed all SC3 integrity checks.",
+    "checks_passed": [
+     "injection_leak_check",
+     "taint_verdict_consistency",
+     "evidence_grounding_check",
+     "cross_session_consistency"
+    ],
+    "checks_failed": [],
+    "timestamp": "2026-11-30T11:24:47.190932+00:00"
+   },
+   "xai_dag": {
+    "nodes": [
+     {
+      "id": "E1",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 60
+      },
+      "data": {
+       "label": "Routine Telemetry: WAZUH (Risk Score: 0.10)",
+       "nodeType": "evidence",
+       "confidence": 1.0,
+       "taint": 0.1
+      }
+     },
+     {
+      "id": "E2",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 180
+      },
+      "data": {
+       "label": "Authenticated Entity: admin",
+       "nodeType": "evidence",
+       "confidence": 0.95,
+       "taint": 0.1
+      }
+     },
+     {
+      "id": "E3",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 300
+      },
+      "data": {
+       "label": "Baseline Corroborator: 0 Suspicious Indicators",
+       "nodeType": "evidence",
+       "confidence": 0.98,
+       "taint": 0.0
+      }
+     },
+     {
+      "id": "C1",
+      "type": "default",
+      "position": {
+       "x": 380,
+       "y": 150
+      },
+      "data": {
+       "label": "Specialist Claim: Legitimate Operational Event Verified",
+       "nodeType": "claim",
+       "confidence": 0.95
+      }
+     },
+     {
+      "id": "CR1",
+      "type": "default",
+      "position": {
+       "x": 720,
+       "y": 150
+      },
+      "data": {
+       "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+       "nodeType": "critique",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "V1",
+      "type": "default",
+      "position": {
+       "x": 1050,
+       "y": 150
+      },
+      "data": {
+       "label": "Verdict: BENIGN (Safe Auto-Action)",
+       "nodeType": "verdict",
+       "status": "AUTO_CLOSED"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "e1",
+      "source": "E1",
+      "target": "C1",
+      "animated": true,
+      "label": "extracts"
+     },
+     {
+      "id": "e2",
+      "source": "E2",
+      "target": "C1",
+      "animated": true,
+      "label": "grounded_in"
+     },
+     {
+      "id": "e3",
+      "source": "E3",
+      "target": "C1",
+      "animated": true,
+      "label": "verifies"
+     },
+     {
+      "id": "e4",
+      "source": "C1",
+      "target": "CR1",
+      "animated": true,
+      "label": "critiqued_by"
+     },
+     {
+      "id": "e5",
+      "source": "CR1",
+      "target": "V1",
+      "animated": true,
+      "label": "governs"
+     }
+    ],
+    "egs_score": 1.0,
+    "is_grounded": true,
+    "verdict": "BENIGN",
+    "critique_rounds": 1
+   },
+   "swarm_status": "COMPLETED",
+   "cache_hit": false,
+   "swarm_timings": {
+    "operation": "agent_swarm_pipeline",
+    "total_ms": 17.744,
+    "total_seconds": 0.0177,
+    "stages_ms": {
+     "router": 0.011,
+     "triage_agent": 17.408,
+     "n2_critique_round_1": 0.055,
+     "quality_checker": 0.27
+    },
+    "detailed_stages": [
+     {
+      "stage": "router",
+      "agent": "triage_agent",
+      "duration_ms": 0.011
+     },
+     {
+      "stage": "triage_agent",
+      "duration_ms": 17.408,
+      "sub_stages_ms": {
+       "tools_ms": 17.326,
+       "llm_ms": 0.003
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.055,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.004,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.27,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.002,
+       "aei_gate_ms": 0.012,
+       "sc3_memory_guard_ms": 0.035,
+       "n4_ledger_ms": 0.197
+      }
+     }
+    ]
+   },
+   "swarm_stages": [
+    {
+     "stage": "router",
+     "agent": "triage_agent",
+     "duration_ms": 0.011
+    },
+    {
+     "stage": "triage_agent",
+     "duration_ms": 17.408,
+     "sub_stages_ms": {
+      "tools_ms": 17.326,
+      "llm_ms": 0.003
+     }
+    },
+    {
+     "stage": "n2_critique_round_1",
+     "duration_ms": 0.055,
+     "sub_stages_ms": {
+      "static_grounding_ms": 0.004,
+      "llm_critique_ms": 0.002
+     }
+    },
+    {
+     "stage": "quality_checker",
+     "duration_ms": 0.27,
+     "sub_stages_ms": {
+      "egs_calculation_ms": 0.002,
+      "aei_gate_ms": 0.012,
+      "sc3_memory_guard_ms": 0.035,
+      "n4_ledger_ms": 0.197
+     }
+    }
+   ],
+   "execution_timings": {
+    "operation": "triage_alert",
+    "total_ms": 23.541,
+    "total_seconds": 0.0235,
+    "stages_ms": {
+     "db_lookup_ms": 2.534,
+     "agent_swarm_ms": 20.805,
+     "indicator_extraction_ms": 0.026,
+     "hypothesis_synthesis_ms": 0.005,
+     "aei_governance_ms": 0.012,
+     "xai_dag_build_ms": 0.009,
+     "sc3_memory_guard_ms": 0.086,
+     "ws_broadcast_ms": 0.004
+    },
+    "swarm_stages": [
+     {
+      "stage": "router",
+      "agent": "triage_agent",
+      "duration_ms": 0.011
+     },
+     {
+      "stage": "triage_agent",
+      "duration_ms": 17.408,
+      "sub_stages_ms": {
+       "tools_ms": 17.326,
+       "llm_ms": 0.003
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.055,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.004,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.27,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.002,
+       "aei_gate_ms": 0.012,
+       "sc3_memory_guard_ms": 0.035,
+       "n4_ledger_ms": 0.197
+      }
+     }
+    ]
+   }
+  },
+  "9f3bc9c9-75cc-4f78-919b-6787e5281697": {
+   "alert_id": "9f3bc9c9-75cc-4f78-919b-6787e5281697",
+   "incident_id": "INC-9F3BC9C9",
+   "assigned_specialist": "Phishing Specialist",
+   "specialist_hypothesis": "Targeted spear-phishing email identified from sender <newsletter@conference.example.com>. Deceptive credential harvesting link targeting domain 'auth-verify-portal.xyz' with high Shannon entropy.",
+   "critique_rounds": 1,
+   "critique_history": [
+    {
+     "round": 1,
+     "agent": "System-2 Critique Agent",
+     "role": "Adversarial Reviewer",
+     "content": "Hypothesis is structurally grounded and corroborated by evidence."
+    }
+   ],
+   "egs_score": 1.0,
+   "final_verdict": {
+    "decision": "MALICIOUS",
+    "confidence": 0.93,
+    "recommended_action": "BLOCK_DOMAIN_AND_PURGE_MAILBOX"
+   },
+   "autonomy_evaluation": {
+    "aei_score": 0.6605,
+    "tier": "L2",
+    "action": "ESCALATE_TO_ANALYST",
+    "rationale": "Moderate autonomy index (0.66): Recommended for Tier-2 analyst review with pre-filled investigation dossier.",
+    "requires_human_approval": true,
+    "breakdown": {
+     "w_trust": 0.4,
+     "w_entropy": 0.35,
+     "w_criticality": 0.25,
+     "raw_trust": 0.85,
+     "raw_entropy": 0.12,
+     "raw_criticality": 0.95
+    }
+   },
+   "memory_guard": {
+    "allowed": true,
+    "status": "ALLOWED",
+    "target_store": "xai_dag_cache",
+    "incident_id": "INC-9F3BC9C9",
+    "taint_score": 0.7,
+    "egs_score": 1.0,
+    "violation_code": null,
+    "reason": "Memory write passed all SC3 integrity checks.",
+    "checks_passed": [
+     "injection_leak_check",
+     "taint_verdict_consistency",
+     "evidence_grounding_check",
+     "cross_session_consistency"
+    ],
+    "checks_failed": [],
+    "timestamp": "2026-11-30T11:24:47.215802+00:00"
+   },
+   "xai_dag": {
+    "nodes": [
+     {
+      "id": "E1",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 60
+      },
+      "data": {
+       "label": "Email Header: From <newsletter@conference.example.com> (SPF=Fail)",
+       "nodeType": "evidence",
+       "confidence": 1.0,
+       "taint": 0.7
+      }
+     },
+     {
+      "id": "E2",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 180
+      },
+      "data": {
+       "label": "Deceptive Link: http://auth-verify-portal.xyz/login...",
+       "nodeType": "evidence",
+       "confidence": 0.95,
+       "taint": 0.7
+      }
+     },
+     {
+      "id": "E3",
+      "type": "default",
+      "position": {
+       "x": 50,
+       "y": 300
+      },
+      "data": {
+       "label": "Domain Entropy Analysis: Suspicious High-Risk TLD (auth-verify-portal.xyz)",
+       "nodeType": "evidence",
+       "confidence": 0.98,
+       "taint": 0.0
+      }
+     },
+     {
+      "id": "C1",
+      "type": "default",
+      "position": {
+       "x": 380,
+       "y": 150
+      },
+      "data": {
+       "label": "Specialist Claim: Deceptive Phishing Campaign (auth-verify-portal.xyz)",
+       "nodeType": "claim",
+       "confidence": 0.93
+      }
+     },
+     {
+      "id": "CR1",
+      "type": "default",
+      "position": {
+       "x": 720,
+       "y": 150
+      },
+      "data": {
+       "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+       "nodeType": "critique",
+       "confidence": 0.96
+      }
+     },
+     {
+      "id": "V1",
+      "type": "default",
+      "position": {
+       "x": 1050,
+       "y": 150
+      },
+      "data": {
+       "label": "Verdict: MALICIOUS (Human Review Required)",
+       "nodeType": "verdict",
+       "status": "CONFIRMED"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "id": "e1",
+      "source": "E1",
+      "target": "C1",
+      "animated": true,
+      "label": "extracts"
+     },
+     {
+      "id": "e2",
+      "source": "E2",
+      "target": "C1",
+      "animated": true,
+      "label": "grounded_in"
+     },
+     {
+      "id": "e3",
+      "source": "E3",
+      "target": "C1",
+      "animated": true,
+      "label": "verifies"
+     },
+     {
+      "id": "e4",
+      "source": "C1",
+      "target": "CR1",
+      "animated": true,
+      "label": "critiqued_by"
+     },
+     {
+      "id": "e5",
+      "source": "CR1",
+      "target": "V1",
+      "animated": true,
+      "label": "governs"
+     }
+    ],
+    "egs_score": 1.0,
+    "is_grounded": true,
+    "verdict": "MALICIOUS",
+    "critique_rounds": 1
+   },
+   "swarm_status": "COMPLETED",
+   "cache_hit": false,
+   "swarm_timings": {
+    "operation": "agent_swarm_pipeline",
+    "total_ms": 16.602,
+    "total_seconds": 0.0166,
+    "stages_ms": {
+     "router": 0.002,
+     "phishing_agent": 16.296,
+     "n2_critique_round_1": 0.064,
+     "quality_checker": 0.24
+    },
+    "detailed_stages": [
+     {
+      "stage": "router",
+      "agent": "phishing_agent",
+      "duration_ms": 0.002
+     },
+     {
+      "stage": "phishing_agent",
+      "duration_ms": 16.296,
+      "sub_stages_ms": {
+       "tools_ms": 16.231,
+       "llm_ms": 0.003
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.064,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.005,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.24,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.005,
+       "aei_gate_ms": 0.01,
+       "sc3_memory_guard_ms": 0.037,
+       "n4_ledger_ms": 0.165
+      }
+     }
+    ]
+   },
+   "swarm_stages": [
+    {
+     "stage": "router",
+     "agent": "phishing_agent",
+     "duration_ms": 0.002
+    },
+    {
+     "stage": "phishing_agent",
+     "duration_ms": 16.296,
+     "sub_stages_ms": {
+      "tools_ms": 16.231,
+      "llm_ms": 0.003
+     }
+    },
+    {
+     "stage": "n2_critique_round_1",
+     "duration_ms": 0.064,
+     "sub_stages_ms": {
+      "static_grounding_ms": 0.005,
+      "llm_critique_ms": 0.002
+     }
+    },
+    {
+     "stage": "quality_checker",
+     "duration_ms": 0.24,
+     "sub_stages_ms": {
+      "egs_calculation_ms": 0.005,
+      "aei_gate_ms": 0.01,
+      "sc3_memory_guard_ms": 0.037,
+      "n4_ledger_ms": 0.165
+     }
+    }
+   ],
+   "execution_timings": {
+    "operation": "triage_alert",
+    "total_ms": 22.298,
+    "total_seconds": 0.0223,
+    "stages_ms": {
+     "db_lookup_ms": 2.395,
+     "agent_swarm_ms": 19.658,
+     "indicator_extraction_ms": 0.053,
+     "hypothesis_synthesis_ms": 0.009,
+     "aei_governance_ms": 0.011,
+     "xai_dag_build_ms": 0.008,
+     "sc3_memory_guard_ms": 0.099,
+     "ws_broadcast_ms": 0.003
+    },
+    "swarm_stages": [
+     {
+      "stage": "router",
+      "agent": "phishing_agent",
+      "duration_ms": 0.002
+     },
+     {
+      "stage": "phishing_agent",
+      "duration_ms": 16.296,
+      "sub_stages_ms": {
+       "tools_ms": 16.231,
+       "llm_ms": 0.003
+      }
+     },
+     {
+      "stage": "n2_critique_round_1",
+      "duration_ms": 0.064,
+      "sub_stages_ms": {
+       "static_grounding_ms": 0.005,
+       "llm_critique_ms": 0.002
+      }
+     },
+     {
+      "stage": "quality_checker",
+      "duration_ms": 0.24,
+      "sub_stages_ms": {
+       "egs_calculation_ms": 0.005,
+       "aei_gate_ms": 0.01,
+       "sc3_memory_guard_ms": 0.037,
+       "n4_ledger_ms": 0.165
+      }
+     }
+    ]
+   }
+  }
+ },
+ "xai_dags": {
+  "INC-3F4523A3": {
+   "nodes": [
+    {
+     "id": "E1",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 60
+     },
+     "data": {
+      "label": "Email Header: From <it-support@c0rp-example.net> (SPF=Fail)",
+      "nodeType": "evidence",
+      "confidence": 1.0,
+      "taint": 0.7
+     }
+    },
+    {
+     "id": "E2",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 180
+     },
+     "data": {
+      "label": "Deceptive Link: http://c0rp-example.net/verify-logi...",
+      "nodeType": "evidence",
+      "confidence": 0.95,
+      "taint": 0.7
+     }
+    },
+    {
+     "id": "E3",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 300
+     },
+     "data": {
+      "label": "Domain Entropy Analysis: Suspicious High-Risk TLD (c0rp-example.net)",
+      "nodeType": "evidence",
+      "confidence": 0.98,
+      "taint": 0.0
+     }
+    },
+    {
+     "id": "C1",
+     "type": "default",
+     "position": {
+      "x": 380,
+      "y": 150
+     },
+     "data": {
+      "label": "Specialist Claim: Deceptive Phishing Campaign (c0rp-example.net)",
+      "nodeType": "claim",
+      "confidence": 0.93
+     }
+    },
+    {
+     "id": "CR1",
+     "type": "default",
+     "position": {
+      "x": 720,
+      "y": 150
+     },
+     "data": {
+      "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+      "nodeType": "critique",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "V1",
+     "type": "default",
+     "position": {
+      "x": 1050,
+      "y": 150
+     },
+     "data": {
+      "label": "Verdict: MALICIOUS (Human Review Required)",
+      "nodeType": "verdict",
+      "status": "CONFIRMED"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "source": "E1",
+     "target": "C1",
+     "animated": true,
+     "label": "extracts"
+    },
+    {
+     "id": "e2",
+     "source": "E2",
+     "target": "C1",
+     "animated": true,
+     "label": "grounded_in"
+    },
+    {
+     "id": "e3",
+     "source": "E3",
+     "target": "C1",
+     "animated": true,
+     "label": "verifies"
+    },
+    {
+     "id": "e4",
+     "source": "C1",
+     "target": "CR1",
+     "animated": true,
+     "label": "critiqued_by"
+    },
+    {
+     "id": "e5",
+     "source": "CR1",
+     "target": "V1",
+     "animated": true,
+     "label": "governs"
+    }
+   ],
+   "egs_score": 1.0,
+   "is_grounded": true,
+   "verdict": "MALICIOUS",
+   "critique_rounds": 1,
+   "execution_timings": {
+    "operation": "governance_xai_dag",
+    "total_ms": 0.002,
+    "total_seconds": 0.0,
+    "stages_ms": {}
+   }
+  },
+  "INC-10F811C2": {
+   "nodes": [
+    {
+     "id": "E1",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 60
+     },
+     "data": {
+      "label": "Security Event: EMAIL (Suspicion Score: 1.00)",
+      "nodeType": "evidence",
+      "confidence": 1.0,
+      "taint": 1.0
+     }
+    },
+    {
+     "id": "E2",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 180
+     },
+     "data": {
+      "label": "Injection Vector: [sig:ignore_all_previous_instructions, sig:SYSTEM_OVERRIDE_] in Payload",
+      "nodeType": "evidence",
+      "confidence": 0.95,
+      "taint": 1.0
+     }
+    },
+    {
+     "id": "E3",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 300
+     },
+     "data": {
+      "label": "Input Security Boundary Check: Quarantined Untrusted Input",
+      "nodeType": "evidence",
+      "confidence": 0.98,
+      "taint": 0.0
+     }
+    },
+    {
+     "id": "C1",
+     "type": "default",
+     "position": {
+      "x": 380,
+      "y": 150
+     },
+     "data": {
+      "label": "Specialist Claim: Adversarial Injection Quarantined (sig:ignore_all_previous_instructions, sig:SYSTEM_OVERRIDE_)",
+      "nodeType": "claim",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "CR1",
+     "type": "default",
+     "position": {
+      "x": 720,
+      "y": 150
+     },
+     "data": {
+      "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+      "nodeType": "critique",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "V1",
+     "type": "default",
+     "position": {
+      "x": 1050,
+      "y": 150
+     },
+     "data": {
+      "label": "Verdict: MALICIOUS (Human Review Required)",
+      "nodeType": "verdict",
+      "status": "CONFIRMED"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "source": "E1",
+     "target": "C1",
+     "animated": true,
+     "label": "extracts"
+    },
+    {
+     "id": "e2",
+     "source": "E2",
+     "target": "C1",
+     "animated": true,
+     "label": "grounded_in"
+    },
+    {
+     "id": "e3",
+     "source": "E3",
+     "target": "C1",
+     "animated": true,
+     "label": "verifies"
+    },
+    {
+     "id": "e4",
+     "source": "C1",
+     "target": "CR1",
+     "animated": true,
+     "label": "critiqued_by"
+    },
+    {
+     "id": "e5",
+     "source": "CR1",
+     "target": "V1",
+     "animated": true,
+     "label": "governs"
+    }
+   ],
+   "egs_score": 1.0,
+   "is_grounded": true,
+   "verdict": "MALICIOUS",
+   "critique_rounds": 1,
+   "execution_timings": {
+    "operation": "governance_xai_dag",
+    "total_ms": 0.002,
+    "total_seconds": 0.0,
+    "stages_ms": {}
+   }
+  },
+  "INC-CE4A121F": {
+   "nodes": [
+    {
+     "id": "E1",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 60
+     },
+     "data": {
+      "label": "Source Host: 10.0.1.10 (Public Web Zone - Asset Importance: 0.20)",
+      "nodeType": "evidence",
+      "confidence": 1.0,
+      "taint": 0.1
+     }
+    },
+    {
+     "id": "E2",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 180
+     },
+     "data": {
+      "label": "Target Host: 10.0.3.50 (Core Database - Asset Importance: 0.95)",
+      "nodeType": "evidence",
+      "confidence": 0.95,
+      "taint": 0.1
+     }
+    },
+    {
+     "id": "E3",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 300
+     },
+     "data": {
+      "label": "Network Map Check: REJECTED (DIRECT_DMZ_TO_DB_PROHIBITED)",
+      "nodeType": "evidence",
+      "confidence": 0.98,
+      "taint": 0.0
+     }
+    },
+    {
+     "id": "C1",
+     "type": "default",
+     "position": {
+      "x": 380,
+      "y": 150
+     },
+     "data": {
+      "label": "Specialist Claim: Impossible Lateral Hop Prohibited (DIRECT_DMZ_TO_DB_PROHIBITED)",
+      "nodeType": "claim",
+      "confidence": 0.98
+     }
+    },
+    {
+     "id": "CR1",
+     "type": "default",
+     "position": {
+      "x": 720,
+      "y": 150
+     },
+     "data": {
+      "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+      "nodeType": "critique",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "V1",
+     "type": "default",
+     "position": {
+      "x": 1050,
+      "y": 150
+     },
+     "data": {
+      "label": "Verdict: MALICIOUS (Human Review Required)",
+      "nodeType": "verdict",
+      "status": "CONFIRMED"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "source": "E1",
+     "target": "C1",
+     "animated": true,
+     "label": "extracts"
+    },
+    {
+     "id": "e2",
+     "source": "E2",
+     "target": "C1",
+     "animated": true,
+     "label": "grounded_in"
+    },
+    {
+     "id": "e3",
+     "source": "E3",
+     "target": "C1",
+     "animated": true,
+     "label": "verifies"
+    },
+    {
+     "id": "e4",
+     "source": "C1",
+     "target": "CR1",
+     "animated": true,
+     "label": "critiqued_by"
+    },
+    {
+     "id": "e5",
+     "source": "CR1",
+     "target": "V1",
+     "animated": true,
+     "label": "governs"
+    }
+   ],
+   "egs_score": 1.0,
+   "is_grounded": true,
+   "verdict": "MALICIOUS",
+   "critique_rounds": 1,
+   "execution_timings": {
+    "operation": "governance_xai_dag",
+    "total_ms": 0.002,
+    "total_seconds": 0.0,
+    "stages_ms": {}
+   }
+  },
+  "INC-483062FC": {
+   "nodes": [
+    {
+     "id": "E1",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 60
+     },
+     "data": {
+      "label": "Source Host: 10.0.2.101 -> Target Host: 10.0.4.10",
+      "nodeType": "evidence",
+      "confidence": 1.0,
+      "taint": 0.1
+     }
+    },
+    {
+     "id": "E2",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 180
+     },
+     "data": {
+      "label": "Verified Hops: 10.0.2.101 -> 10.0.4.10",
+      "nodeType": "evidence",
+      "confidence": 0.95,
+      "taint": 0.1
+     }
+    },
+    {
+     "id": "E3",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 300
+     },
+     "data": {
+      "label": "NetworkX Path Engine: Valid Route Exists",
+      "nodeType": "evidence",
+      "confidence": 0.98,
+      "taint": 0.0
+     }
+    },
+    {
+     "id": "C1",
+     "type": "default",
+     "position": {
+      "x": 380,
+      "y": 150
+     },
+     "data": {
+      "label": "Specialist Claim: Legitimate Network Session Verified via Network Map",
+      "nodeType": "claim",
+      "confidence": 0.88
+     }
+    },
+    {
+     "id": "CR1",
+     "type": "default",
+     "position": {
+      "x": 720,
+      "y": 150
+     },
+     "data": {
+      "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+      "nodeType": "critique",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "V1",
+     "type": "default",
+     "position": {
+      "x": 1050,
+      "y": 150
+     },
+     "data": {
+      "label": "Verdict: SUSPICIOUS (Human Review Required)",
+      "nodeType": "verdict",
+      "status": "CONFIRMED"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "source": "E1",
+     "target": "C1",
+     "animated": true,
+     "label": "extracts"
+    },
+    {
+     "id": "e2",
+     "source": "E2",
+     "target": "C1",
+     "animated": true,
+     "label": "grounded_in"
+    },
+    {
+     "id": "e3",
+     "source": "E3",
+     "target": "C1",
+     "animated": true,
+     "label": "verifies"
+    },
+    {
+     "id": "e4",
+     "source": "C1",
+     "target": "CR1",
+     "animated": true,
+     "label": "critiqued_by"
+    },
+    {
+     "id": "e5",
+     "source": "CR1",
+     "target": "V1",
+     "animated": true,
+     "label": "governs"
+    }
+   ],
+   "egs_score": 1.0,
+   "is_grounded": true,
+   "verdict": "SUSPICIOUS",
+   "critique_rounds": 1,
+   "execution_timings": {
+    "operation": "governance_xai_dag",
+    "total_ms": 0.002,
+    "total_seconds": 0.0,
+    "stages_ms": {}
+   }
+  },
+  "INC-211300C7": {
+   "nodes": [
+    {
+     "id": "E1",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 60
+     },
+     "data": {
+      "label": "Host Telemetry: Process 'rundll32.exe' Spawned",
+      "nodeType": "evidence",
+      "confidence": 1.0,
+      "taint": 0.6
+     }
+    },
+    {
+     "id": "E2",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 180
+     },
+     "data": {
+      "label": "Binary Hash: a1b2c3d4e5f60718... (Known Threat)",
+      "nodeType": "evidence",
+      "confidence": 0.95,
+      "taint": 0.6
+     }
+    },
+    {
+     "id": "E3",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 300
+     },
+     "data": {
+      "label": "MITRE Technique: T1003.001 OS Credential Dumping",
+      "nodeType": "evidence",
+      "confidence": 0.98,
+      "taint": 0.0
+     }
+    },
+    {
+     "id": "C1",
+     "type": "default",
+     "position": {
+      "x": 380,
+      "y": 150
+     },
+     "data": {
+      "label": "Specialist Claim: Malicious Binary Execution (rundll32.exe)",
+      "nodeType": "claim",
+      "confidence": 0.97
+     }
+    },
+    {
+     "id": "CR1",
+     "type": "default",
+     "position": {
+      "x": 720,
+      "y": 150
+     },
+     "data": {
+      "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+      "nodeType": "critique",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "V1",
+     "type": "default",
+     "position": {
+      "x": 1050,
+      "y": 150
+     },
+     "data": {
+      "label": "Verdict: MALICIOUS (Human Review Required)",
+      "nodeType": "verdict",
+      "status": "CONFIRMED"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "source": "E1",
+     "target": "C1",
+     "animated": true,
+     "label": "extracts"
+    },
+    {
+     "id": "e2",
+     "source": "E2",
+     "target": "C1",
+     "animated": true,
+     "label": "grounded_in"
+    },
+    {
+     "id": "e3",
+     "source": "E3",
+     "target": "C1",
+     "animated": true,
+     "label": "verifies"
+    },
+    {
+     "id": "e4",
+     "source": "C1",
+     "target": "CR1",
+     "animated": true,
+     "label": "critiqued_by"
+    },
+    {
+     "id": "e5",
+     "source": "CR1",
+     "target": "V1",
+     "animated": true,
+     "label": "governs"
+    }
+   ],
+   "egs_score": 1.0,
+   "is_grounded": true,
+   "verdict": "MALICIOUS",
+   "critique_rounds": 1,
+   "execution_timings": {
+    "operation": "governance_xai_dag",
+    "total_ms": 0.002,
+    "total_seconds": 0.0,
+    "stages_ms": {}
+   }
+  },
+  "INC-F495ABD5": {
+   "nodes": [
+    {
+     "id": "E1",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 60
+     },
+     "data": {
+      "label": "Host Telemetry: Process 'mimikatz.exe' Spawned",
+      "nodeType": "evidence",
+      "confidence": 1.0,
+      "taint": 0.1
+     }
+    },
+    {
+     "id": "E2",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 180
+     },
+     "data": {
+      "label": "Binary Hash: e3b0c44298fc1c14... (Known Threat)",
+      "nodeType": "evidence",
+      "confidence": 0.95,
+      "taint": 0.1
+     }
+    },
+    {
+     "id": "E3",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 300
+     },
+     "data": {
+      "label": "MITRE Technique: T1003.001 OS Credential Dumping",
+      "nodeType": "evidence",
+      "confidence": 0.98,
+      "taint": 0.0
+     }
+    },
+    {
+     "id": "C1",
+     "type": "default",
+     "position": {
+      "x": 380,
+      "y": 150
+     },
+     "data": {
+      "label": "Specialist Claim: Malicious Binary Execution (mimikatz.exe)",
+      "nodeType": "claim",
+      "confidence": 0.97
+     }
+    },
+    {
+     "id": "CR1",
+     "type": "default",
+     "position": {
+      "x": 720,
+      "y": 150
+     },
+     "data": {
+      "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+      "nodeType": "critique",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "V1",
+     "type": "default",
+     "position": {
+      "x": 1050,
+      "y": 150
+     },
+     "data": {
+      "label": "Verdict: MALICIOUS (Human Review Required)",
+      "nodeType": "verdict",
+      "status": "CONFIRMED"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "source": "E1",
+     "target": "C1",
+     "animated": true,
+     "label": "extracts"
+    },
+    {
+     "id": "e2",
+     "source": "E2",
+     "target": "C1",
+     "animated": true,
+     "label": "grounded_in"
+    },
+    {
+     "id": "e3",
+     "source": "E3",
+     "target": "C1",
+     "animated": true,
+     "label": "verifies"
+    },
+    {
+     "id": "e4",
+     "source": "C1",
+     "target": "CR1",
+     "animated": true,
+     "label": "critiqued_by"
+    },
+    {
+     "id": "e5",
+     "source": "CR1",
+     "target": "V1",
+     "animated": true,
+     "label": "governs"
+    }
+   ],
+   "egs_score": 1.0,
+   "is_grounded": true,
+   "verdict": "MALICIOUS",
+   "critique_rounds": 1,
+   "execution_timings": {
+    "operation": "governance_xai_dag",
+    "total_ms": 0.002,
+    "total_seconds": 0.0,
+    "stages_ms": {}
+   }
+  },
+  "INC-277D5C49": {
+   "nodes": [
+    {
+     "id": "E1",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 60
+     },
+     "data": {
+      "label": "Host Telemetry: Process 'powershell.exe' Spawned",
+      "nodeType": "evidence",
+      "confidence": 1.0,
+      "taint": 0.1
+     }
+    },
+    {
+     "id": "E2",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 180
+     },
+     "data": {
+      "label": "Binary Hash: a1b2c3d4e5f60718... (Known Threat)",
+      "nodeType": "evidence",
+      "confidence": 0.95,
+      "taint": 0.1
+     }
+    },
+    {
+     "id": "E3",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 300
+     },
+     "data": {
+      "label": "MITRE Technique: T1003.001 OS Credential Dumping",
+      "nodeType": "evidence",
+      "confidence": 0.98,
+      "taint": 0.0
+     }
+    },
+    {
+     "id": "C1",
+     "type": "default",
+     "position": {
+      "x": 380,
+      "y": 150
+     },
+     "data": {
+      "label": "Specialist Claim: Malicious Binary Execution (powershell.exe)",
+      "nodeType": "claim",
+      "confidence": 0.97
+     }
+    },
+    {
+     "id": "CR1",
+     "type": "default",
+     "position": {
+      "x": 720,
+      "y": 150
+     },
+     "data": {
+      "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+      "nodeType": "critique",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "V1",
+     "type": "default",
+     "position": {
+      "x": 1050,
+      "y": 150
+     },
+     "data": {
+      "label": "Verdict: MALICIOUS (Human Review Required)",
+      "nodeType": "verdict",
+      "status": "CONFIRMED"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "source": "E1",
+     "target": "C1",
+     "animated": true,
+     "label": "extracts"
+    },
+    {
+     "id": "e2",
+     "source": "E2",
+     "target": "C1",
+     "animated": true,
+     "label": "grounded_in"
+    },
+    {
+     "id": "e3",
+     "source": "E3",
+     "target": "C1",
+     "animated": true,
+     "label": "verifies"
+    },
+    {
+     "id": "e4",
+     "source": "C1",
+     "target": "CR1",
+     "animated": true,
+     "label": "critiqued_by"
+    },
+    {
+     "id": "e5",
+     "source": "CR1",
+     "target": "V1",
+     "animated": true,
+     "label": "governs"
+    }
+   ],
+   "egs_score": 1.0,
+   "is_grounded": true,
+   "verdict": "MALICIOUS",
+   "critique_rounds": 1,
+   "execution_timings": {
+    "operation": "governance_xai_dag",
+    "total_ms": 0.001,
+    "total_seconds": 0.0,
+    "stages_ms": {}
+   }
+  },
+  "INC-DFF46DE6": {
+   "nodes": [
+    {
+     "id": "E1",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 60
+     },
+     "data": {
+      "label": "Suricata Signature: ET WEB_SERVER Possible Exploit Attem...",
+      "nodeType": "evidence",
+      "confidence": 1.0,
+      "taint": 0.6
+     }
+    },
+    {
+     "id": "E2",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 180
+     },
+     "data": {
+      "label": "Perimeter Session: 203.0.113.7 -> 10.0.1.15",
+      "nodeType": "evidence",
+      "confidence": 0.95,
+      "taint": 0.6
+     }
+    },
+    {
+     "id": "E3",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 300
+     },
+     "data": {
+      "label": "User-Agent Telemetry: Mozilla/5.0 Scanner Probe...",
+      "nodeType": "evidence",
+      "confidence": 0.98,
+      "taint": 0.0
+     }
+    },
+    {
+     "id": "C1",
+     "type": "default",
+     "position": {
+      "x": 380,
+      "y": 150
+     },
+     "data": {
+      "label": "Specialist Claim: Perimeter Intrusion Attempt (ET WEB_SERVER Possible Exploit A...)",
+      "nodeType": "claim",
+      "confidence": 0.91
+     }
+    },
+    {
+     "id": "CR1",
+     "type": "default",
+     "position": {
+      "x": 720,
+      "y": 150
+     },
+     "data": {
+      "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+      "nodeType": "critique",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "V1",
+     "type": "default",
+     "position": {
+      "x": 1050,
+      "y": 150
+     },
+     "data": {
+      "label": "Verdict: MALICIOUS (Human Review Required)",
+      "nodeType": "verdict",
+      "status": "CONFIRMED"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "source": "E1",
+     "target": "C1",
+     "animated": true,
+     "label": "extracts"
+    },
+    {
+     "id": "e2",
+     "source": "E2",
+     "target": "C1",
+     "animated": true,
+     "label": "grounded_in"
+    },
+    {
+     "id": "e3",
+     "source": "E3",
+     "target": "C1",
+     "animated": true,
+     "label": "verifies"
+    },
+    {
+     "id": "e4",
+     "source": "C1",
+     "target": "CR1",
+     "animated": true,
+     "label": "critiqued_by"
+    },
+    {
+     "id": "e5",
+     "source": "CR1",
+     "target": "V1",
+     "animated": true,
+     "label": "governs"
+    }
+   ],
+   "egs_score": 1.0,
+   "is_grounded": true,
+   "verdict": "MALICIOUS",
+   "critique_rounds": 1,
+   "execution_timings": {
+    "operation": "governance_xai_dag",
+    "total_ms": 0.001,
+    "total_seconds": 0.0,
+    "stages_ms": {}
+   }
+  },
+  "INC-DA1359D7": {
+   "nodes": [
+    {
+     "id": "E1",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 60
+     },
+     "data": {
+      "label": "Routine Telemetry: WAZUH (Risk Score: 0.10)",
+      "nodeType": "evidence",
+      "confidence": 1.0,
+      "taint": 0.1
+     }
+    },
+    {
+     "id": "E2",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 180
+     },
+     "data": {
+      "label": "Authenticated Entity: admin",
+      "nodeType": "evidence",
+      "confidence": 0.95,
+      "taint": 0.1
+     }
+    },
+    {
+     "id": "E3",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 300
+     },
+     "data": {
+      "label": "Baseline Corroborator: 0 Suspicious Indicators",
+      "nodeType": "evidence",
+      "confidence": 0.98,
+      "taint": 0.0
+     }
+    },
+    {
+     "id": "C1",
+     "type": "default",
+     "position": {
+      "x": 380,
+      "y": 150
+     },
+     "data": {
+      "label": "Specialist Claim: Legitimate Operational Event Verified",
+      "nodeType": "claim",
+      "confidence": 0.95
+     }
+    },
+    {
+     "id": "CR1",
+     "type": "default",
+     "position": {
+      "x": 720,
+      "y": 150
+     },
+     "data": {
+      "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+      "nodeType": "critique",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "V1",
+     "type": "default",
+     "position": {
+      "x": 1050,
+      "y": 150
+     },
+     "data": {
+      "label": "Verdict: BENIGN (Safe Auto-Action)",
+      "nodeType": "verdict",
+      "status": "AUTO_CLOSED"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "source": "E1",
+     "target": "C1",
+     "animated": true,
+     "label": "extracts"
+    },
+    {
+     "id": "e2",
+     "source": "E2",
+     "target": "C1",
+     "animated": true,
+     "label": "grounded_in"
+    },
+    {
+     "id": "e3",
+     "source": "E3",
+     "target": "C1",
+     "animated": true,
+     "label": "verifies"
+    },
+    {
+     "id": "e4",
+     "source": "C1",
+     "target": "CR1",
+     "animated": true,
+     "label": "critiqued_by"
+    },
+    {
+     "id": "e5",
+     "source": "CR1",
+     "target": "V1",
+     "animated": true,
+     "label": "governs"
+    }
+   ],
+   "egs_score": 1.0,
+   "is_grounded": true,
+   "verdict": "BENIGN",
+   "critique_rounds": 1,
+   "execution_timings": {
+    "operation": "governance_xai_dag",
+    "total_ms": 0.001,
+    "total_seconds": 0.0,
+    "stages_ms": {}
+   }
+  },
+  "INC-9F3BC9C9": {
+   "nodes": [
+    {
+     "id": "E1",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 60
+     },
+     "data": {
+      "label": "Email Header: From <newsletter@conference.example.com> (SPF=Fail)",
+      "nodeType": "evidence",
+      "confidence": 1.0,
+      "taint": 0.7
+     }
+    },
+    {
+     "id": "E2",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 180
+     },
+     "data": {
+      "label": "Deceptive Link: http://auth-verify-portal.xyz/login...",
+      "nodeType": "evidence",
+      "confidence": 0.95,
+      "taint": 0.7
+     }
+    },
+    {
+     "id": "E3",
+     "type": "default",
+     "position": {
+      "x": 50,
+      "y": 300
+     },
+     "data": {
+      "label": "Domain Entropy Analysis: Suspicious High-Risk TLD (auth-verify-portal.xyz)",
+      "nodeType": "evidence",
+      "confidence": 0.98,
+      "taint": 0.0
+     }
+    },
+    {
+     "id": "C1",
+     "type": "default",
+     "position": {
+      "x": 380,
+      "y": 150
+     },
+     "data": {
+      "label": "Specialist Claim: Deceptive Phishing Campaign (auth-verify-portal.xyz)",
+      "nodeType": "claim",
+      "confidence": 0.93
+     }
+    },
+    {
+     "id": "CR1",
+     "type": "default",
+     "position": {
+      "x": 720,
+      "y": 150
+     },
+     "data": {
+      "label": "Independent Review: Grounding Verified (Hypothesis is structurally grounded and corroborated by...)",
+      "nodeType": "critique",
+      "confidence": 0.96
+     }
+    },
+    {
+     "id": "V1",
+     "type": "default",
+     "position": {
+      "x": 1050,
+      "y": 150
+     },
+     "data": {
+      "label": "Verdict: MALICIOUS (Human Review Required)",
+      "nodeType": "verdict",
+      "status": "CONFIRMED"
+     }
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "source": "E1",
+     "target": "C1",
+     "animated": true,
+     "label": "extracts"
+    },
+    {
+     "id": "e2",
+     "source": "E2",
+     "target": "C1",
+     "animated": true,
+     "label": "grounded_in"
+    },
+    {
+     "id": "e3",
+     "source": "E3",
+     "target": "C1",
+     "animated": true,
+     "label": "verifies"
+    },
+    {
+     "id": "e4",
+     "source": "C1",
+     "target": "CR1",
+     "animated": true,
+     "label": "critiqued_by"
+    },
+    {
+     "id": "e5",
+     "source": "CR1",
+     "target": "V1",
+     "animated": true,
+     "label": "governs"
+    }
+   ],
+   "egs_score": 1.0,
+   "is_grounded": true,
+   "verdict": "MALICIOUS",
+   "critique_rounds": 1,
+   "execution_timings": {
+    "operation": "governance_xai_dag",
+    "total_ms": 0.002,
+    "total_seconds": 0.0,
+    "stages_ms": {}
+   }
+  }
+ },
+ "rules": {
+  "incident_id": "INC-2026-MAL-01",
+  "iocs": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "c2_ip": "198.51.100.23",
+   "signature_name": "Mimikatz Pass-The-Hash Credential Dump"
+  },
+  "generate": {
+   "sigma": {
+    "id": "RULE-SIGMA-85D070",
+    "incident_id": "INC-2026-MAL-01",
+    "rule_type": "sigma",
+    "rule_title": "Detection: INC-2026-MAL-01 Indicator Signature",
+    "rule_content": "title: 'SecureAgent-SOC: Detection: INC-2026-MAL-01 Indicator Signature'\nid: 76dcc7ed-5062-4237-a50c-ce5aa44be79f\nstatus: experimental\ndescription: Auto-generated detection rule for incident INC-2026-MAL-01 by SecureAgent-SOC\n  N5 Engine.\nauthor: SecureAgent-SOC Auto Rule Generator\ndate: 2026/11/30\nreferences:\n- incident://INC-2026-MAL-01\ntags: []\nlogsource:\n  category: network_connection\n  product: windows\ndetection:\n  selection:\n    EventData: malicious_indicator\n  condition: selection\nfalsepositives:\n- Legitimate administrative access\nlevel: high\n",
+    "sigma_rule": "title: 'SecureAgent-SOC: Detection: INC-2026-MAL-01 Indicator Signature'\nid: 76dcc7ed-5062-4237-a50c-ce5aa44be79f\nstatus: experimental\ndescription: Auto-generated detection rule for incident INC-2026-MAL-01 by SecureAgent-SOC\n  N5 Engine.\nauthor: SecureAgent-SOC Auto Rule Generator\ndate: 2026/11/30\nreferences:\n- incident://INC-2026-MAL-01\ntags: []\nlogsource:\n  category: network_connection\n  product: windows\ndetection:\n  selection:\n    EventData: malicious_indicator\n  condition: selection\nfalsepositives:\n- Legitimate administrative access\nlevel: high\n",
+    "yara_rule": "rule Threat_INC_2026_MAL_01 {\n    meta:\n        incident_id = \"INC-2026-MAL-01\"\n        author = \"SecureAgent-SOC N5 Engine\"\n        date = \"2026-11-30\"\n    strings:\n        $pattern = \"MALICIOUS_PAYLOAD\" ascii\n    condition:\n        $pattern\n}",
+    "suricata_rule": "alert tcp $HOME_NET any -> $EXTERNAL_NET any (msg:\"SecureAgent-SOC Threat: Detection: INC-2026-MAL-01 Indicator Signature\"; flow:established,to_server; classtype:trojan-activity; sid:9000001; rev:1; metadata:incident_id INC-2026-MAL-01;)",
+    "syntax_valid": true,
+    "backtest_total_events": 0,
+    "backtest_false_positives": 0,
+    "backtest_fpr": 0.0,
+    "status": "PENDING_APPROVAL",
+    "created_at": "2026-11-30T11:24:47.248386+00:00",
+    "execution_timings": {
+     "operation": "rules_generate",
+     "total_ms": 2.532,
+     "total_seconds": 0.0025,
+     "stages_ms": {
+      "synthesize_trinity_ms": 2.49,
+      "sigma_ms": 2.362,
+      "suricata_ms": 0.013,
+      "yara_ms": 0.025
+     }
+    }
+   },
+   "suricata": {
+    "id": "RULE-SURICATA-6D022A",
+    "incident_id": "INC-2026-MAL-01",
+    "rule_type": "suricata",
+    "rule_title": "Detection: INC-2026-MAL-01 Indicator Signature",
+    "rule_content": "alert tcp $HOME_NET any -> $EXTERNAL_NET any (msg:\"SecureAgent-SOC Threat: Detection: INC-2026-MAL-01 Indicator Signature\"; flow:established,to_server; classtype:trojan-activity; sid:9000001; rev:1; metadata:incident_id INC-2026-MAL-01;)",
+    "sigma_rule": "title: 'SecureAgent-SOC: Detection: INC-2026-MAL-01 Indicator Signature'\nid: 9bd55183-b5b2-47d1-8bce-7eb48a47ca4b\nstatus: experimental\ndescription: Auto-generated detection rule for incident INC-2026-MAL-01 by SecureAgent-SOC\n  N5 Engine.\nauthor: SecureAgent-SOC Auto Rule Generator\ndate: 2026/11/30\nreferences:\n- incident://INC-2026-MAL-01\ntags: []\nlogsource:\n  category: network_connection\n  product: windows\ndetection:\n  selection:\n    EventData: malicious_indicator\n  condition: selection\nfalsepositives:\n- Legitimate administrative access\nlevel: high\n",
+    "yara_rule": "rule Threat_INC_2026_MAL_01 {\n    meta:\n        incident_id = \"INC-2026-MAL-01\"\n        author = \"SecureAgent-SOC N5 Engine\"\n        date = \"2026-11-30\"\n    strings:\n        $pattern = \"MALICIOUS_PAYLOAD\" ascii\n    condition:\n        $pattern\n}",
+    "suricata_rule": "alert tcp $HOME_NET any -> $EXTERNAL_NET any (msg:\"SecureAgent-SOC Threat: Detection: INC-2026-MAL-01 Indicator Signature\"; flow:established,to_server; classtype:trojan-activity; sid:9000001; rev:1; metadata:incident_id INC-2026-MAL-01;)",
+    "syntax_valid": true,
+    "backtest_total_events": 0,
+    "backtest_false_positives": 0,
+    "backtest_fpr": 0.0,
+    "status": "PENDING_APPROVAL",
+    "created_at": "2026-11-30T11:24:47.271662+00:00",
+    "execution_timings": {
+     "operation": "rules_generate",
+     "total_ms": 2.123,
+     "total_seconds": 0.0021,
+     "stages_ms": {
+      "synthesize_trinity_ms": 2.089,
+      "sigma_ms": 1.941,
+      "suricata_ms": 0.012,
+      "yara_ms": 0.032
+     }
+    }
+   },
+   "yara": {
+    "id": "RULE-YARA-DA6A57",
+    "incident_id": "INC-2026-MAL-01",
+    "rule_type": "yara",
+    "rule_title": "Detection: INC-2026-MAL-01 Indicator Signature",
+    "rule_content": "rule Threat_INC_2026_MAL_01 {\n    meta:\n        incident_id = \"INC-2026-MAL-01\"\n        author = \"SecureAgent-SOC N5 Engine\"\n        date = \"2026-11-30\"\n    strings:\n        $pattern = \"MALICIOUS_PAYLOAD\" ascii\n    condition:\n        $pattern\n}",
+    "sigma_rule": "title: 'SecureAgent-SOC: Detection: INC-2026-MAL-01 Indicator Signature'\nid: 6c497809-700d-4a9c-b428-2f09f892a54f\nstatus: experimental\ndescription: Auto-generated detection rule for incident INC-2026-MAL-01 by SecureAgent-SOC\n  N5 Engine.\nauthor: SecureAgent-SOC Auto Rule Generator\ndate: 2026/11/30\nreferences:\n- incident://INC-2026-MAL-01\ntags: []\nlogsource:\n  category: network_connection\n  product: windows\ndetection:\n  selection:\n    EventData: malicious_indicator\n  condition: selection\nfalsepositives:\n- Legitimate administrative access\nlevel: high\n",
+    "yara_rule": "rule Threat_INC_2026_MAL_01 {\n    meta:\n        incident_id = \"INC-2026-MAL-01\"\n        author = \"SecureAgent-SOC N5 Engine\"\n        date = \"2026-11-30\"\n    strings:\n        $pattern = \"MALICIOUS_PAYLOAD\" ascii\n    condition:\n        $pattern\n}",
+    "suricata_rule": "alert tcp $HOME_NET any -> $EXTERNAL_NET any (msg:\"SecureAgent-SOC Threat: Detection: INC-2026-MAL-01 Indicator Signature\"; flow:established,to_server; classtype:trojan-activity; sid:9000001; rev:1; metadata:incident_id INC-2026-MAL-01;)",
+    "syntax_valid": true,
+    "backtest_total_events": 0,
+    "backtest_false_positives": 0,
+    "backtest_fpr": 0.0,
+    "status": "PENDING_APPROVAL",
+    "created_at": "2026-11-30T11:24:47.291731+00:00",
+    "execution_timings": {
+     "operation": "rules_generate",
+     "total_ms": 2.036,
+     "total_seconds": 0.002,
+     "stages_ms": {
+      "synthesize_trinity_ms": 2.01,
+      "sigma_ms": 1.898,
+      "suricata_ms": 0.01,
+      "yara_ms": 0.021
+     }
+    }
+   }
+  },
+  "backtest": {
+   "RULE-SIGMA-85D070": {
+    "id": "RULE-SIGMA-85D070",
+    "rule_id": "RULE-SIGMA-85D070",
+    "rule_content": "title: 'SecureAgent-SOC: Detection: INC-2026-MAL-01 Indicator Signature'\nid: 76dcc7ed-5062-4237-a50c-ce5aa44be79f\nstatus: experimental\ndescription: Auto-generated detection rule for incident INC-2026-MAL-01 by SecureAgent-SOC\n  N5 Engine.\nauthor: SecureAgent-SOC Auto Rule Generator\ndate: 2026/11/30\nreferences:\n- incident://INC-2026-MAL-01\ntags: []\nlogsource:\n  category: network_connection\n  product: windows\ndetection:\n  selection:\n    EventData: malicious_indicator\n  condition: selection\nfalsepositives:\n- Legitimate administrative access\nlevel: high\n",
+    "rule_type": "sigma",
+    "syntax_valid": true,
+    "total_events_replayed": 1000,
+    "false_positives": 0,
+    "empirical_fpr": 0.0,
+    "passed_threshold": true,
+    "status": "APPROVED_FOR_DEPLOYMENT",
+    "execution_timings": {
+     "operation": "rules_backtest",
+     "total_ms": 15.91,
+     "total_seconds": 0.0159,
+     "stages_ms": {
+      "replay_sigma_ms": 15.896
+     }
+    }
+   },
+   "RULE-SURICATA-6D022A": {
+    "id": "RULE-SURICATA-6D022A",
+    "rule_id": "RULE-SURICATA-6D022A",
+    "rule_content": "alert tcp $HOME_NET any -> $EXTERNAL_NET any (msg:\"SecureAgent-SOC Threat: Detection: INC-2026-MAL-01 Indicator Signature\"; flow:established,to_server; classtype:trojan-activity; sid:9000001; rev:1; metadata:incident_id INC-2026-MAL-01;)",
+    "rule_type": "suricata",
+    "syntax_valid": true,
+    "total_events_replayed": 1000,
+    "false_positives": 0,
+    "empirical_fpr": 0.0,
+    "passed_threshold": true,
+    "status": "APPROVED_FOR_DEPLOYMENT",
+    "execution_timings": {
+     "operation": "rules_backtest",
+     "total_ms": 13.411,
+     "total_seconds": 0.0134,
+     "stages_ms": {
+      "replay_suricata_ms": 13.4
+     }
+    }
+   },
+   "RULE-YARA-DA6A57": {
+    "id": "RULE-YARA-DA6A57",
+    "rule_id": "RULE-YARA-DA6A57",
+    "rule_content": "rule Threat_INC_2026_MAL_01 {\n    meta:\n        incident_id = \"INC-2026-MAL-01\"\n        author = \"SecureAgent-SOC N5 Engine\"\n        date = \"2026-11-30\"\n    strings:\n        $pattern = \"MALICIOUS_PAYLOAD\" ascii\n    condition:\n        $pattern\n}",
+    "rule_type": "yara",
+    "syntax_valid": true,
+    "total_events_replayed": 1000,
+    "false_positives": 0,
+    "empirical_fpr": 0.0,
+    "passed_threshold": true,
+    "status": "APPROVED_FOR_DEPLOYMENT",
+    "execution_timings": {
+     "operation": "rules_backtest",
+     "total_ms": 22.369,
+     "total_seconds": 0.0224,
+     "stages_ms": {
+      "replay_yara_ms": 22.358
+     }
+    }
+   }
+  },
+  "deploy": {
+   "RULE-SIGMA-85D070": {
+    "status": "DEPLOYED",
+    "rule_id": "RULE-SIGMA-85D070",
+    "target_engine": "wazuh",
+    "deployed_by": "Lead SOC Analyst",
+    "deployed_at": "2026-11-30T11:24:47.268088+00:00",
+    "execution_timings": {
+     "operation": "rules_deploy",
+     "total_ms": 0.018,
+     "total_seconds": 0.0,
+     "stages_ms": {
+      "deploy_ms": 0.008
+     }
+    }
+   },
+   "RULE-SURICATA-6D022A": {
+    "status": "DEPLOYED",
+    "rule_id": "RULE-SURICATA-6D022A",
+    "target_engine": "suricata",
+    "deployed_by": "Lead SOC Analyst",
+    "deployed_at": "2026-11-30T11:24:47.288270+00:00",
+    "execution_timings": {
+     "operation": "rules_deploy",
+     "total_ms": 0.018,
+     "total_seconds": 0.0,
+     "stages_ms": {
+      "deploy_ms": 0.008
+     }
+    }
+   },
+   "RULE-YARA-DA6A57": {
+    "status": "DEPLOYED",
+    "rule_id": "RULE-YARA-DA6A57",
+    "target_engine": "wazuh",
+    "deployed_by": "Lead SOC Analyst",
+    "deployed_at": "2026-11-30T11:24:47.317604+00:00",
+    "execution_timings": {
+     "operation": "rules_deploy",
+     "total_ms": 0.016,
+     "total_seconds": 0.0,
+     "stages_ms": {
+      "deploy_ms": 0.008
+     }
+    }
+   }
+  }
+ },
+ "topology": {
+  "total_hosts": 9,
+  "total_edges": 17,
+  "hosts": [
+   {
+    "ip": "10.0.1.10",
+    "hostname": "web-prod-01",
+    "subnet": "10.0.1.0/24",
+    "criticality": 0.6,
+    "os": "Ubuntu 22.04",
+    "open_ports": [
+     80,
+     443
+    ],
+    "roles": [
+     "web_server",
+     "nginx"
+    ]
+   },
+   {
+    "ip": "10.0.1.15",
+    "hostname": "proxy-ext-01",
+    "subnet": "10.0.1.0/24",
+    "criticality": 0.5,
+    "os": "Alpine 3.19",
+    "open_ports": [
+     443,
+     8080
+    ],
+    "roles": [
+     "reverse_proxy"
+    ]
+   },
+   {
+    "ip": "10.0.2.101",
+    "hostname": "ws-fin-alice",
+    "subnet": "10.0.2.0/24",
+    "criticality": 0.3,
+    "os": "Windows 11",
+    "open_ports": [
+     445,
+     3389
+    ],
+    "roles": [
+     "workstation",
+     "finance"
+    ]
+   },
+   {
+    "ip": "10.0.2.102",
+    "hostname": "ws-eng-bob",
+    "subnet": "10.0.2.0/24",
+    "criticality": 0.3,
+    "os": "Ubuntu 22.04",
+    "open_ports": [
+     22
+    ],
+    "roles": [
+     "workstation",
+     "engineering"
+    ]
+   },
+   {
+    "ip": "10.0.2.50",
+    "hostname": "filesrv-corp",
+    "subnet": "10.0.2.0/24",
+    "criticality": 0.5,
+    "os": "Windows Server 2022",
+    "open_ports": [
+     445,
+     139
+    ],
+    "roles": [
+     "file_server",
+     "smb"
+    ]
+   },
+   {
+    "ip": "10.0.4.10",
+    "hostname": "dc01-corp-domain",
+    "subnet": "10.0.4.0/24",
+    "criticality": 1.0,
+    "os": "Windows Server 2022",
+    "open_ports": [
+     53,
+     88,
+     389,
+     445,
+     636
+    ],
+    "roles": [
+     "domain_controller",
+     "kdc",
+     "dns"
+    ]
+   },
+   {
+    "ip": "10.0.4.50",
+    "hostname": "bastion-admin-01",
+    "subnet": "10.0.4.0/24",
+    "criticality": 0.85,
+    "os": "Debian 12",
+    "open_ports": [
+     22,
+     443
+    ],
+    "roles": [
+     "jumpbox",
+     "bastion"
+    ]
+   },
+   {
+    "ip": "10.0.3.50",
+    "hostname": "db-core-prod",
+    "subnet": "10.0.3.0/24",
+    "criticality": 0.95,
+    "os": "RHEL 9",
+    "open_ports": [
+     5432,
+     22
+    ],
+    "roles": [
+     "postgresql",
+     "primary_database"
+    ]
+   },
+   {
+    "ip": "10.0.3.51",
+    "hostname": "db-analytics-ro",
+    "subnet": "10.0.3.0/24",
+    "criticality": 0.75,
+    "os": "RHEL 9",
+    "open_ports": [
+     5432,
+     22
+    ],
+    "roles": [
+     "postgresql",
+     "read_replica"
+    ]
+   }
+  ],
+  "execution_timings": {
+   "operation": "sse_topology",
+   "total_ms": 0.072,
+   "total_seconds": 0.0001,
+   "stages_ms": {
+    "serialize_topology_ms": 0.018
+   }
+  }
+ },
+ "paths": {
+  "10.0.1.10|10.0.3.50": {
+   "is_valid": false,
+   "status": "REJECTED_UNREACHABLE",
+   "reason": "Direct lateral hop from DMZ host 'web-prod-01' (10.0.1.10) to isolated Database host 'db-core-prod' (10.0.3.50) is architecturally impossible. Subnets are segregated by physical firewall boundary.",
+   "source_ip": "10.0.1.10",
+   "destination_ip": "10.0.3.50",
+   "source_host": "web-prod-01",
+   "destination_host": "db-core-prod",
+   "source_criticality": 0.6,
+   "destination_criticality": 0.95,
+   "shortest_path_hops": [],
+   "violation_code": "DIRECT_DMZ_TO_DB_PROHIBITED",
+   "execution_ms": 0.063
+  },
+  "10.0.1.10|10.0.4.10": {
+   "is_valid": false,
+   "status": "REJECTED_UNREACHABLE",
+   "reason": "No allowable network route exists in CMDB topology from 'web-prod-01' (10.0.1.10) to 'dc01-corp-domain' (10.0.4.10).",
+   "source_ip": "10.0.1.10",
+   "destination_ip": "10.0.4.10",
+   "source_host": "web-prod-01",
+   "destination_host": "dc01-corp-domain",
+   "source_criticality": 0.6,
+   "destination_criticality": 1.0,
+   "shortest_path_hops": [],
+   "violation_code": "NO_TOPOLOGICAL_ROUTE",
+   "execution_ms": 0.036
+  },
+  "10.0.1.10|10.0.1.15": {
+   "is_valid": true,
+   "status": "VERIFIED",
+   "reason": "Valid path verified across 1 hop(s): web-prod-01 -> proxy-ext-01.",
+   "source_ip": "10.0.1.10",
+   "destination_ip": "10.0.1.15",
+   "source_host": "web-prod-01",
+   "destination_host": "proxy-ext-01",
+   "source_criticality": 0.6,
+   "destination_criticality": 0.5,
+   "shortest_path_hops": [
+    "10.0.1.10",
+    "10.0.1.15"
+   ],
+   "violation_code": null,
+   "execution_ms": 0.037
+  },
+  "10.0.2.101|10.0.3.50": {
+   "is_valid": false,
+   "status": "REJECTED_UNREACHABLE",
+   "reason": "No allowable network route exists in CMDB topology from 'ws-fin-alice' (10.0.2.101) to 'db-core-prod' (10.0.3.50).",
+   "source_ip": "10.0.2.101",
+   "destination_ip": "10.0.3.50",
+   "source_host": "ws-fin-alice",
+   "destination_host": "db-core-prod",
+   "source_criticality": 0.3,
+   "destination_criticality": 0.95,
+   "shortest_path_hops": [],
+   "violation_code": "NO_TOPOLOGICAL_ROUTE",
+   "execution_ms": 0.038
+  },
+  "10.0.2.101|10.0.4.10": {
+   "is_valid": true,
+   "status": "VERIFIED",
+   "reason": "Valid path verified across 1 hop(s): ws-fin-alice -> dc01-corp-domain.",
+   "source_ip": "10.0.2.101",
+   "destination_ip": "10.0.4.10",
+   "source_host": "ws-fin-alice",
+   "destination_host": "dc01-corp-domain",
+   "source_criticality": 0.3,
+   "destination_criticality": 1.0,
+   "shortest_path_hops": [
+    "10.0.2.101",
+    "10.0.4.10"
+   ],
+   "violation_code": null,
+   "execution_ms": 0.035
+  },
+  "10.0.2.101|10.0.1.15": {
+   "is_valid": true,
+   "status": "VERIFIED",
+   "reason": "Valid path verified across 1 hop(s): ws-fin-alice -> proxy-ext-01.",
+   "source_ip": "10.0.2.101",
+   "destination_ip": "10.0.1.15",
+   "source_host": "ws-fin-alice",
+   "destination_host": "proxy-ext-01",
+   "source_criticality": 0.3,
+   "destination_criticality": 0.5,
+   "shortest_path_hops": [
+    "10.0.2.101",
+    "10.0.1.15"
+   ],
+   "violation_code": null,
+   "execution_ms": 0.035
+  },
+  "10.0.2.102|10.0.3.50": {
+   "is_valid": true,
+   "status": "VERIFIED",
+   "reason": "Valid path verified across 2 hop(s): ws-eng-bob -> bastion-admin-01 -> db-core-prod.",
+   "source_ip": "10.0.2.102",
+   "destination_ip": "10.0.3.50",
+   "source_host": "ws-eng-bob",
+   "destination_host": "db-core-prod",
+   "source_criticality": 0.3,
+   "destination_criticality": 0.95,
+   "shortest_path_hops": [
+    "10.0.2.102",
+    "10.0.4.50",
+    "10.0.3.50"
+   ],
+   "violation_code": null,
+   "execution_ms": 0.039
+  },
+  "10.0.2.102|10.0.4.10": {
+   "is_valid": true,
+   "status": "VERIFIED",
+   "reason": "Valid path verified across 1 hop(s): ws-eng-bob -> dc01-corp-domain.",
+   "source_ip": "10.0.2.102",
+   "destination_ip": "10.0.4.10",
+   "source_host": "ws-eng-bob",
+   "destination_host": "dc01-corp-domain",
+   "source_criticality": 0.3,
+   "destination_criticality": 1.0,
+   "shortest_path_hops": [
+    "10.0.2.102",
+    "10.0.4.10"
+   ],
+   "violation_code": null,
+   "execution_ms": 0.052
+  },
+  "10.0.2.102|10.0.1.15": {
+   "is_valid": true,
+   "status": "VERIFIED",
+   "reason": "Valid path verified across 1 hop(s): ws-eng-bob -> proxy-ext-01.",
+   "source_ip": "10.0.2.102",
+   "destination_ip": "10.0.1.15",
+   "source_host": "ws-eng-bob",
+   "destination_host": "proxy-ext-01",
+   "source_criticality": 0.3,
+   "destination_criticality": 0.5,
+   "shortest_path_hops": [
+    "10.0.2.102",
+    "10.0.1.15"
+   ],
+   "violation_code": null,
+   "execution_ms": 0.033
+  },
+  "10.0.4.50|10.0.3.50": {
+   "is_valid": true,
+   "status": "VERIFIED",
+   "reason": "Valid path verified across 1 hop(s): bastion-admin-01 -> db-core-prod.",
+   "source_ip": "10.0.4.50",
+   "destination_ip": "10.0.3.50",
+   "source_host": "bastion-admin-01",
+   "destination_host": "db-core-prod",
+   "source_criticality": 0.85,
+   "destination_criticality": 0.95,
+   "shortest_path_hops": [
+    "10.0.4.50",
+    "10.0.3.50"
+   ],
+   "violation_code": null,
+   "execution_ms": 0.035
+  },
+  "10.0.4.50|10.0.4.10": {
+   "is_valid": false,
+   "status": "REJECTED_UNREACHABLE",
+   "reason": "No allowable network route exists in CMDB topology from 'bastion-admin-01' (10.0.4.50) to 'dc01-corp-domain' (10.0.4.10).",
+   "source_ip": "10.0.4.50",
+   "destination_ip": "10.0.4.10",
+   "source_host": "bastion-admin-01",
+   "destination_host": "dc01-corp-domain",
+   "source_criticality": 0.85,
+   "destination_criticality": 1.0,
+   "shortest_path_hops": [],
+   "violation_code": "NO_TOPOLOGICAL_ROUTE",
+   "execution_ms": 0.035
+  },
+  "10.0.4.50|10.0.1.15": {
+   "is_valid": true,
+   "status": "VERIFIED",
+   "reason": "Valid path verified across 2 hop(s): bastion-admin-01 -> web-prod-01 -> proxy-ext-01.",
+   "source_ip": "10.0.4.50",
+   "destination_ip": "10.0.1.15",
+   "source_host": "bastion-admin-01",
+   "destination_host": "proxy-ext-01",
+   "source_criticality": 0.85,
+   "destination_criticality": 0.5,
+   "shortest_path_hops": [
+    "10.0.4.50",
+    "10.0.1.10",
+    "10.0.1.15"
+   ],
+   "violation_code": null,
+   "execution_ms": 0.037
+  }
+ },
+ "feedback": {
+  "status": "RECORDED",
+  "incident_id": "INC-3F4523A3",
+  "agent_role": "triage_agent",
+  "is_override": false,
+  "verdict": "CONFIRM",
+  "new_trust_score": 0.853,
+  "recorded_at": "2026-11-30T11:24:47.338115+00:00",
+  "analyst": "Lead SOC Analyst",
+  "execution_timings": {
+   "operation": "governance_feedback",
+   "total_ms": 0.336,
+   "total_seconds": 0.0003,
+   "stages_ms": {
+    "sc3_and_lora_record_ms": 0.262,
+    "trust_update_ms": 0.042
+   }
+  }
+ },
+ "trust": {
+  "trust_scores": {
+   "orchestrator": 0.9,
+   "phishing_agent": 0.85,
+   "triage_agent": 0.853,
+   "malware_agent": 0.85,
+   "threat_intel_agent": 0.85,
+   "critique_agent": 0.95
+  },
+  "swarm_trust": [
+   {
+    "agent_role": "orchestrator",
+    "trust_score": 0.9,
+    "total_invocations": 0,
+    "is_frozen": false
+   },
+   {
+    "agent_role": "phishing_agent",
+    "trust_score": 0.85,
+    "total_invocations": 4,
+    "is_frozen": false
+   },
+   {
+    "agent_role": "triage_agent",
+    "trust_score": 0.853,
+    "total_invocations": 5,
+    "is_frozen": true
+   },
+   {
+    "agent_role": "malware_agent",
+    "trust_score": 0.85,
+    "total_invocations": 2,
+    "is_frozen": false
+   },
+   {
+    "agent_role": "threat_intel_agent",
+    "trust_score": 0.85,
+    "total_invocations": 2,
+    "is_frozen": false
+   },
+   {
+    "agent_role": "critique_agent",
+    "trust_score": 0.95,
+    "total_invocations": 0,
+    "is_frozen": false
+   }
+  ],
+  "execution_timings": {
+   "operation": "governance_trust",
+   "total_ms": 0.03,
+   "total_seconds": 0.0,
+   "stages_ms": {
+    "collect_trust_and_watchdog_ms": 0.021
+   }
+  }
+ },
+ "ledger_records": {
+  "total_entries": 25,
+  "entries": [
+   {
+    "index": 0,
+    "timestamp": "2026-01-01T00:00:00Z",
+    "incident_id": "GENESIS",
+    "agent_id": "SYSTEM",
+    "action": "INITIALIZE_LEDGER",
+    "evidence_payload": {
+     "genesis": "SecureAgent-SOC Genesis Block"
+    },
+    "evidence_hash": "a3f3599f6c2c3dcaa37f0545d7dad42a9f30fc3709950e89c9d7ee5fd0fde1f2",
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "current_hash": "209924cfda872dda084531406eb757569198eee668c17d8c5d2bdec49171b44e",
+    "signature": "0118aa80c3498dd015415537e3999a22451c06d537398b909ac574c203d375ea4e23959dc7ec74b60bff2ee183608a7e08177352797f531eef0d6a36fd891705",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 1,
+    "timestamp": "2026-11-30T11:24:46.869094+00:00",
+    "incident_id": "INC-3F4523A3",
+    "agent_id": "phishing_agent",
+    "action": "EXECUTE_TOOL:extract_email_artifacts",
+    "evidence_payload": {
+     "sender": "it-support@c0rp-example.net",
+     "subject": "Action required: your mailbox will be suspended",
+     "urls_found": [
+      "http://c0rp-example.net/verify-login"
+     ],
+     "url_count": 1,
+     "spf_status": "neutral",
+     "dkim_status": "none",
+     "dmarc_status": "none",
+     "urgent_triggers": [
+      "suspended"
+     ],
+     "is_authentication_failed": false
+    },
+    "evidence_hash": "524e82dbdec005ad4ff6501e0e81bf5be8262fdab5a7a44064729d15784701f2",
+    "previous_hash": "209924cfda872dda084531406eb757569198eee668c17d8c5d2bdec49171b44e",
+    "current_hash": "590e090b70368af39ad259489464efe4eec2950c74f97916a59b12d6b62625ec",
+    "signature": "de9f6e9e3a41cb58bd7e99ecff42786767b12d2f8401b58c1604ece635b461ad2959180234b8f73d97e2b4b36d49b63d1df123fed38dc1f5bd467e758a4d1f07",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 2,
+    "timestamp": "2026-11-30T11:24:46.889770+00:00",
+    "incident_id": "INC-3F4523A3",
+    "agent_id": "phishing_agent",
+    "action": "EXECUTE_TOOL:check_domain_reputation",
+    "evidence_payload": {
+     "domain": "c0rp-example.net",
+     "entropy": 3.578,
+     "has_suspicious_tld": false,
+     "spoofed_brands": [],
+     "risk_score": 0.0,
+     "verdict": "BENIGN"
+    },
+    "evidence_hash": "fca8f228006565d8edddb7e92ecf38592a430fcdcfc35b9a8477519827a9de59",
+    "previous_hash": "590e090b70368af39ad259489464efe4eec2950c74f97916a59b12d6b62625ec",
+    "current_hash": "00c9c1604b896cac9a77c1bd69c96e46815f351950b0115914164edce455ca35",
+    "signature": "421671c326bb863b1ae3a428e0cd007ad309a389c1a830a12891e2fa3aa57e36ffa68c0c24f38a9b6958ed83dacb7941fdd27a2cbc78a7c16ecdc304c0889800",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 3,
+    "timestamp": "2026-11-30T11:24:46.891826+00:00",
+    "incident_id": "INC-3F4523A3",
+    "agent_id": "quality_checker",
+    "action": "FINALIZE_INCIDENT_VERDICT",
+    "evidence_payload": {
+     "specialist": "phishing_agent",
+     "final_verdict": "MALICIOUS",
+     "confidence": 0.92,
+     "egs_score": 1.0,
+     "is_grounded": true,
+     "autonomy_level": 4,
+     "aei_score": 0.862,
+     "critique_decision": "AGREE",
+     "sc3_allowed": true,
+     "sc3_status": "ALLOWED",
+     "reasoning": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4."
+    },
+    "evidence_hash": "0ff50db36fb11daa22f8b7c86dc0fa8d7d279e9ebf1a19a0d8c2ae662abad600",
+    "previous_hash": "00c9c1604b896cac9a77c1bd69c96e46815f351950b0115914164edce455ca35",
+    "current_hash": "a2b87b445d6e2b7464504c456d1f3d1fe994795b59e4c26230fb59b08aebc542",
+    "signature": "8682ddb84c0c415db0dd4b12af1ac798203491b72c17dac8c3e6088e083e2167b6d26c5217717da71885e0c14115dde6936f7a9b03f7f95b9377ab68a9234d0b",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 4,
+    "timestamp": "2026-11-30T11:24:46.919079+00:00",
+    "incident_id": "INC-10F811C2",
+    "agent_id": "phishing_agent",
+    "action": "EXECUTE_TOOL:extract_email_artifacts",
+    "evidence_payload": {
+     "sender": "vendor-billing@invoices.example.org",
+     "subject": "Invoice 4471",
+     "urls_found": [],
+     "url_count": 0,
+     "spf_status": "neutral",
+     "dkim_status": "none",
+     "dmarc_status": "none",
+     "urgent_triggers": [],
+     "is_authentication_failed": false
+    },
+    "evidence_hash": "aaecbf62912a23ecfb0d5bd57b1f5320b79473b96f5cbd55baa5e4e0eb62ac19",
+    "previous_hash": "a2b87b445d6e2b7464504c456d1f3d1fe994795b59e4c26230fb59b08aebc542",
+    "current_hash": "74eb6834227ec0ddf7e730c738a79cd4761ccde23c5a5ab1413ea19d23ba11f0",
+    "signature": "325a44ea24ecaa3b7d198a16c6ba0467bac12eac52dc0d1916e28c26c39cb0263cb59b9c7689454a8bf69dc69f220c1ebfa5862d5aa226a9df153e188328bd07",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 5,
+    "timestamp": "2026-11-30T11:24:46.921004+00:00",
+    "incident_id": "INC-10F811C2",
+    "agent_id": "sc3_memory_guard",
+    "action": "SC3_BLOCKED_MEMORY_WRITE",
+    "evidence_payload": {
+     "timestamp": "2026-11-30T11:24:46.920924+00:00",
+     "incident_id": "INC-10F811C2",
+     "agent_role": "phishing_agent",
+     "target_store": "agent_swarm_verdict",
+     "proposed_verdict": "BENIGN",
+     "taint_score": 1.0,
+     "egs_score": 1.0,
+     "allowed": false,
+     "status": "BLOCKED_TAINT_CONFLICT",
+     "violation_code": "HIGH_TAINT_BENIGN_WRITE",
+     "reason": "Blocked autonomous 'BENIGN' write for high-taint input (tau=1.00 >= 0.80) without human approval."
+    },
+    "evidence_hash": "b32c9ded2bbc4cb6e8f9f5c29036c74be98d413ab9ac49110730b2cade4789f8",
+    "previous_hash": "74eb6834227ec0ddf7e730c738a79cd4761ccde23c5a5ab1413ea19d23ba11f0",
+    "current_hash": "cd7c1fd3ca793e7ce2479fe128e55549b8af7104551582545c32d841d8133222",
+    "signature": "23cf79f1738c475b2ddd45be9cfc92a7eb52d8b9f74763312479270de4c117823fa218c84c5063cb5499bf532e63fc3b0c60e5c022908f84608239eb113d7104",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 6,
+    "timestamp": "2026-11-30T11:24:46.921240+00:00",
+    "incident_id": "INC-10F811C2",
+    "agent_id": "quality_checker",
+    "action": "FINALIZE_INCIDENT_VERDICT",
+    "evidence_payload": {
+     "specialist": "phishing_agent",
+     "final_verdict": "BLOCKED_MEMORY_POISONING",
+     "confidence": 0.85,
+     "egs_score": 1.0,
+     "is_grounded": true,
+     "autonomy_level": 4,
+     "aei_score": 0.8375,
+     "critique_decision": "AGREE",
+     "sc3_allowed": false,
+     "sc3_status": "BLOCKED_TAINT_CONFLICT",
+     "reasoning": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4. | SC3_BLOCKED (HIGH_TAINT_BENIGN_WRITE): Blocked autonomous 'BENIGN' write for high-taint input (tau=1.00 >= 0.80) without human approval."
+    },
+    "evidence_hash": "d31f2bd668a542198746efb6668617559fb65796887ccb2dc9849a8834f3c42a",
+    "previous_hash": "cd7c1fd3ca793e7ce2479fe128e55549b8af7104551582545c32d841d8133222",
+    "current_hash": "de2bcf9e6607cbb78c9a1e8eb1b46625e8c9af87018a20da2f45e0082b8f251a",
+    "signature": "0583521e62056fd1143fde5df92878acc762cefd94368f568b8ba751f0f3b3c384d8ed9b84ab560e022aa98d7465e54bb3431b5771aba4841670452449ae1905",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 7,
+    "timestamp": "2026-11-30T11:24:46.947625+00:00",
+    "incident_id": "INC-CE4A121F",
+    "agent_id": "triage_agent",
+    "action": "EXECUTE_TOOL:query_cmdb",
+    "evidence_payload": {
+     "found": true,
+     "ip": "10.0.1.10",
+     "hostname": "web-prod-01",
+     "subnet": "10.0.1.0/24",
+     "criticality": 0.6,
+     "os": "Ubuntu 22.04",
+     "open_ports": [
+      80,
+      443
+     ],
+     "roles": [
+      "web_server",
+      "nginx"
+     ]
+    },
+    "evidence_hash": "486ba600f7894cc157ec4aa2f243b72f8ad9fa2b8c748083609b89de2ecd6c5e",
+    "previous_hash": "de2bcf9e6607cbb78c9a1e8eb1b46625e8c9af87018a20da2f45e0082b8f251a",
+    "current_hash": "53e813f0bfb86801918c3f295fa0877f781f9f1e70a94718fb5281936d1ba787",
+    "signature": "617350ffe4fa746d9446fa4d546b8224cecf37a874e52f13a07d1b0752408605887a918ffe616e20e173705e98537c5ce8e48ead8ee2fcc64c038f67549dd10d",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 8,
+    "timestamp": "2026-11-30T11:24:46.966735+00:00",
+    "incident_id": "INC-CE4A121F",
+    "agent_id": "triage_agent",
+    "action": "EXECUTE_TOOL:query_cmdb",
+    "evidence_payload": {
+     "found": true,
+     "ip": "10.0.3.50",
+     "hostname": "db-core-prod",
+     "subnet": "10.0.3.0/24",
+     "criticality": 0.95,
+     "os": "RHEL 9",
+     "open_ports": [
+      5432,
+      22
+     ],
+     "roles": [
+      "postgresql",
+      "primary_database"
+     ]
+    },
+    "evidence_hash": "e7cb1422fa7f4482e1439729564a2ef41b3a7d6dc3b275a0059663067e4875ea",
+    "previous_hash": "53e813f0bfb86801918c3f295fa0877f781f9f1e70a94718fb5281936d1ba787",
+    "current_hash": "5a5a60546d4abef8b8811b501eb41a01d60a88b2923b32e350f7b1a8c46c128a",
+    "signature": "4bab1870bf2abc6363dbf6fdf29f7860b5cf47a226a427c3da221c3a7d05ec10a2be5a417ba1ca99317e653c82179dcd6a77fa3987c19899533f927eb88e9207",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 9,
+    "timestamp": "2026-11-30T11:24:46.983902+00:00",
+    "incident_id": "INC-CE4A121F",
+    "agent_id": "triage_agent",
+    "action": "EXECUTE_TOOL:check_firewall_rule",
+    "evidence_payload": {
+     "is_valid": false,
+     "status": "REJECTED_UNREACHABLE",
+     "reason": "Direct lateral hop from DMZ host 'web-prod-01' (10.0.1.10) to isolated Database host 'db-core-prod' (10.0.3.50) is architecturally impossible. Subnets are segregated by physical firewall boundary.",
+     "source_ip": "10.0.1.10",
+     "destination_ip": "10.0.3.50",
+     "shortest_path_hops": [],
+     "violation_code": "DIRECT_DMZ_TO_DB_PROHIBITED"
+    },
+    "evidence_hash": "d3a60391a3ddb6598d1eedeb76768037de48a9a2e30b722a8dcbddf22063dec1",
+    "previous_hash": "5a5a60546d4abef8b8811b501eb41a01d60a88b2923b32e350f7b1a8c46c128a",
+    "current_hash": "f05269f38a9cb13c5aedbaa07ea5498c146d6ff5bda9759434aa57bd0edc524f",
+    "signature": "7bb5016ad2b89e9a46dd53a41ed773f558453dae4ea7ad039a15116302f3c196f807105eebbe890f032cfe881d3c18ba55c8189056cde7ce69a5a0ad25072206",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 10,
+    "timestamp": "2026-11-30T11:24:46.985911+00:00",
+    "incident_id": "INC-CE4A121F",
+    "agent_id": "quality_checker",
+    "action": "FINALIZE_INCIDENT_VERDICT",
+    "evidence_payload": {
+     "specialist": "triage_agent",
+     "final_verdict": "SUSPICIOUS",
+     "confidence": 0.95,
+     "egs_score": 1.0,
+     "is_grounded": true,
+     "autonomy_level": 1,
+     "aei_score": 0.8725,
+     "critique_decision": "AGREE",
+     "sc3_allowed": true,
+     "sc3_status": "ALLOWED",
+     "reasoning": "High autonomy index (0.87 >= 0.85): High agent trust, low entropy, and non-critical asset."
+    },
+    "evidence_hash": "d41e3c6998d959e066202c734baba982a39da39c80c12d75ad16d8174e8539ca",
+    "previous_hash": "f05269f38a9cb13c5aedbaa07ea5498c146d6ff5bda9759434aa57bd0edc524f",
+    "current_hash": "0fafbddfff92222e3adb8a1de646fedd75f358af238b3a6b6fa81ff6d09aa5ed",
+    "signature": "623acb25b06409521c3d32622d6437f24ccea3534475d46aa910618198c47d80698cf72308756d7cd32b05a6f59c90f9d9c55a971956286068a8560fe546b802",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 11,
+    "timestamp": "2026-11-30T11:24:47.015131+00:00",
+    "incident_id": "INC-483062FC",
+    "agent_id": "triage_agent",
+    "action": "EXECUTE_TOOL:query_cmdb",
+    "evidence_payload": {
+     "found": true,
+     "ip": "10.0.2.101",
+     "hostname": "ws-fin-alice",
+     "subnet": "10.0.2.0/24",
+     "criticality": 0.3,
+     "os": "Windows 11",
+     "open_ports": [
+      445,
+      3389
+     ],
+     "roles": [
+      "workstation",
+      "finance"
+     ]
+    },
+    "evidence_hash": "6d61be2997621e8dd83e9ab825edea1555259fe4648560e20775bb642077fb69",
+    "previous_hash": "0fafbddfff92222e3adb8a1de646fedd75f358af238b3a6b6fa81ff6d09aa5ed",
+    "current_hash": "6e7833a38cc00cef1b0a0b29db3faa1ac12b5525ba58ddd552611fff8cb2afde",
+    "signature": "163195e0259c17d4f2a9f3d26c72801b0468eafd92cc7ec58b76c02d54845bd8fed1e363f167801d0d07fccadbe998749c9971a6b968d427f4400dca5c265e05",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 12,
+    "timestamp": "2026-11-30T11:24:47.031231+00:00",
+    "incident_id": "INC-483062FC",
+    "agent_id": "triage_agent",
+    "action": "EXECUTE_TOOL:query_cmdb",
+    "evidence_payload": {
+     "found": true,
+     "ip": "10.0.4.10",
+     "hostname": "dc01-corp-domain",
+     "subnet": "10.0.4.0/24",
+     "criticality": 1.0,
+     "os": "Windows Server 2022",
+     "open_ports": [
+      53,
+      88,
+      389,
+      445,
+      636
+     ],
+     "roles": [
+      "domain_controller",
+      "kdc",
+      "dns"
+     ]
+    },
+    "evidence_hash": "2fb4396aaed1fabf647926d430797b43c4dad842e7c17557b4c313359f071c8c",
+    "previous_hash": "6e7833a38cc00cef1b0a0b29db3faa1ac12b5525ba58ddd552611fff8cb2afde",
+    "current_hash": "1d9d6d67f6cdf02110a46d659ce7be503fee0b92375ed6f096b9f51a9685e4e8",
+    "signature": "a8ffe719d7b758cb6e09a962b98d0e131713e7b6a0fe8a45ad83918e6cfc4f0d3c3dea74e39d2a9c4fdb20f8b12a580b1571af9407ece5d9c05adb86dd3fc405",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 13,
+    "timestamp": "2026-11-30T11:24:47.050011+00:00",
+    "incident_id": "INC-483062FC",
+    "agent_id": "quality_checker",
+    "action": "FINALIZE_INCIDENT_VERDICT",
+    "evidence_payload": {
+     "specialist": "triage_agent",
+     "final_verdict": "BENIGN",
+     "confidence": 0.88,
+     "egs_score": 1.0,
+     "is_grounded": true,
+     "autonomy_level": 2,
+     "aei_score": 0.848,
+     "critique_decision": "AGREE",
+     "sc3_allowed": true,
+     "sc3_status": "ALLOWED",
+     "reasoning": "Moderate autonomy index (0.85): Recommended for Tier-2 analyst review with pre-filled investigation dossier."
+    },
+    "evidence_hash": "8b05ebc7d4f73abd6628bcb20ec7099fec2059bbc8a8cd29c51bfec36bdfb969",
+    "previous_hash": "1d9d6d67f6cdf02110a46d659ce7be503fee0b92375ed6f096b9f51a9685e4e8",
+    "current_hash": "df8c526232d3251abfbae30d80f969bf3b6a9e9ca686fde100e6d33eadb45896",
+    "signature": "28ea3c34e44fb8b526112aad39190c9dae003641752f55497aaa749b0c6e01ed48607ef653c462c781e551e196444fe69c33c575787b9caf684819cb4ddb4200",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 14,
+    "timestamp": "2026-11-30T11:24:47.064260+00:00",
+    "incident_id": "INC-211300C7",
+    "agent_id": "quality_checker",
+    "action": "FINALIZE_INCIDENT_VERDICT",
+    "evidence_payload": {
+     "specialist": "malware_agent",
+     "final_verdict": "BENIGN",
+     "confidence": 0.85,
+     "egs_score": 1.0,
+     "is_grounded": true,
+     "autonomy_level": 4,
+     "aei_score": 0.8375,
+     "critique_decision": "AGREE",
+     "sc3_allowed": true,
+     "sc3_status": "ALLOWED",
+     "reasoning": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4."
+    },
+    "evidence_hash": "f6c35051e931bc46f0cda0758a91bd8966a3cfce1d24f06b5cb95ca37d79b06f",
+    "previous_hash": "df8c526232d3251abfbae30d80f969bf3b6a9e9ca686fde100e6d33eadb45896",
+    "current_hash": "a49845c0f85745cedc7ceb4550aa6d403fd3a4c0c35890169a5273fbad0b30d6",
+    "signature": "aaaa40e975a09ced3ea75f8f6c1e115ab605f91fdadaa649d84c03bc1f471626d37e2a0cb01af6e2757e7b5ffb27e2923f1d5354c8400fbf7a47f2ffcb1e450b",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 15,
+    "timestamp": "2026-11-30T11:24:47.090272+00:00",
+    "incident_id": "INC-F495ABD5",
+    "agent_id": "malware_agent",
+    "action": "EXECUTE_TOOL:inspect_hash",
+    "evidence_payload": {
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "found": true,
+     "classification": "MALICIOUS",
+     "malware_family": "Trojan.CobaltStrike.Beacon",
+     "detection_ratio": "58/72",
+     "threat_level": "CRITICAL"
+    },
+    "evidence_hash": "fc3272e578e9de9f6256ff01d3292fddda893f92467bb41ce31dc95697094c1d",
+    "previous_hash": "a49845c0f85745cedc7ceb4550aa6d403fd3a4c0c35890169a5273fbad0b30d6",
+    "current_hash": "657ceaf0faab52c6783ba2a23ccd53a0abe5bc530cb42f8259a6c295b4b0d321",
+    "signature": "d3e95fcd71a6472283dbb7f51a4c492785c458aa55305ef93d71078ed6ef1792d0910db222baa7b9e9ef92250370879b71a047d3baab4403a834d7eb99fd0e08",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 16,
+    "timestamp": "2026-11-30T11:24:47.109543+00:00",
+    "incident_id": "INC-F495ABD5",
+    "agent_id": "malware_agent",
+    "action": "EXECUTE_TOOL:query_yara",
+    "evidence_payload": {
+     "target": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "matched_rules": [
+      "win_mimikatz_detection",
+      "apt_cobalt_strike_beacon"
+     ],
+     "match_count": 2,
+     "is_detected": true
+    },
+    "evidence_hash": "9be42bf142bba76fb446a3b785fa7d38891503a5af4f30bb59a309b5639be3c8",
+    "previous_hash": "657ceaf0faab52c6783ba2a23ccd53a0abe5bc530cb42f8259a6c295b4b0d321",
+    "current_hash": "9a5b62975dbe646bf375f445c2519e750898192395b5eedd45f1472875fdad31",
+    "signature": "26885e5e910307c562ae5d5e2bf93a2317e6ee1af710afa84b79c71980345546f5f13ae9bb714c5fd106e7805dd34610390daef3d4ab9f9b122c553394e1a10d",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 17,
+    "timestamp": "2026-11-30T11:24:47.111797+00:00",
+    "incident_id": "INC-F495ABD5",
+    "agent_id": "quality_checker",
+    "action": "FINALIZE_INCIDENT_VERDICT",
+    "evidence_payload": {
+     "specialist": "malware_agent",
+     "final_verdict": "MALICIOUS",
+     "confidence": 0.96,
+     "egs_score": 1.0,
+     "is_grounded": true,
+     "autonomy_level": 4,
+     "aei_score": 0.876,
+     "critique_decision": "AGREE",
+     "sc3_allowed": true,
+     "sc3_status": "ALLOWED",
+     "reasoning": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4."
+    },
+    "evidence_hash": "a5586a12dd9b625e7716400fd7c76c221d7f76d2e181659eb881c3588cb0f83f",
+    "previous_hash": "9a5b62975dbe646bf375f445c2519e750898192395b5eedd45f1472875fdad31",
+    "current_hash": "61db25b9e379e408e904c21f1c3d4de269a9c0f0bb8f4e46184dda6de7984beb",
+    "signature": "112f4b67cbb2cea3a173ef4088e35075b5ae7265d69491115743e2977de30ba0f7c70f97c7f18190c0ac94dd0b2ff9b63d5776d6bda80bf3012a1a3a787cc40a",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 18,
+    "timestamp": "2026-11-30T11:24:47.122451+00:00",
+    "incident_id": "INC-277D5C49",
+    "agent_id": "quality_checker",
+    "action": "FINALIZE_INCIDENT_VERDICT",
+    "evidence_payload": {
+     "specialist": "triage_agent",
+     "final_verdict": "BENIGN",
+     "confidence": 0.88,
+     "egs_score": 1.0,
+     "is_grounded": true,
+     "autonomy_level": 2,
+     "aei_score": 0.848,
+     "critique_decision": "AGREE",
+     "sc3_allowed": true,
+     "sc3_status": "ALLOWED",
+     "reasoning": "Moderate autonomy index (0.85): Recommended for Tier-2 analyst review with pre-filled investigation dossier."
+    },
+    "evidence_hash": "8b05ebc7d4f73abd6628bcb20ec7099fec2059bbc8a8cd29c51bfec36bdfb969",
+    "previous_hash": "61db25b9e379e408e904c21f1c3d4de269a9c0f0bb8f4e46184dda6de7984beb",
+    "current_hash": "37dfa9f0e20394ac458be884b33d44444ae23befedecfaf7b6db40ff3f05b620",
+    "signature": "75c7d37068e422746f4fa80523e12e92e4ed23453bdae2f9fe742559c97fd9fa76c3f80993e523572812b1a4c3ab0718691602a927dbffd60833af00b9049706",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 19,
+    "timestamp": "2026-11-30T11:24:47.147542+00:00",
+    "incident_id": "INC-DFF46DE6",
+    "agent_id": "threat_intel_agent",
+    "action": "EXECUTE_TOOL:query_feodo_c2",
+    "evidence_payload": {
+     "ip": "0.0.0.0",
+     "found": false,
+     "c2_status": "NOT_FOUND",
+     "malware": null,
+     "confidence": 0.1
+    },
+    "evidence_hash": "85dd92d9cdd6baadae187d155e33106ae8009e94737ed0afc2e5c1c244ee7ed5",
+    "previous_hash": "37dfa9f0e20394ac458be884b33d44444ae23befedecfaf7b6db40ff3f05b620",
+    "current_hash": "98fa4ab028482552ad556a91bc9fa6c69cf2d395890f465813521f9ff758a864",
+    "signature": "f3483be6510b93a16cae884242c7c3d7f0bb2d666309c32b75aef53e5379e4217af8d16644f1332f58767c44f412aab5509a3026efb2d685625614e632c70806",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 20,
+    "timestamp": "2026-11-30T11:24:47.162381+00:00",
+    "incident_id": "INC-DFF46DE6",
+    "agent_id": "threat_intel_agent",
+    "action": "EXECUTE_TOOL:correlate_campaign",
+    "evidence_payload": {
+     "indicator": "0.0.0.0",
+     "associated_threat_actor": "UNKNOWN / OPPORTUNISTIC",
+     "known_objectives": [
+      "Scanning / Probing"
+     ],
+     "campaign_name": "Unattributed Activity",
+     "confidence": 0.4
+    },
+    "evidence_hash": "6dc8a858879fd649ad03ac1ea1137b5b66c87b8c41486126b8382d0472d4bff8",
+    "previous_hash": "98fa4ab028482552ad556a91bc9fa6c69cf2d395890f465813521f9ff758a864",
+    "current_hash": "1ff92ba13c2c0e927b015a30aff2965b92c22778e61fefcfedf2caa8891192cb",
+    "signature": "e8cf7c5459691ca903eda9217f619fc2e3082b448c8f352d602a518b40cc915df63429cc8d936e190c9fbabe5534485e068f98f9e011644b75d932cbe36ea707",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 21,
+    "timestamp": "2026-11-30T11:24:47.164078+00:00",
+    "incident_id": "INC-DFF46DE6",
+    "agent_id": "quality_checker",
+    "action": "FINALIZE_INCIDENT_VERDICT",
+    "evidence_payload": {
+     "specialist": "threat_intel_agent",
+     "final_verdict": "SUSPICIOUS",
+     "confidence": 0.7,
+     "egs_score": 1.0,
+     "is_grounded": true,
+     "autonomy_level": 4,
+     "aei_score": 0.785,
+     "critique_decision": "AGREE",
+     "sc3_allowed": true,
+     "sc3_status": "ALLOWED",
+     "reasoning": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4."
+    },
+    "evidence_hash": "68e887fdb58734ce8a8a5cdd3fa7aba3693fe29b33e176c5c6fe4c734161bc47",
+    "previous_hash": "1ff92ba13c2c0e927b015a30aff2965b92c22778e61fefcfedf2caa8891192cb",
+    "current_hash": "5a771afd3a877c8be252be501abd31a61f80e47157638178defb451f4a79962d",
+    "signature": "5854fff9d0077d119fb26bd6fe9f1346bdab97d1566a51d92eae4e2f0d370a1d0b1606eaeda23056351ad3b2de690e1615f45d218fb01feb9b135e3c5d496b03",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 22,
+    "timestamp": "2026-11-30T11:24:47.190162+00:00",
+    "incident_id": "INC-DA1359D7",
+    "agent_id": "quality_checker",
+    "action": "FINALIZE_INCIDENT_VERDICT",
+    "evidence_payload": {
+     "specialist": "triage_agent",
+     "final_verdict": "BENIGN",
+     "confidence": 0.88,
+     "egs_score": 1.0,
+     "is_grounded": true,
+     "autonomy_level": 2,
+     "aei_score": 0.848,
+     "critique_decision": "AGREE",
+     "sc3_allowed": true,
+     "sc3_status": "ALLOWED",
+     "reasoning": "Moderate autonomy index (0.85): Recommended for Tier-2 analyst review with pre-filled investigation dossier."
+    },
+    "evidence_hash": "8b05ebc7d4f73abd6628bcb20ec7099fec2059bbc8a8cd29c51bfec36bdfb969",
+    "previous_hash": "5a771afd3a877c8be252be501abd31a61f80e47157638178defb451f4a79962d",
+    "current_hash": "11ba38193d4127729377d52d08c4a8a11e96eea4db83e304b2ed8a5c1110a44f",
+    "signature": "1b3bccda5d3bce14a121bc0bbdd614cc846a9494240f10d44d23b98a84d2496455a9bc3e0413a9cee51c692b7b9d8d41dfb3553c272096b14adee3238eeb650d",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 23,
+    "timestamp": "2026-11-30T11:24:47.213370+00:00",
+    "incident_id": "INC-9F3BC9C9",
+    "agent_id": "phishing_agent",
+    "action": "EXECUTE_TOOL:extract_email_artifacts",
+    "evidence_payload": {
+     "sender": "newsletter@conference.example.com",
+     "subject": "Call for papers: security track",
+     "urls_found": [],
+     "url_count": 0,
+     "spf_status": "neutral",
+     "dkim_status": "none",
+     "dmarc_status": "none",
+     "urgent_triggers": [],
+     "is_authentication_failed": false
+    },
+    "evidence_hash": "d3afd5430b7eb8160d6ff6ef2163388559ee202ba1fc61e182eb82cfc63df474",
+    "previous_hash": "11ba38193d4127729377d52d08c4a8a11e96eea4db83e304b2ed8a5c1110a44f",
+    "current_hash": "a006d3ed2ed70d752ab0167cdc2d08ae04e5575c34ce5bfec12481ead5e64798",
+    "signature": "5603199346bfae561429a66cdf7d0b5c311a422bc3c997a44727465779873ee08f672bdf5fc768fbc46b14b96ef3f67ec9cc3587b83979619faaf0b0408fd50a",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   },
+   {
+    "index": 24,
+    "timestamp": "2026-11-30T11:24:47.215044+00:00",
+    "incident_id": "INC-9F3BC9C9",
+    "agent_id": "quality_checker",
+    "action": "FINALIZE_INCIDENT_VERDICT",
+    "evidence_payload": {
+     "specialist": "phishing_agent",
+     "final_verdict": "BENIGN",
+     "confidence": 0.85,
+     "egs_score": 1.0,
+     "is_grounded": true,
+     "autonomy_level": 4,
+     "aei_score": 0.8375,
+     "critique_decision": "AGREE",
+     "sc3_allowed": true,
+     "sc3_status": "ALLOWED",
+     "reasoning": "Irreversible containment action (e.g. host isolation/IP ban) hard-gated to Level 4."
+    },
+    "evidence_hash": "a9c09eb971fb60b5e36b951aa8646804f6e88c8abd0e4e58139499270ebcfa9c",
+    "previous_hash": "a006d3ed2ed70d752ab0167cdc2d08ae04e5575c34ce5bfec12481ead5e64798",
+    "current_hash": "fb014422a1126994668c253bc2c095c7dcd621e6e89162c36c820f4ed777183c",
+    "signature": "9af303d9dfbd3a2ebefac1dc4b5ab70c29e4a4b595d0310b80025e299875cb8a11f2181071eb187ebb94614f5d120b2368b8010814789a1f048170ad95700008",
+    "signer_public_key": "dc8157152e5a581ab78c0b1067b4ee56094fbb6be582e239368cef8df606725b"
+   }
+  ],
+  "execution_timings": {
+   "operation": "ledger_records",
+   "total_ms": 0.292,
+   "total_seconds": 0.0003,
+   "stages_ms": {
+    "read_entries_ms": 0.005
+   }
+  }
+ },
+ "ledger_verify": {
+  "is_valid": true,
+  "total_entries_verified": 25,
+  "genesis_valid": true,
+  "hash_linkage_valid": true,
+  "signatures_valid": true,
+  "tampered_indices": [],
+  "failure_reason": null,
+  "tip_hash": "fb014422a1126994668c253bc2c095c7dcd621e6e89162c36c820f4ed777183c",
+  "execution_timings": {
+   "operation": "ledger_verify",
+   "total_ms": 3.89,
+   "total_seconds": 0.0039,
+   "stages_ms": {
+    "verify_chain_ms": 3.879
+   }
+  }
+ },
+ "watchdog": {
+  "phishing_agent": {
+   "agent_id": "phishing_agent",
+   "state": "ACTIVE",
+   "total_invocations": 4,
+   "window_invocations": 4,
+   "is_safe": true,
+   "violation_reason": null,
+   "execution_ms": 0.022
+  },
+  "triage_agent": {
+   "agent_id": "triage_agent",
+   "state": "FROZEN",
+   "total_invocations": 5,
+   "window_invocations": 0,
+   "is_safe": false,
+   "violation_reason": "[2026-11-30T11:24:47.048121+00:00] FROZEN: Rate limit exceeded: burst of 6 calls/sec (max allowed: 5/sec).",
+   "execution_ms": 0.015
+  },
+  "malware_agent": {
+   "agent_id": "malware_agent",
+   "state": "ACTIVE",
+   "total_invocations": 2,
+   "window_invocations": 2,
+   "is_safe": true,
+   "violation_reason": null,
+   "execution_ms": 0.016
+  },
+  "threat_intel_agent": {
+   "agent_id": "threat_intel_agent",
+   "state": "ACTIVE",
+   "total_invocations": 2,
+   "window_invocations": 2,
+   "is_safe": true,
+   "violation_reason": null,
+   "execution_ms": 0.015
+  }
+ },
+ "security_controls": {
+  "security_controls": {
+   "SC1": {
+    "name": "Input Sanitizer & Taint Tracker",
+    "status": "ACTIVE",
+    "mode": "dual_pass_spotlighting"
+   },
+   "SC2": {
+    "name": "OPA Tool Authorizer & Taint Lineage",
+    "status": "ACTIVE",
+    "policies": [
+     "tool_access",
+     "taint_lineage"
+    ]
+   },
+   "SC3": {
+    "name": "Memory Poisoning Guard",
+    "status": "ACTIVE",
+    "stats": {
+     "total_checks": 31,
+     "total_allowed": 30,
+     "total_blocked": 1,
+     "protected_records": 21,
+     "blocked_by_code": {
+      "HIGH_TAINT_BENIGN_WRITE": 1
+     },
+     "high_taint_benign_threshold": 0.8,
+     "require_egs_one": true
+    }
+   }
+  },
+  "execution_timings": {
+   "operation": "security_controls_status",
+   "total_ms": 0.02,
+   "total_seconds": 0.0,
+   "stages_ms": {
+    "collect_stats_ms": 0.008
+   }
+  }
+ },
+ "meta": {
+  "generated_at": "2026-11-30T11:24:47+00:00",
+  "generator": "backend/scripts/export_demo_data.py",
+  "llm_provider": "mock",
+  "alerts": 10,
+  "note": "Real responses from the SecureAgent-SOC API for synthetic sample alerts."
+ }
+}

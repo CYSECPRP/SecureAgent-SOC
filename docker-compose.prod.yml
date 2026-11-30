@@ -1,4 +1,4 @@
-# Production stack: Caddy (HTTPS) is the only service with open ports.
+# Production stack: Caddy (HTTPS) is the only service with open ports. It serves the website and proxies the API.
 # Setup: DOMAIN=<server-ip>.sslip.io ./deploy/init-env.sh && docker compose -f docker-compose.prod.yml up -d --build
 
 name: secureagent-soc
@@ -14,7 +14,8 @@ x-backend-environment: &backend-environment
   DEBUG: "false"
   SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
   API_KEYS: "${API_KEYS:?Set API_KEYS in .env},${LAB_API_KEY:?Set LAB_API_KEY in .env}"
-  ALLOWED_ORIGINS: '["https://${DOMAIN:?Set DOMAIN in .env}"]'
+  # The server's own website plus the public project website on GitHub Pages.
+  ALLOWED_ORIGINS: '["https://${DOMAIN:?Set DOMAIN in .env}","https://cysecprp.github.io"]'
   POSTGRES_USER: ${POSTGRES_USER:-secureagent}
   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
   POSTGRES_DB: ${POSTGRES_DB:-secureagent_soc}
@@ -24,10 +25,14 @@ x-backend-environment: &backend-environment
   OPA_URL: http://opa:8181
   AUTO_CREATE_TABLES: "false"
   RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-600}
+  # No GPU model server in this stack: the built-in mock keeps triage deterministic. Point to Ollama to use a real model.
+  LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+  OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
 
 services:
   caddy:
-    image: caddy:2
+    build: ./frontend
+    image: secureagent-soc-web:latest
     restart: unless-stopped
     ports:
       - "80:80"
@@ -53,6 +58,12 @@ services:
     image: secureagent-soc-api:latest
     restart: unless-stopped
     environment: *backend-environment
+    volumes:
+      # Signed evidence ledger, its signing key and analyst feedback
+      - api_state:/app/data/state
+      # Optional reference data (Git LFS): threat-intel lists and the history used to back-test new rules
+      - ./data/raw:/app/data/raw:ro
+      - ./data/splits:/app/data/splits:ro
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -76,12 +87,14 @@ services:
     logging: *default-logging
 
   lab:
-    build: ./attack_simulator
+    build:
+      context: .
+      dockerfile: redteam_lab/Dockerfile
     image: secureagent-soc-lab:latest
     restart: unless-stopped
     environment:
-      SECUREAGENT_API_URL: http://api:8000/api/v1
-      SECUREAGENT_API_KEY: ${LAB_API_KEY:?Set LAB_API_KEY in .env}
+      REDTEAM_BACKEND_API_URL: http://api:8000/api/v1
+      REDTEAM_API_KEY: ${LAB_API_KEY:?Set LAB_API_KEY in .env}
     volumes:
       - ./data/splits/evaluation:/app/data/splits/evaluation:ro
     depends_on:
@@ -141,12 +154,13 @@ services:
     restart: unless-stopped
     command: ["run", "--server", "--addr=0.0.0.0:8181", "/policies"]
     volumes:
-      - ./backend/src/security/opa_policies:/policies:ro
+      - ./backend/src/security_controls/sc2_opa_policies:/policies:ro
     logging: *default-logging
 
 volumes:
   postgres_data:
   redis_data:
   qdrant_data:
+  api_state:
   caddy_data:
   caddy_config:
