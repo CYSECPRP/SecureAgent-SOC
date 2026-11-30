@@ -60,19 +60,19 @@ Each of these ideas exists on its own. The value of SecureAgent-SOC is joining p
 
 These parts are built, run locally and are tested in CI on every push.
 
-| Part | What it does now | Code |
-| --- | --- | --- |
-| **Website and dashboard** | Project website with the analyst dashboard: alerts, incident investigation with the evidence graph and critique debate, detection rules, network map and the signed audit log. Runs on [GitHub Pages](https://cysecprp.github.io/SecureAgent-SOC/) with recorded demo data and connects to any live backend. | [`frontend/`](frontend/) |
-| **Ingest API and SC1** | `POST /api/v1/ingest` fingerprints each alert with SHA-256, drops repeats seen in the last 10 minutes, wraps untrusted text in `[UNTRUSTED_CONTENT]` tags, detects injection phrases and base64-hidden instructions, gives every alert a taint score $\tau$ and queues it in Redis. | [`ingestion_pipeline.py`](backend/src/pipelines/ingestion_pipeline.py), [`sc1_sanitizer.py`](backend/src/security_controls/sc1_sanitizer.py) |
-| **Agent swarm** | A LangGraph manager routes each alert to the Phishing, Triage, Malware or Threat-Intel specialist; a Quality Checker and the **N2** Critique Agent (at most 2 rounds) review the answer. Runs on Qwen2.5:7B through Ollama, or a mock LLM for tests. | [`agents/`](backend/src/agents/) |
-| **SC2 Tool Authorizer** | Every agent tool call is checked by OPA: each agent may call only its own tools, and containment tools need $\tau \le 0.40$ or human approval. | [`opa_client.py`](backend/src/security_controls/opa_client.py), [`sc2_opa_policies/`](backend/src/security_controls/sc2_opa_policies/) |
-| **SC3 Memory Poisoning Guard** | Refuses memory and reasoning-graph writes that are tainted or not fully grounded. | [`sc3_memory_guard.py`](backend/src/security_controls/sc3_memory_guard.py) |
-| **N1, N3, N4** | N1 checks attack paths on the asset graph (NetworkX); N3 freezes an agent with abnormal tool bursts; N4 hash-chains and Ed25519-signs every step and verifies the chain. | [`background_methods/`](backend/src/background_methods/) |
-| **N5 and governance** | N5 writes Sigma, Suricata or YARA rules, checks their syntax and back-tests them on past logs. The Autonomy Escalation Index picks auto-close, analyst review or mandatory approval; analyst feedback updates agent trust. | [`rules/`](backend/src/rules/), [`governance/`](backend/src/governance/) |
-| **Data pipeline** | Six parsers turn six public datasets into 91,263 alerts in one format, split 70/15/15 with a fixed seed. | [`data/`](data/) |
-| **Red-Team Lab** | Streamlit app that fires prompt injections, phishing, impossible network hops and alert floods at the API, and runs the 50-case red-team benchmark. | [`redteam_lab/`](redteam_lab/app.py) |
-| **Tests** | 86 pytest tests against real PostgreSQL, Redis, Qdrant and OPA services, run by GitHub Actions. | [`backend/tests/`](backend/tests/) |
-| **Production setup** | Docker images, HTTPS through Caddy, API keys, a rate limit on ingest, database migrations and backups. CI starts the whole stack (website included) on every push and checks it. | [`docker-compose.prod.yml`](docker-compose.prod.yml), [`deploy/`](deploy/) |
+| Part                           | What it does now                                                                                                                                                                                                                                                                                             | Code                                                                                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Website and dashboard**      | Project website with the analyst dashboard: alerts, incident investigation with the evidence graph and critique debate, detection rules, network map and the signed audit log. Runs on [GitHub Pages](https://cysecprp.github.io/SecureAgent-SOC/) with recorded demo data and connects to any live backend. | [`frontend/`](frontend/)                                                                                                                     |
+| **Ingest API and SC1**         | `POST /api/v1/ingest` fingerprints each alert with SHA-256, drops repeats seen in the last 10 minutes, wraps untrusted text in `[UNTRUSTED_CONTENT]` tags, detects injection phrases and base64-hidden instructions, gives every alert a taint score $\tau$ and queues it in Redis.                          | [`ingestion_pipeline.py`](backend/src/pipelines/ingestion_pipeline.py), [`sc1_sanitizer.py`](backend/src/security_controls/sc1_sanitizer.py) |
+| **Agent swarm**                | A LangGraph manager routes each alert to the Phishing, Triage, Malware or Threat-Intel specialist; a Quality Checker and the **N2** Critique Agent (at most 2 rounds) review the answer. Runs on Qwen2.5:7B through Ollama, or a mock LLM for tests.                                                         | [`agents/`](backend/src/agents/)                                                                                                             |
+| **SC2 Tool Authorizer**        | Every agent tool call is checked by OPA: each agent may call only its own tools, and containment tools need $\tau \le 0.40$ or human approval.                                                                                                                                                               | [`opa_client.py`](backend/src/security_controls/opa_client.py), [`sc2_opa_policies/`](backend/src/security_controls/sc2_opa_policies/)       |
+| **SC3 Memory Poisoning Guard** | Refuses memory and reasoning-graph writes that are tainted or not fully grounded.                                                                                                                                                                                                                            | [`sc3_memory_guard.py`](backend/src/security_controls/sc3_memory_guard.py)                                                                   |
+| **N1, N3, N4**                 | N1 checks attack paths on the asset graph (NetworkX); N3 freezes an agent with abnormal tool bursts; N4 hash-chains and Ed25519-signs every step and verifies the chain.                                                                                                                                     | [`background_methods/`](backend/src/background_methods/)                                                                                     |
+| **N5 and governance**          | N5 writes Sigma, Suricata or YARA rules, checks their syntax and back-tests them on past logs. The Autonomy Escalation Index picks auto-close, analyst review or mandatory approval; analyst feedback updates agent trust.                                                                                   | [`rules/`](backend/src/rules/), [`governance/`](backend/src/governance/)                                                                     |
+| **Data pipeline**              | Six parsers turn six public datasets into 91,263 alerts in one format, split 70/15/15 with a fixed seed.                                                                                                                                                                                                     | [`data/`](data/)                                                                                                                             |
+| **Red-Team Lab**               | Streamlit app that fires prompt injections, phishing, impossible network hops and alert floods at the API, and runs the 50-case red-team benchmark.                                                                                                                                                          | [`redteam_lab/`](redteam_lab/app.py)                                                                                                         |
+| **Tests**                      | 86 pytest tests against real PostgreSQL, Redis, Qdrant and OPA services, run by GitHub Actions.                                                                                                                                                                                                              | [`backend/tests/`](backend/tests/)                                                                                                           |
+| **Production setup**           | Docker images, HTTPS through Caddy, API keys, a rate limit on ingest, database migrations and backups. CI starts the whole stack (website included) on every push and checks it.                                                                                                                             | [`docker-compose.prod.yml`](docker-compose.prod.yml), [`deploy/`](deploy/)                                                                   |
 
 In progress: Stage 6, the evaluation on the held-out data and the ablation study of N1 to N5. The threat-intelligence and sandbox tools use offline sample data for now.
 
@@ -147,30 +147,30 @@ The answer has `"taint_score": 1.0`, `"is_injection_detected": true` and `"queue
 
 API keys are off for local development. When `API_KEYS` is set, every endpoint except `/api/v1/health` needs the header `X-API-Key: <key>` (the WebSocket feed takes it as `?api_key=`). The Red-Team Lab reads the address and key from `REDTEAM_BACKEND_API_URL` and `REDTEAM_API_KEY`; `stream_ingest.py` and `export_demo_data.py` from `SECUREAGENT_API_URL` and `SECUREAGENT_API_KEY`.
 
-| API endpoint (under `/api/v1`)                           | What it does                                                         |
-| -------------------------------------------------------- | -------------------------------------------------------------------- |
-| `GET /health`                                            | Status and latency of PostgreSQL, Redis and Qdrant                   |
-| `POST /ingest`                                           | Ingest one alert: deduplicate, sanitize, store and queue it          |
-| `GET /alerts`, `GET /alerts/count`                       | List and count stored alerts                                         |
-| `POST /alerts/{id}/triage`                               | Investigate an alert with the agent swarm and the guardrails         |
-| `POST /sse/validate-path`, `GET /sse/topology`           | N1: check an attack path on the asset graph                          |
-| `GET /ledger/records`, `GET /ledger/verify`              | N4: read the signed evidence ledger and verify the whole chain       |
-| `POST /rules/generate`, `/rules/backtest`, `/rules/deploy` | N5: write, back-test and approve detection rules                   |
-| `GET /governance/trust`, `POST /governance/feedback`     | Agent trust scores and analyst decisions                             |
-| `GET /watchdog/status?agent_id=`, `GET /security-controls/status` | N3 watchdog state of an agent and SC1 to SC3 status |
-| `WS /ws/soc-feed`                                        | Live events for the dashboard                                        |
+| API endpoint (under `/api/v1`)                                    | What it does                                                   |
+| ----------------------------------------------------------------- | -------------------------------------------------------------- |
+| `GET /health`                                                     | Status and latency of PostgreSQL, Redis and Qdrant             |
+| `POST /ingest`                                                    | Ingest one alert: deduplicate, sanitize, store and queue it    |
+| `GET /alerts`, `GET /alerts/count`                                | List and count stored alerts                                   |
+| `POST /alerts/{id}/triage`                                        | Investigate an alert with the agent swarm and the guardrails   |
+| `POST /sse/validate-path`, `GET /sse/topology`                    | N1: check an attack path on the asset graph                    |
+| `GET /ledger/records`, `GET /ledger/verify`                       | N4: read the signed evidence ledger and verify the whole chain |
+| `POST /rules/generate`, `/rules/backtest`, `/rules/deploy`        | N5: write, back-test and approve detection rules               |
+| `GET /governance/trust`, `POST /governance/feedback`              | Agent trust scores and analyst decisions                       |
+| `GET /watchdog/status?agent_id=`, `GET /security-controls/status` | N3 watchdog state of an agent and SC1 to SC3 status            |
+| `WS /ws/soc-feed`                                                 | Live events for the dashboard                                  |
 
 The [technical guide](docs/TECHNICAL_GUIDE.md#-api-reference) lists every endpoint.
 
-| Service                          | Port       |
-| -------------------------------- | ---------- |
-| Website and dashboard (Vite)     | 5173       |
-| API (FastAPI)                    | 8000       |
-| Red-Team Lab (Streamlit)         | 8501       |
-| PostgreSQL                       | 5432       |
-| Redis                            | 6379       |
-| Qdrant                           | 6333, 6334 |
-| OPA                              | 8181       |
+| Service                      | Port       |
+| ---------------------------- | ---------- |
+| Website and dashboard (Vite) | 5173       |
+| API (FastAPI)                | 8000       |
+| Red-Team Lab (Streamlit)     | 8501       |
+| PostgreSQL                   | 5432       |
+| Redis                        | 6379       |
+| Qdrant                       | 6333, 6334 |
+| OPA                          | 8181       |
 
 These ports are for development and are reachable only from your own machine. In production only Caddy is open, on ports 80 and 443.
 
@@ -296,12 +296,12 @@ sequenceDiagram
 
 ## Security controls
 
-| Control                   | Guards                                       | What it stops                                                             | Status                                                 |
-| ------------------------- | -------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------ |
-| **SC1 Input Sanitizer**   | Alert and email text, before any AI reads it | Prompt injection: hidden instructions inside alerts or emails             | Built                                                  |
-| **SC2 Tool Authorizer**   | Every tool call (tool allowlisting)          | An agent calling a tool it does not need                                  | Built: every agent tool call is checked by OPA         |
-| **SC3 Memory Poisoning Guard** | Every write to memory                   | Memory poisoning: false notes that mislead later decisions                | Built                                                  |
-| **Human Approval Gate**   | High-risk containment actions                | The AI blocking IPs, locking accounts or shutting down servers on its own | Built: AEI level L4 and analyst decisions in the dashboard |
+| Control                        | Guards                                       | What it stops                                                             | Status                                                     |
+| ------------------------------ | -------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| **SC1 Input Sanitizer**        | Alert and email text, before any AI reads it | Prompt injection: hidden instructions inside alerts or emails             | Built                                                      |
+| **SC2 Tool Authorizer**        | Every tool call (tool allowlisting)          | An agent calling a tool it does not need                                  | Built: every agent tool call is checked by OPA             |
+| **SC3 Memory Poisoning Guard** | Every write to memory                        | Memory poisoning: false notes that mislead later decisions                | Built                                                      |
+| **Human Approval Gate**        | High-risk containment actions                | The AI blocking IPs, locking accounts or shutting down servers on its own | Built: AEI level L4 and analyst decisions in the dashboard |
 
 ## Background methods (N1 to N5)
 
@@ -545,21 +545,21 @@ Memory poisoning (SC3) is covered by the backend tests in [`test_memory_guard.py
 
 ## Tech stack
 
-| Part                | Technology             | Role                                                   | Status                            |
-| ------------------- | ---------------------- | ------------------------------------------------------ | --------------------------------- |
-| SIEM                | **Wazuh**              | Collects security events from hosts and logs           | Parser and sample alerts          |
-| IDS                 | **Suricata**           | Watches network traffic for intrusions                 | Parser and sample alerts          |
-| Agent orchestration | **LangGraph**          | Runs the swarm of specialised agents                   | Built                             |
-| LLM                 | **Qwen2.5:7B (Ollama)** | Powers the agents locally; no cloud API              | Built (mock provider in CI and Codespaces) |
-| Backend API         | **FastAPI**            | Ingests and normalises alerts and serves the dashboard | Built                             |
-| Database            | **PostgreSQL**         | Cases and memory, and the XAI evidence trace           | Built                             |
-| Cache and queues    | **Redis**              | Deduplication and the ingestion queues                 | Built                             |
-| Vector memory       | **Qdrant**             | Similar past alerts and rules for the agents           | Collections built                 |
-| Policy engine       | **Open Policy Agent**  | Tool allowlists and the taint gate (SC2)               | Built                             |
-| Red-Team Lab        | **Streamlit**          | Fires attacks at the API                               | Built                             |
-| Services            | **Docker Compose**     | Runs PostgreSQL, Redis, Qdrant and OPA                 | Built                             |
-| Website, dashboard  | **React + TypeScript** | Project website and SOC dashboard (Vite, Tailwind, React Flow) | Built, on GitHub Pages     |
-| Threat intelligence | **VirusTotal**         | Looks up known-bad files, links and addresses          | Offline sample data for now       |
+| Part                | Technology              | Role                                                           | Status                                     |
+| ------------------- | ----------------------- | -------------------------------------------------------------- | ------------------------------------------ |
+| SIEM                | **Wazuh**               | Collects security events from hosts and logs                   | Parser and sample alerts                   |
+| IDS                 | **Suricata**            | Watches network traffic for intrusions                         | Parser and sample alerts                   |
+| Agent orchestration | **LangGraph**           | Runs the swarm of specialised agents                           | Built                                      |
+| LLM                 | **Qwen2.5:7B (Ollama)** | Powers the agents locally; no cloud API                        | Built (mock provider in CI and Codespaces) |
+| Backend API         | **FastAPI**             | Ingests and normalises alerts and serves the dashboard         | Built                                      |
+| Database            | **PostgreSQL**          | Cases and memory, and the XAI evidence trace                   | Built                                      |
+| Cache and queues    | **Redis**               | Deduplication and the ingestion queues                         | Built                                      |
+| Vector memory       | **Qdrant**              | Similar past alerts and rules for the agents                   | Collections built                          |
+| Policy engine       | **Open Policy Agent**   | Tool allowlists and the taint gate (SC2)                       | Built                                      |
+| Red-Team Lab        | **Streamlit**           | Fires attacks at the API                                       | Built                                      |
+| Services            | **Docker Compose**      | Runs PostgreSQL, Redis, Qdrant and OPA                         | Built                                      |
+| Website, dashboard  | **React + TypeScript**  | Project website and SOC dashboard (Vite, Tailwind, React Flow) | Built, on GitHub Pages                     |
+| Threat intelligence | **VirusTotal**          | Looks up known-bad files, links and addresses                  | Offline sample data for now                |
 
 ## Data
 
@@ -594,7 +594,7 @@ The build follows the seven stages of the [master plan](docs/STAGE_BY_STAGE_MAST
 | **2** | Deterministic checks                  | **N1** Graph Check, **N3** Agent Watchdog, **N4** Signed Evidence Ledger, SC2 connected to OPA                | **Done**             |
 | **3** | Agent swarm                           | LangGraph specialists on Qwen2.5, **N2** Critique Agent, Quality Checker                                      | **Done**             |
 | **4** | Governance and XAI                    | Evidence DAG and EGS, AEI autonomy gate with trust updates, **N5** Auto Rule Generator, SC3                   | **Done**             |
-| **5** | Analyst dashboard                     | React console with the Evidence DAG, approvals, rules and metrics, published as the project website          | **Done**             |
+| **5** | Analyst dashboard                     | React console with the Evidence DAG, approvals, rules and metrics, published as the project website           | **Done**             |
 | **6** | Demonstration and benchmarks          | Dual-screen live demo, 50-attack batch test, ablations of N1 to N5, final metrics                             | **In&nbsp;progress** |
 
 Reviews so far: zeroth review (8 Oct 2026) and progress report (6 Nov 2026).

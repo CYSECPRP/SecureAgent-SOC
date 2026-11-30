@@ -13,6 +13,7 @@ import { MetricCard } from '../components/MetricCard';
 import { getAlerts, getAlertsCount, verifyLedger } from '../api/client';
 import { Alert, LedgerVerification } from '../api/types';
 import { socWebSocket } from '../api/websocket';
+import { useConnection } from '../api/connection';
 
 const formatSource = (source: string) => {
   switch (source?.toLowerCase()) {
@@ -29,6 +30,7 @@ export const DashboardPage: React.FC<{ onNavigateToAlerts: () => void }> = ({ on
   const [recentAlerts, setRecentAlerts] = useState<Alert[]>([]);
   const [ledgerStatus, setLedgerStatus] = useState<LedgerVerification | null>(null);
   const [liveEvents, setLiveEvents] = useState<string[]>([]);
+  const connection = useConnection();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -106,9 +108,9 @@ export const DashboardPage: React.FC<{ onNavigateToAlerts: () => void }> = ({ on
           badge="INPUT SHIELD ACTIVE"
         />
         <MetricCard
-          title="Evidence Grounding (EGS)"
-          value="Per incident"
-          subtext="A verdict may only cite verified evidence (target 1.00); open an incident to see its score"
+          title="Evidence Grounding Target"
+          value="1.00"
+          subtext="Verdicts may cite only verified evidence; each incident shows its own score"
           icon={CheckCircle2}
           variant="emerald"
           badge="N1 + N2 CHECKS"
@@ -183,15 +185,24 @@ export const DashboardPage: React.FC<{ onNavigateToAlerts: () => void }> = ({ on
                 <Terminal className="w-4 h-4 text-emerald-400" />
                 <span>Live Real-Time Activity Feed</span>
               </h2>
-              <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>LIVE CONNECTED</span>
-              </div>
+              {connection.mode === 'demo' ? (
+                <div className="flex items-center gap-2 text-xs font-mono text-amber-300">
+                  <span className="w-2 h-2 rounded-full bg-amber-400" />
+                  <span>RECORDED DEMO</span>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>LIVE CONNECTED</span>
+                </div>
+              )}
             </div>
             <div className="mt-3 bg-slate-950/80 p-3 rounded-lg border border-slate-800/80 font-mono text-[11px] h-[220px] overflow-y-auto space-y-1.5 text-slate-300">
               {liveEvents.length === 0 ? (
                 <div className="text-slate-400 text-center py-12">
-                  Waiting for real-time security events...
+                  {connection.mode === 'demo'
+                    ? 'Live events stream here when a live backend is connected.'
+                    : 'Waiting for real-time security events...'}
                 </div>
               ) : (
                 liveEvents.map((ev, i) => (

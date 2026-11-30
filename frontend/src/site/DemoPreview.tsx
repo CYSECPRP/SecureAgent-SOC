@@ -118,7 +118,9 @@ export const DemoPreview: React.FC = () => {
         </div>
         <div className="py-3 border-x border-slate-800">
           <div className="text-lg font-bold text-fuchsia-300">{snapshot ? injections.size : '–'}</div>
-          <div className="text-[10px] text-slate-400">injections caught</div>
+          <div className="text-[10px] text-slate-400">
+            {injections.size === 1 ? 'injection caught' : 'injections caught'}
+          </div>
         </div>
         <div className="py-3">
           <div className="text-lg font-bold text-emerald-300 flex items-center justify-center gap-1">
