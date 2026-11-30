@@ -106,12 +106,12 @@ export const DashboardPage: React.FC<{ onNavigateToAlerts: () => void }> = ({ on
           badge="INPUT SHIELD ACTIVE"
         />
         <MetricCard
-          title="Evidence Accuracy & Verification"
-          value="1.00"
-          subtext="100% Verified Against Ground Truth"
+          title="Evidence Grounding (EGS)"
+          value="Per incident"
+          subtext="A verdict may only cite verified evidence (target 1.00); open an incident to see its score"
           icon={CheckCircle2}
           variant="emerald"
-          badge="ACCURACY CONFIRMED"
+          badge="N1 + N2 CHECKS"
         />
         <MetricCard
           title="Tamper-Proof Audit Records"

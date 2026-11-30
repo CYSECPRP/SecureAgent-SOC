@@ -3,10 +3,29 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-[#030712] text-slate-100 font-sans;
     overflow-x: hidden;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Faint grid behind the website hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 75%);
 }
 
 /* Custom Scrollbar for Cyberpunk SOC theme */
@@ -60,4 +79,3 @@
   background-color: #1e293b !important;
   color: #38bdf8 !important;
 }
-
