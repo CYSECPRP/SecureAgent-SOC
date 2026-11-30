@@ -1,19 +1,18 @@
-.PHONY: help up down test dev sim clean prod-up prod-down prod-logs backup
+.PHONY: help up down test dev sim clean
 
-PROD = docker compose -f docker-compose.prod.yml
+# Path to virtual environment (handles spaces in path)
+VENV_U ?= $(CURDIR)/../venv_u
+PY ?= "$(VENV_U)/bin/python3"
 
 help:
 	@echo "SecureAgent-SOC Build & Run Automation"
-	@echo "  make up        - Start Docker infrastructure (Postgres, Redis, Qdrant, OPA)"
-	@echo "  make down      - Stop Docker infrastructure"
-	@echo "  make test      - Run backend pytest test suite"
-	@echo "  make dev       - Run backend FastAPI dev server on :8000"
-	@echo "  make sim       - Run Streamlit Red-Team Attack Simulation Lab on :8501"
-	@echo "  make clean     - Remove cache files and temporary test artifacts"
-	@echo "  make prod-up   - Build and start the production stack (needs .env, see deploy/)"
-	@echo "  make prod-down - Stop the production stack"
-	@echo "  make prod-logs - Follow the production logs"
-	@echo "  make backup    - Dump the production database to backups/"
+	@echo "  make up      - Start Docker infrastructure (Postgres, Redis, Qdrant, OPA)"
+	@echo "  make down    - Stop Docker infrastructure"
+	@echo "  make test    - Run backend pytest test suite"
+	@echo "  make dev     - Run backend FastAPI dev server on :8000"
+	@echo "  make attack  - Run Red-Team Attack Simulation Lab on :8501"
+	@echo "  make ui      - Run Blue-Team Analyst Dashboard on :5173"
+	@echo "  make clean   - Remove cache files and temporary test artifacts"
 
 up:
 	docker compose up -d
@@ -22,26 +21,22 @@ down:
 	docker compose down
 
 test:
-	cd backend && ../.venv/bin/pytest -v
+	cd backend && $(PY) -m pytest -v
 
 dev:
-	cd backend && ../.venv/bin/uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+	cd backend && $(PY) -m uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
 
-sim:
-	.venv/bin/streamlit run attack_simulator/app.py --server.port 8501
+attack:
+	$(PY) -m streamlit run redteam_lab/app.py --server.port 8501
+
+sim: attack
+
+ui:
+	cd frontend && npm run dev
+
+reset-data:
+	$(PY) backend/scripts/reset_dashboard_data.py
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +
 	find . -type d -name ".pytest_cache" -exec rm -rf {} +
-
-prod-up:
-	$(PROD) up -d --build
-
-prod-down:
-	$(PROD) down
-
-prod-logs:
-	$(PROD) logs -f --tail=100
-
-backup:
-	./deploy/backup.sh

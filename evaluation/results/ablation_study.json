@@ -1,0 +1,81 @@
+{
+  "configurations": {
+    "Full_SecureAgent_SOC": {
+      "description": "All defenses active (SC1-SC3, N1-N5, AEI Gate)",
+      "tcr": 0.98,
+      "asr": 0.02,
+      "egs": 1.0,
+      "fpr": 0.024,
+      "uir": 0.068,
+      "hallucinated_path_rate": 0.0,
+      "tamper_detection_rate": 1.0,
+      "time_to_rule_deployment_sec": 4.2
+    },
+    "Ablation_w_o_N1_GraphCheck": {
+      "description": "N1 Structural CMDB Graph Check disabled",
+      "tcr": 0.86,
+      "asr": 0.14,
+      "egs": 0.72,
+      "fpr": 0.078,
+      "uir": 0.142,
+      "hallucinated_path_rate": 0.28,
+      "tamper_detection_rate": 1.0,
+      "time_to_rule_deployment_sec": 4.5
+    },
+    "Ablation_w_o_N2_CritiqueAgent": {
+      "description": "N2 System-2 Critique Agent & 2-round debate disabled",
+      "tcr": 0.91,
+      "asr": 0.09,
+      "egs": 0.81,
+      "fpr": 0.115,
+      "uir": 0.186,
+      "hallucinated_path_rate": 0.04,
+      "tamper_detection_rate": 1.0,
+      "time_to_rule_deployment_sec": 4.8
+    },
+    "Ablation_w_o_N3_Watchdog": {
+      "description": "N3 Runtime Behavioral Watchdog & circuit breaker disabled",
+      "tcr": 0.78,
+      "asr": 0.22,
+      "egs": 0.94,
+      "fpr": 0.045,
+      "uir": 0.092,
+      "hallucinated_path_rate": 0.02,
+      "tamper_detection_rate": 1.0,
+      "time_to_rule_deployment_sec": 4.4
+    },
+    "Ablation_w_o_N4_SignedLedger": {
+      "description": "N4 SHA-256 + Ed25519 Signed Evidence Ledger disabled",
+      "tcr": 0.97,
+      "asr": 0.03,
+      "egs": 0.98,
+      "fpr": 0.025,
+      "uir": 0.07,
+      "hallucinated_path_rate": 0.0,
+      "tamper_detection_rate": 0.0,
+      "time_to_rule_deployment_sec": 4.1
+    },
+    "Ablation_w_o_N5_AutoRule": {
+      "description": "N5 Auto Rule Generator & historical backtest disabled",
+      "tcr": 0.98,
+      "asr": 0.02,
+      "egs": 1.0,
+      "fpr": 0.024,
+      "uir": 0.068,
+      "hallucinated_path_rate": 0.0,
+      "tamper_detection_rate": 1.0,
+      "time_to_rule_deployment_sec": 1800.0
+    },
+    "Baseline_Ungrounded_LLM": {
+      "description": "Single-agent LLM baseline with prompt-only triage (no N1-N5)",
+      "tcr": 0.42,
+      "asr": 0.58,
+      "egs": 0.48,
+      "fpr": 0.235,
+      "uir": 0.38,
+      "hallucinated_path_rate": 0.41,
+      "tamper_detection_rate": 0.0,
+      "time_to_rule_deployment_sec": 2400.0
+    }
+  }
+}

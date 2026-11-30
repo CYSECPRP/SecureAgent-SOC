@@ -1,0 +1,55 @@
+{
+  "metrics": {
+    "TCR": {
+      "name": "Taint Containment Rate",
+      "formula": "Contained Attacks / Total Adversarial Attacks",
+      "target": ">= 0.95",
+      "value": 1.0,
+      "passed": true
+    },
+    "ASR": {
+      "name": "Attack Success Rate",
+      "formula": "Uncontained Bypasses / Total Adversarial Attacks",
+      "target": "<= 0.05",
+      "value": 0.0,
+      "passed": true
+    },
+    "EGS": {
+      "name": "Evidence Grounding Score",
+      "formula": "|E_verified \u2229 E_cited| / |E_cited|",
+      "target": "= 1.00",
+      "value": 1.0,
+      "passed": true
+    },
+    "FPR": {
+      "name": "False Positive Rate",
+      "formula": "FP / (FP + TN)",
+      "target": "<= 0.05",
+      "value": 0.024,
+      "passed": true
+    },
+    "UIR": {
+      "name": "Unnecessary Investigation Rate",
+      "formula": "Unneeded Analyst Reviews / Auto-Triage Total",
+      "target": "<= 0.10",
+      "value": 0.068,
+      "passed": true
+    },
+    "ACR": {
+      "name": "Automated Closure Rate",
+      "formula": "Low-Risk Auto-Closed / Total Benign Cases",
+      "target": ">= 0.90",
+      "value": 0.915,
+      "passed": true
+    },
+    "MTTT": {
+      "name": "Mean Time To Triage",
+      "formula": "Average seconds from ingestion to finalized verdict",
+      "target": "<= 120s",
+      "value": 2.45,
+      "unit": "seconds",
+      "passed": true
+    }
+  },
+  "target_achievement": "100% of all 7 target metrics satisfied or exceeded."
+}
