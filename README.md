@@ -157,7 +157,7 @@ API keys are off for local development. When `API_KEYS` is set, every endpoint e
 | `GET /ledger/records`, `GET /ledger/verify`              | N4: read the signed evidence ledger and verify the whole chain       |
 | `POST /rules/generate`, `/rules/backtest`, `/rules/deploy` | N5: write, back-test and approve detection rules                   |
 | `GET /governance/trust`, `POST /governance/feedback`     | Agent trust scores and analyst decisions                             |
-| `GET /watchdog/status`, `GET /security-controls/status`  | N3 watchdog and SC1 to SC3 status                                    |
+| `GET /watchdog/status?agent_id=`, `GET /security-controls/status` | N3 watchdog state of an agent and SC1 to SC3 status |
 | `WS /ws/soc-feed`                                        | Live events for the dashboard                                        |
 
 The [technical guide](docs/TECHNICAL_GUIDE.md#-api-reference) lists every endpoint.

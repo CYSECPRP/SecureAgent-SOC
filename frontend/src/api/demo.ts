@@ -135,7 +135,11 @@ function route(
     };
   }
   if (method === 'get' && path === '/ledger/verify') return snapshot.ledger_verify;
-  if (method === 'get' && path === '/watchdog/status') return snapshot.watchdog;
+  if (method === 'get' && path === '/watchdog/status') {
+    const status = snapshot.watchdog?.[params.get('agent_id') ?? ''];
+    if (!status) throw new DemoNotFound('No watchdog status recorded for this agent.');
+    return status;
+  }
   if (method === 'get' && path === '/security-controls/status') return snapshot.security_controls;
   throw new DemoNotFound('Not available in the recorded demo. Connect a live backend.');
 }

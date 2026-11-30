@@ -273,7 +273,10 @@ def export(api: str, api_key: str, out: Path, only_if_empty: bool = False) -> Di
 
         snapshot["ledger_records"] = call(client, "GET", "/ledger/records", params={"limit": 100})
         snapshot["ledger_verify"] = call(client, "GET", "/ledger/verify")
-        snapshot["watchdog"] = call(client, "GET", "/watchdog/status")
+        snapshot["watchdog"] = {
+            agent: call(client, "GET", "/watchdog/status", params={"agent_id": agent})
+            for agent in ("phishing_agent", "triage_agent", "malware_agent", "threat_intel_agent")
+        }
         snapshot["security_controls"] = call(client, "GET", "/security-controls/status")
 
     snapshot["meta"] = {
