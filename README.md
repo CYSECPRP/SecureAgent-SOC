@@ -80,10 +80,10 @@ The full module guide, API reference and settings are in the [technical guide](d
 
 ## Website
 
-**[cysecprp.github.io/SecureAgent-SOC](https://cysecprp.github.io/SecureAgent-SOC/)** is the project website: what the system does, how it works, the safeguards, results, team and documents, plus the full analyst dashboard.
+**[cysecprp.github.io/SecureAgent-SOC](https://cysecprp.github.io/SecureAgent-SOC/)** is the project website: what the system does, how it works, the safeguards, results, team and documents, plus the full analyst dashboard. It uses the same design as [cysecprp.github.io](https://cysecprp.github.io/) (Big Shoulders Display and Geist, GSAP scroll animation, a WebGL dither padlock) and has an in-page terminal: try `alerts`, `triage 1`, `ledger` or `attack s3`.
 
 - **Demo data.** GitHub Pages cannot run the API, so the dashboard starts with a recording: real answers from the SecureAgent-SOC API for ten synthetic sample alerts, made by [`export_demo_data.py`](backend/scripts/export_demo_data.py) in CI.
-- **Live data.** Click the data-source button (top right of the dashboard), choose **Live backend** and paste the API address, for example a codespace's public port 8000 (`https://<name>-8000.app.github.dev`) or your own server. Add the API key if the backend sets `API_KEYS`.
+- **Live data.** Use the **Run it** form on the home page, or the data-source button (top right of the dashboard): choose **Live backend** and paste the API address, for example a codespace's public port 8000 (`https://<name>-8000.app.github.dev`) or your own server. Add the API key if the backend sets `API_KEYS`.
 - **Self-hosted.** The production stack serves the same website at `https://<your-domain>/`, already connected to its API.
 
 The website lives in [`frontend/`](frontend/) and is published by the [Website workflow](.github/workflows/pages.yml) on every change to `main`.
@@ -558,7 +558,7 @@ Memory poisoning (SC3) is covered by the backend tests in [`test_memory_guard.py
 | Policy engine       | **Open Policy Agent**   | Tool allowlists and the taint gate (SC2)                       | Built                                      |
 | Red-Team Lab        | **Streamlit**           | Fires attacks at the API                                       | Built                                      |
 | Services            | **Docker Compose**      | Runs PostgreSQL, Redis, Qdrant and OPA                         | Built                                      |
-| Website, dashboard  | **React + TypeScript**  | Project website and SOC dashboard (Vite, Tailwind, React Flow) | Built, on GitHub Pages                     |
+| Website, dashboard  | **React + TypeScript**  | Project website and SOC dashboard (Vite, GSAP, WebGL, Tailwind, React Flow) | Built, on GitHub Pages                     |
 | Threat intelligence | **VirusTotal**          | Looks up known-bad files, links and addresses                  | Offline sample data for now                |
 
 ## Data

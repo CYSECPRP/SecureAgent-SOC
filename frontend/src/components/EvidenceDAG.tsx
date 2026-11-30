@@ -119,10 +119,10 @@ export const EvidenceDAG: React.FC<EvidenceDAGProps> = ({ xaiDag }) => {
       source: e.source,
       target: e.target,
       animated: true,
-      style: { stroke: '#06b6d4', strokeWidth: 2 },
+      style: { stroke: '#3dff8f', strokeWidth: 2 },
       markerEnd: {
         type: MarkerType.ArrowClosed,
-        color: '#06b6d4',
+        color: '#3dff8f',
       },
     }));
   }, [rawEdges]);
@@ -160,7 +160,7 @@ export const EvidenceDAG: React.FC<EvidenceDAGProps> = ({ xaiDag }) => {
       {/* React Flow Canvas */}
       <div className="h-[460px] w-full">
         <ReactFlow nodes={flowNodes} edges={flowEdges} fitView attributionPosition="bottom-right">
-          <Background color="#334155" gap={20} size={1} />
+          <Background color="#2a2a28" gap={20} size={1} />
           <Controls />
         </ReactFlow>
       </div>

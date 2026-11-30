@@ -3,30 +3,70 @@ import path from 'path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// GitHub Pages answers unknown paths with 404.html. A copy of index.html lets deep links
-// such as /SecureAgent-SOC/dashboard/alerts open the app instead of an error page.
-const spaFallback = (): Plugin => ({
-  name: 'spa-404-fallback',
+const DASHBOARD_TABS = ['alerts', 'investigation', 'rules', 'topology', 'ledger'];
+
+// GitHub Pages serves /dashboard from dashboard.html with a 200 status, so every dashboard view gets a copy of
+// index.html; any other unknown path gets 404.html, which still boots the app (deep links such as incident pages).
+const spaPages = (): Plugin => ({
+  name: 'spa-pages',
   apply: 'build',
   writeBundle(options) {
     const outDir = options.dir ?? path.resolve(__dirname, 'dist');
-    fs.copyFileSync(path.join(outDir, 'index.html'), path.join(outDir, '404.html'));
+    const index = path.join(outDir, 'index.html');
+    const copies = [
+      '404.html',
+      'dashboard.html',
+      'dashboard/index.html',
+      ...DASHBOARD_TABS.map((tab) => `dashboard/${tab}.html`),
+    ];
+    for (const copy of copies) {
+      const target = path.join(outDir, copy);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(index, target);
+    }
+  },
+});
+
+// The app renders text before CSS-discovered fonts arrive; preloading them stops the hero shifting when they swap in.
+const PRELOADED_FONTS = ['big-shoulders-display', 'geist', 'geist-mono', 'unbounded'];
+
+const preloadFonts = (base: string): Plugin => ({
+  name: 'preload-fonts',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (_html, { bundle }) =>
+      PRELOADED_FONTS.map((family) => {
+        const pattern = new RegExp(`^assets/${family}-latin-wght-normal-[\\w-]+\\.woff2$`);
+        const font = Object.keys(bundle ?? {}).find((file) => pattern.test(file));
+        if (!font) throw new Error(`No latin woff2 file for ${family}`);
+        return {
+          tag: 'link',
+          attrs: { rel: 'preload', href: `${base}${font}`, as: 'font', type: 'font/woff2', crossorigin: '' },
+          injectTo: 'head' as const,
+        };
+      }),
   },
 });
 
 export default defineConfig(({ mode }) => {
   const rootDir = path.resolve(__dirname, '..');
   const env = loadEnv(mode, rootDir, '');
+  // "/" for a server or Codespaces, "/SecureAgent-SOC/" for GitHub Pages (set by the workflow).
+  const base = env.VITE_BASE || '/';
 
   const vitePort = Number(env.VITE_PORT || 5173);
   const backendTarget = env.VITE_BACKEND_TARGET || 'http://localhost:8000';
   const wsTarget = env.VITE_WS_TARGET || 'ws://localhost:8000';
 
   return {
-    // "/" for a server or Codespaces, "/SecureAgent-SOC/" for GitHub Pages (set by the workflow).
-    base: env.VITE_BASE || '/',
+    base,
     envDir: rootDir,
-    plugins: [react(), spaFallback()],
+    plugins: [react(), preloadFonts(base), spaPages()],
+    build: {
+      // Fonts stay separate files so they can be preloaded.
+      assetsInlineLimit: (filePath: string) => (/\.(woff2?|ttf|otf)$/i.test(filePath) ? false : undefined),
+    },
     server: {
       port: vitePort,
       host: '0.0.0.0',

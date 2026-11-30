@@ -2,8 +2,10 @@
 
 A React + TypeScript single-page application with two parts:
 
-- **Project website** (`/`): what SecureAgent-SOC is, how it works, the safeguards, results, team and documents.
+- **Project website** (`/`): what SecureAgent-SOC is, how it works, the safeguards, results, the dashboard views, the red-team lab and how to run it.
 - **Security Defense Console** (`/dashboard`): the analyst dashboard, built with Vite, styled with Tailwind CSS, with real-time WebSocket telemetry.
+
+Both share one design system, adapted from [cysecprp.github.io](https://cysecprp.github.io/): ink and paper with a single accent (red in the unlockable red-team mode), Big Shoulders Display, Geist and Geist Mono, GSAP scroll animation, Lenis smooth scrolling, a WebGL dither canvas and an in-page terminal (`help`, `alerts`, `triage 1`, `ledger`, `attack s3`, ...). The dashboard pages keep their Tailwind classes; `tailwind.config.js` maps their palette, fonts and corners onto the same design.
 
 Published on GitHub Pages: **https://cysecprp.github.io/SecureAgent-SOC/**
 
@@ -39,14 +41,17 @@ The `Demo data from the live API` job in CI does the same on every push to `main
 frontend/
 ├── public/
 │   ├── demo/snapshot.json       # Recorded API answers for demo mode
-│   └── images/workflow.png      # Workflow diagram on the website
+│   ├── images/workflow.png      # Workflow diagram
+│   └── favicon.svg
 ├── src/
-│   ├── main.tsx                 # React entry point
-│   ├── App.tsx                  # Routes: / (website), /dashboard/* (console)
-│   ├── index.css                # Global styles & Tailwind imports
-│   ├── lib/router.tsx           # Small path router (works under the Pages base path)
-│   ├── site/                    # Project website: HomePage, content, demo preview
-│   ├── console/ConsoleApp.tsx   # Dashboard shell: navigation, data-source banner
+│   ├── main.tsx                 # React entry point, style order
+│   ├── App.tsx                  # Routes: / (website), /dashboard/* (console), shared cursor and terminal
+│   ├── index.css                # Tailwind, the dashboard's accent variables and typography
+│   ├── styles/global.css        # Design tokens, viewport frame, CRT lines, reveals
+│   ├── site/                    # HomePage, NotFoundPage and all website text (content.ts)
+│   ├── sections/                # Website sections: Hero, Marquee, About, Stack, Safeguards, Results, Dashboard, Lab, Run
+│   ├── console/                 # Dashboard shell: ConsoleApp, header, index, data-source dialog
+│   ├── lib/                     # Router, GSAP + Lenis setup, boot screen, flags, magnify, scramble, stores
 │   ├── api/
 │   │   ├── client.ts            # Axios API client (all backend calls)
 │   │   ├── connection.ts        # Live/demo mode, API address and key
@@ -54,9 +59,11 @@ frontend/
 │   │   ├── websocket.ts         # Live event feed
 │   │   └── types.ts             # TypeScript interfaces for API responses
 │   ├── components/
-│   │   ├── Navbar.tsx           # Top bar with live health and the data-source button
-│   │   ├── Sidebar.tsx          # Left navigation (tab strip on phones)
-│   │   └── ConnectionDialog.tsx # Choose demo data or a live backend
+│   │   ├── layout/              # Header, Footer, Preloader, Cursor, scroll progress, toasts
+│   │   ├── ui/                  # Button, Chip, Counter, SplitText, ScrambleText, MagnifyText, ...
+│   │   ├── visuals/             # Dither shader (WebGL worker), globe, ridges, packet burst, dashboard covers
+│   │   ├── terminal/            # The in-page terminal and its commands
+│   │   └── ...                  # Dashboard widgets: MetricCard, EvidenceDAG, CritiqueDebate, AutonomyGateBar
 │   └── pages/
 │       ├── DashboardPage.tsx    # Security overview with KPI cards
 │       ├── AlertsPage.tsx       # Live security alerts feed
@@ -66,8 +73,8 @@ frontend/
 │       └── LedgerPage.tsx       # Tamper-proof audit log viewer
 ├── Dockerfile                   # Production image: the built site served by Caddy
 ├── package.json                 # Dependencies & scripts
-├── vite.config.ts               # Base path, API proxy, GitHub Pages 404 fallback
-├── tailwind.config.js           # Custom SOC color palette
+├── vite.config.ts               # Base path, API proxy, font preloads, GitHub Pages route copies
+├── tailwind.config.js           # Dashboard palette, fonts and square corners from the site design
 ├── tsconfig.json                # TypeScript configuration
 └── index.html                   # HTML shell
 ```
@@ -81,11 +88,13 @@ frontend/
 | Framework       | React 18                   | Component-based UI              |
 | Language        | TypeScript 5.7             | Type safety                     |
 | Build Tool      | Vite 6.1                   | Fast HMR dev server             |
-| Styling         | Tailwind CSS 3.4           | Utility-first CSS               |
+| Styling         | CSS Modules + Tailwind CSS 3.4 | Website sections; dashboard pages |
+| Motion          | GSAP 3 (ScrollTrigger), Lenis | Scroll animation, smooth scrolling |
+| Graphics        | WebGL (worker), Canvas 2D, d3-geo | Dither shader, ridges, dotted globe |
 | Graph Rendering | @xyflow/react (React Flow) | XAI reasoning DAG visualization |
 | HTTP Client     | Axios                      | Backend API communication       |
-| Icons           | Lucide React               | Consistent icon set             |
-| Fonts           | Inter + JetBrains Mono     | UI text + monospace code        |
+| Icons           | Lucide React + inline SVG  | Dashboard and website icons     |
+| Fonts           | Big Shoulders Display, Geist, Geist Mono, Unbounded (Fontsource, self-hosted) | Display, text, labels, wordmark |
 
 ---
 
