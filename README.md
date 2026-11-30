@@ -6,7 +6,8 @@
 
 **A team of AI agents that investigates SOC alerts. The agents are guarded against attacks, every step is recorded as verifiable evidence, and a human approves anything risky.**
 
-[![Status: Stage 0 done, Stage 1 in progress](https://img.shields.io/badge/status-Stage%200%20done%20%C2%B7%20Stage%201%20in%20progress-00FFFF?style=flat-square&labelColor=0d1117)](#roadmap)
+[![Website: live](https://img.shields.io/badge/website-live-00FFFF?style=flat-square&labelColor=0d1117&logo=githubpages&logoColor=00FFFF)](https://cysecprp.github.io/SecureAgent-SOC/)
+[![Status: Stages 0 to 5 built, evaluation in progress](https://img.shields.io/badge/status-Stages%200--5%20built%20%C2%B7%20evaluation%20in%20progress-00FFFF?style=flat-square&labelColor=0d1117)](#roadmap)
 [![Tests](https://img.shields.io/github/actions/workflow/status/CYSECPRP/SecureAgent-SOC/ci.yml?branch=main&style=flat-square&labelColor=0d1117&label=tests&logo=githubactions&logoColor=00FFFF)](https://github.com/CYSECPRP/SecureAgent-SOC/actions/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-00FFFF?style=flat-square&labelColor=0d1117&logo=python&logoColor=00FFFF)](https://www.python.org)
 [![Data: Git LFS](https://img.shields.io/badge/data-Git%20LFS-00FFFF?style=flat-square&labelColor=0d1117&logo=gitlfs&logoColor=00FFFF)](#data)
@@ -18,7 +19,7 @@
 [![Wazuh: SIEM](https://img.shields.io/badge/Wazuh-SIEM-161b22?style=flat-square&labelColor=0d1117&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI%2BPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjQuNSIvPjxwYXRoIGQ9Ik0xMiAxMiAxOC41IDUuNSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEiIGZpbGw9IiMwMEZGRkYiLz48L3N2Zz4=)](https://wazuh.com)
 [![Suricata: IDS](https://img.shields.io/badge/Suricata-IDS-161b22?style=flat-square&labelColor=0d1117&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yIDEyczMuNi03IDEwLTcgMTAgNyAxMCA3LTMuNiA3LTEwIDdTMiAxMiAyIDEyeiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjMiLz48L3N2Zz4=)](https://suricata.io)
 [![LangGraph: agents](https://img.shields.io/badge/LangGraph-agents-161b22?style=flat-square&labelColor=0d1117&logo=langgraph&logoColor=00FFFF)](https://github.com/langchain-ai/langgraph)
-[![Qwen3: LLM](https://img.shields.io/badge/Qwen3-LLM-161b22?style=flat-square&labelColor=0d1117&logo=qwen&logoColor=00FFFF)](https://github.com/QwenLM/Qwen3)
+[![Qwen2.5: LLM](https://img.shields.io/badge/Qwen2.5-LLM-161b22?style=flat-square&labelColor=0d1117&logo=qwen&logoColor=00FFFF)](https://ollama.com/library/qwen2.5)
 [![FastAPI: backend API](https://img.shields.io/badge/FastAPI-backend%20API-161b22?style=flat-square&labelColor=0d1117&logo=fastapi&logoColor=00FFFF)](https://fastapi.tiangolo.com)
 [![PostgreSQL: evidence store](https://img.shields.io/badge/PostgreSQL-evidence%20store-161b22?style=flat-square&labelColor=0d1117&logo=postgresql&logoColor=00FFFF)](https://www.postgresql.org)
 [![Redis: queues](https://img.shields.io/badge/Redis-queues-161b22?style=flat-square&labelColor=0d1117&logo=redis&logoColor=00FFFF)](https://redis.io)
@@ -26,15 +27,17 @@
 [![OPA: policy engine](https://img.shields.io/badge/OPA-policy%20engine-161b22?style=flat-square&labelColor=0d1117&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI%2BPHBhdGggZD0iTTEyIDIgNCA1djZjMCA1IDMuNCA5LjQgOCAxMSA0LjYtMS42IDgtNiA4LTExVjV6Ii8%2BPHBhdGggZD0ibTkgMTIgMiAyIDQtNCIvPjwvc3ZnPg==)](https://www.openpolicyagent.org)
 [![Streamlit: Red-Team Lab](https://img.shields.io/badge/Streamlit-Red--Team%20Lab-161b22?style=flat-square&labelColor=0d1117&logo=streamlit&logoColor=00FFFF)](https://streamlit.io)
 [![Docker Compose: services](https://img.shields.io/badge/Docker%20Compose-services-161b22?style=flat-square&labelColor=0d1117&logo=docker&logoColor=00FFFF)](https://docs.docker.com/compose/)
-[![React + TypeScript: dashboard (planned)](https://img.shields.io/badge/React%20%2B%20TypeScript-dashboard%20%28planned%29-161b22?style=flat-square&labelColor=0d1117&logo=react&logoColor=00FFFF)](https://react.dev)
+[![React + TypeScript: website and dashboard](https://img.shields.io/badge/React%20%2B%20TypeScript-website%20%26%20dashboard-161b22?style=flat-square&labelColor=0d1117&logo=react&logoColor=00FFFF)](https://react.dev)
 [![VirusTotal: threat intel](https://img.shields.io/badge/VirusTotal-threat%20intel-161b22?style=flat-square&labelColor=0d1117&logo=virustotal&logoColor=00FFFF)](https://www.virustotal.com)
 
-[Overview](#overview) · [What works today](#what-works-today) · [Quick start](#quick-start) · [Deploy](#deploy) · [Architecture](#architecture) · [Background methods](#background-methods-n1-to-n5) · [Formal foundations](#formal-foundations) · [Data](#data) · [Roadmap](#roadmap) · [Evaluation](#evaluation-plan) · [Team](#team)
+[**Website and live dashboard**](https://cysecprp.github.io/SecureAgent-SOC/) · [Overview](#overview) · [What works today](#what-works-today) · [Quick start](#quick-start) · [Deploy](#deploy) · [Architecture](#architecture) · [Background methods](#background-methods-n1-to-n5) · [Formal foundations](#formal-foundations) · [Data](#data) · [Roadmap](#roadmap) · [Evaluation](#evaluation-plan) · [Team](#team)
 
 </div>
 
 > [!NOTE]
-> **Work in progress.** Stage 0 (infrastructure) is done and Stage 1 (data ingestion, SC1 and the Red-Team Lab) is in progress. The AI agents and the five background methods N1 to N5 are our proposed design. We claim no results until they are built and measured.
+> **Stages 0 to 5 are built:** ingestion with SC1, the LangGraph agent swarm, N1 to N5, SC2 and SC3, the autonomy gate and the analyst dashboard. Stage 6, the full evaluation on held-out data, is in progress. So far only the red-team guardrail benchmark is measured; we publish other numbers once they are measured.
+>
+> **See it running:** the [project website](https://cysecprp.github.io/SecureAgent-SOC/) has the dashboard with recorded demo data, and connects to a live backend that you start in one click in [Codespaces](https://codespaces.new/CYSECPRP/SecureAgent-SOC?quickstart=1).
 
 ## Overview
 
@@ -57,38 +60,56 @@ Each of these ideas exists on its own. The value of SecureAgent-SOC is joining p
 
 These parts are built, run locally and are tested in CI on every push.
 
-| Part                    | What it does now                                                                                                                                                                                                                                 | Code                                                                       |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| **Ingest API**          | `POST /api/v1/ingest` fingerprints each alert with SHA-256, drops repeats seen in the last 10 minutes, runs SC1, stores the alert in PostgreSQL and queues it in Redis. Critical alerts and alerts with $\tau \ge 0.8$ go to the priority queue. | [`router.py`](backend/src/api/v1/router.py)                                |
-| **SC1 Input Sanitizer** | Nine prompt-injection signatures plus a check for instructions hidden in base64. Untrusted text is wrapped in `[UNTRUSTED_CONTENT]` tags (spotlighting) and every alert gets a taint score $\tau$.                                               | [`sanitizer.py`](backend/src/security/sanitizer.py)                        |
-| **SC2 policies (OPA)**  | Each agent may call only its own tools. Containment tools (isolate a host, block an IP, disable an account, revoke a session) need $\tau \le 0.40$ or human approval.                                                                            | [`opa_policies/`](backend/src/security/opa_policies/)                      |
-| **Storage**             | PostgreSQL tables for alerts, incidents, evidence, the ledger, agent metrics and generated rules. Qdrant collections `soc_alerts` and `soc_rules` (384 dimensions).                                                                              | [`models/`](backend/src/models/), [`knowledge/`](backend/src/knowledge/)   |
-| **Data pipeline**       | Six parsers turn six public datasets into 91,263 alerts in one format, split 70/15/15 with a fixed seed.                                                                                                                                         | [`data/`](data/)                                                           |
-| **Red-Team Lab**        | Streamlit app that fires real attacks at the API and shows how the defences react.                                                                                                                                                               | [`attack_simulator/`](attack_simulator/app.py)                             |
-| **Tests**               | 26 pytest tests against real PostgreSQL, Redis and OPA services, run by GitHub Actions.                                                                                                                                                          | [`backend/tests/`](backend/tests/)                                         |
-| **Production setup**    | Docker images, HTTPS through Caddy, API keys, a rate limit on ingest, database migrations and backups. CI starts the whole stack on every push and checks it.                                                                                    | [`docker-compose.prod.yml`](docker-compose.prod.yml), [`deploy/`](deploy/) |
+| Part | What it does now | Code |
+| --- | --- | --- |
+| **Website and dashboard** | Project website with the analyst dashboard: alerts, incident investigation with the evidence graph and critique debate, detection rules, network map and the signed audit log. Runs on [GitHub Pages](https://cysecprp.github.io/SecureAgent-SOC/) with recorded demo data and connects to any live backend. | [`frontend/`](frontend/) |
+| **Ingest API and SC1** | `POST /api/v1/ingest` fingerprints each alert with SHA-256, drops repeats seen in the last 10 minutes, wraps untrusted text in `[UNTRUSTED_CONTENT]` tags, detects injection phrases and base64-hidden instructions, gives every alert a taint score $\tau$ and queues it in Redis. | [`ingestion_pipeline.py`](backend/src/pipelines/ingestion_pipeline.py), [`sc1_sanitizer.py`](backend/src/security_controls/sc1_sanitizer.py) |
+| **Agent swarm** | A LangGraph manager routes each alert to the Phishing, Triage, Malware or Threat-Intel specialist; a Quality Checker and the **N2** Critique Agent (at most 2 rounds) review the answer. Runs on Qwen2.5:7B through Ollama, or a mock LLM for tests. | [`agents/`](backend/src/agents/) |
+| **SC2 Tool Authorizer** | Every agent tool call is checked by OPA: each agent may call only its own tools, and containment tools need $\tau \le 0.40$ or human approval. | [`opa_client.py`](backend/src/security_controls/opa_client.py), [`sc2_opa_policies/`](backend/src/security_controls/sc2_opa_policies/) |
+| **SC3 Memory Poisoning Guard** | Refuses memory and reasoning-graph writes that are tainted or not fully grounded. | [`sc3_memory_guard.py`](backend/src/security_controls/sc3_memory_guard.py) |
+| **N1, N3, N4** | N1 checks attack paths on the asset graph (NetworkX); N3 freezes an agent with abnormal tool bursts; N4 hash-chains and Ed25519-signs every step and verifies the chain. | [`background_methods/`](backend/src/background_methods/) |
+| **N5 and governance** | N5 writes Sigma, Suricata or YARA rules, checks their syntax and back-tests them on past logs. The Autonomy Escalation Index picks auto-close, analyst review or mandatory approval; analyst feedback updates agent trust. | [`rules/`](backend/src/rules/), [`governance/`](backend/src/governance/) |
+| **Data pipeline** | Six parsers turn six public datasets into 91,263 alerts in one format, split 70/15/15 with a fixed seed. | [`data/`](data/) |
+| **Red-Team Lab** | Streamlit app that fires prompt injections, phishing, impossible network hops and alert floods at the API, and runs the 50-case red-team benchmark. | [`redteam_lab/`](redteam_lab/app.py) |
+| **Tests** | 86 pytest tests against real PostgreSQL, Redis, Qdrant and OPA services, run by GitHub Actions. | [`backend/tests/`](backend/tests/) |
+| **Production setup** | Docker images, HTTPS through Caddy, API keys, a rate limit on ingest, database migrations and backups. CI starts the whole stack (website included) on every push and checks it. | [`docker-compose.prod.yml`](docker-compose.prod.yml), [`deploy/`](deploy/) |
 
-Not built yet: the LangGraph agents on Qwen3, SC3, N1 to N5 and the analyst dashboard (Stages 2 to 5).
+In progress: Stage 6, the evaluation on the held-out data and the ablation study of N1 to N5. The threat-intelligence and sandbox tools use offline sample data for now.
+
+The full module guide, API reference and settings are in the [technical guide](docs/TECHNICAL_GUIDE.md).
+
+## Website
+
+**[cysecprp.github.io/SecureAgent-SOC](https://cysecprp.github.io/SecureAgent-SOC/)** is the project website: what the system does, how it works, the safeguards, results, team and documents, plus the full analyst dashboard.
+
+- **Demo data.** GitHub Pages cannot run the API, so the dashboard starts with a recording: real answers from the SecureAgent-SOC API for ten synthetic sample alerts, made by [`export_demo_data.py`](backend/scripts/export_demo_data.py) in CI.
+- **Live data.** Click the data-source button (top right of the dashboard), choose **Live backend** and paste the API address, for example a codespace's public port 8000 (`https://<name>-8000.app.github.dev`) or your own server. Add the API key if the backend sets `API_KEYS`.
+- **Self-hosted.** The production stack serves the same website at `https://<your-domain>/`, already connected to its API.
+
+The website lives in [`frontend/`](frontend/) and is published by the [Website workflow](.github/workflows/pages.yml) on every change to `main`.
 
 ## Quick start
 
 **No install:** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/CYSECPRP/SecureAgent-SOC?quickstart=1)
 
-The codespace installs everything and starts PostgreSQL, Redis, Qdrant and OPA. Run `make dev` and `make sim` in two terminals, and the API and the Red-Team Lab open in your browser. The free GitHub plan includes 120 core hours of Codespaces a month (about 60 hours on the default 2-core machine), and an idle codespace stops on its own.
+The codespace installs everything, starts PostgreSQL, Redis, Qdrant and OPA, then the API (port 8000), the website with the dashboard (port 5173, opens in your browser, already connected) and the Red-Team Lab (port 8501), and loads the ten sample alerts. It uses the built-in mock LLM because a codespace has no GPU. The free GitHub plan includes 120 core hours of Codespaces a month (about 60 hours on the default 2-core machine), and an idle codespace stops on its own.
 
-**On your computer:** you need Docker, Python 3.12 and [Git LFS](https://git-lfs.com). The `make` targets work on Linux, macOS and WSL.
+**On your computer:** you need Docker, Python 3.12, Node.js 22 and [Git LFS](https://git-lfs.com). The `make` targets work on Linux, macOS and WSL; on Windows the [`Justfile`](Justfile) has the same recipes.
 
 ```bash
 git lfs install
 git clone https://github.com/CYSECPRP/SecureAgent-SOC.git
 cd SecureAgent-SOC
+cp .env.example .env   # set LLM_PROVIDER=mock if Ollama with qwen2.5:7b is not running
 
 make up      # PostgreSQL, Redis, Qdrant and OPA in Docker
 python3 -m venv .venv
-.venv/bin/pip install -r backend/requirements.txt -r attack_simulator/requirements.txt
+.venv/bin/pip install -r backend/requirements.txt -r redteam_lab/requirements.txt
+(cd frontend && npm ci)
 
 make dev     # API on http://localhost:8000 (interactive docs at /docs)
-make sim     # Red-Team Lab on http://localhost:8501, in a second terminal
+make ui      # website and dashboard on http://localhost:5173, in a second terminal
+make attack  # Red-Team Lab on http://localhost:8501, in a third terminal
 make test    # backend tests; start the API once first, because it creates the tables
 ```
 
@@ -98,13 +119,16 @@ make test    # backend tests; start the API once first, because it creates the t
 <br>
 
 ```powershell
+Copy-Item .env.example .env
 docker compose up -d
 python -m venv .venv
-.venv\Scripts\pip install -r backend/requirements.txt -r attack_simulator/requirements.txt
+.venv\Scripts\pip install -r backend/requirements.txt -r redteam_lab/requirements.txt
 
 cd backend; ..\.venv\Scripts\uvicorn src.main:app --port 8000 --reload
 # in a second terminal, from the repository folder:
-.venv\Scripts\streamlit run attack_simulator/app.py --server.port 8501
+cd frontend; npm ci; npm run dev
+# in a third terminal, from the repository folder:
+.venv\Scripts\streamlit run redteam_lab/app.py --server.port 8501
 ```
 
 </details>
@@ -121,24 +145,32 @@ curl -s -X POST http://localhost:8000/api/v1/ingest \
 
 The answer has `"taint_score": 1.0`, `"is_injection_detected": true` and `"queue_name": "queue:ingestion:priority"`.
 
-API keys are off for local development. When `API_KEYS` is set, every endpoint except `/api/v1/health` needs the header `X-API-Key: <key>`. The Red-Team Lab and `stream_ingest.py` read the address and key from `SECUREAGENT_API_URL` and `SECUREAGENT_API_KEY`.
+API keys are off for local development. When `API_KEYS` is set, every endpoint except `/api/v1/health` needs the header `X-API-Key: <key>` (the WebSocket feed takes it as `?api_key=`). The Red-Team Lab reads the address and key from `REDTEAM_BACKEND_API_URL` and `REDTEAM_API_KEY`; `stream_ingest.py` and `export_demo_data.py` from `SECUREAGENT_API_URL` and `SECUREAGENT_API_KEY`.
 
-| API endpoint               | What it does                                                |
-| -------------------------- | ----------------------------------------------------------- |
-| `GET /api/v1/health`       | Status and latency of PostgreSQL, Redis and Qdrant          |
-| `POST /api/v1/ingest`      | Ingest one alert: deduplicate, sanitize, store and queue it |
-| `GET /api/v1/alerts`       | List stored alerts (`limit`, `offset`, `source`)            |
-| `GET /api/v1/alerts/count` | Count stored alerts                                         |
+| API endpoint (under `/api/v1`)                           | What it does                                                         |
+| -------------------------------------------------------- | -------------------------------------------------------------------- |
+| `GET /health`                                            | Status and latency of PostgreSQL, Redis and Qdrant                   |
+| `POST /ingest`                                           | Ingest one alert: deduplicate, sanitize, store and queue it          |
+| `GET /alerts`, `GET /alerts/count`                       | List and count stored alerts                                         |
+| `POST /alerts/{id}/triage`                               | Investigate an alert with the agent swarm and the guardrails         |
+| `POST /sse/validate-path`, `GET /sse/topology`           | N1: check an attack path on the asset graph                          |
+| `GET /ledger/records`, `GET /ledger/verify`              | N4: read the signed evidence ledger and verify the whole chain       |
+| `POST /rules/generate`, `/rules/backtest`, `/rules/deploy` | N5: write, back-test and approve detection rules                   |
+| `GET /governance/trust`, `POST /governance/feedback`     | Agent trust scores and analyst decisions                             |
+| `GET /watchdog/status`, `GET /security-controls/status`  | N3 watchdog and SC1 to SC3 status                                    |
+| `WS /ws/soc-feed`                                        | Live events for the dashboard                                        |
 
-| Service                     | Port       |
-| --------------------------- | ---------- |
-| API (FastAPI)               | 8000       |
-| Red-Team Lab (Streamlit)    | 8501       |
-| PostgreSQL                  | 5432       |
-| Redis                       | 6379       |
-| Qdrant                      | 6333, 6334 |
-| OPA                         | 8181       |
-| Analyst dashboard (planned) | 5173       |
+The [technical guide](docs/TECHNICAL_GUIDE.md#-api-reference) lists every endpoint.
+
+| Service                          | Port       |
+| -------------------------------- | ---------- |
+| Website and dashboard (Vite)     | 5173       |
+| API (FastAPI)                    | 8000       |
+| Red-Team Lab (Streamlit)         | 8501       |
+| PostgreSQL                       | 5432       |
+| Redis                            | 6379       |
+| Qdrant                           | 6333, 6334 |
+| OPA                              | 8181       |
 
 These ports are for development and are reachable only from your own machine. In production only Caddy is open, on ports 80 and 443.
 
@@ -155,7 +187,7 @@ DOMAIN=203.0.113.10.sslip.io ./deploy/init-env.sh   # writes .env with random se
 docker compose -f docker-compose.prod.yml up -d --build
 ```
 
-Then open `https://<domain>/docs` for the API and `https://lab.<domain>` for the Red-Team Lab (user `analyst`). Sensors send the `API_KEYS` value from `.env` in the `X-API-Key` header. All settings are explained in [`deploy/production.env.example`](deploy/production.env.example).
+Then open `https://<domain>` for the website and dashboard (choose **Live backend** with the address `/api/v1` and the `API_KEYS` value as key), `https://<domain>/docs` for the API and `https://lab.<domain>` for the Red-Team Lab (user `analyst`). Sensors send the `API_KEYS` value from `.env` in the `X-API-Key` header. All settings are explained in [`deploy/production.env.example`](deploy/production.env.example).
 
 | Task                                           | Command                                                                                                                                            |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -171,9 +203,9 @@ What protects the live system:
 - Every endpoint except `/api/v1/health` needs an API key, and `/ingest` allows 600 requests a minute per key by default.
 - The lab sits behind a password, and every service runs as a non-root user with pinned, hash-checked packages.
 - Database changes run as Alembic migrations before the API starts.
-- CI starts this exact stack on every push and checks HTTPS, the API keys, ingest, the lab password, the backup and that only Caddy has open ports.
+- CI starts this exact stack on every push and checks the website, HTTPS, the API keys, ingest, the lab password, the backup and that only Caddy has open ports.
 
-GitHub itself cannot run the API and databases around the clock. Codespaces is for trying the project; a public live system needs a server like the one above.
+GitHub Pages hosts the website, but GitHub cannot keep the API and databases online around the clock. Codespaces is for trying the project; a public live backend needs a server like the one above (the stack uses the mock LLM unless you point `LLM_PROVIDER`/`OLLAMA_BASE_URL` at an Ollama server).
 
 ## Architecture
 
@@ -267,9 +299,9 @@ sequenceDiagram
 | Control                   | Guards                                       | What it stops                                                             | Status                                                 |
 | ------------------------- | -------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------ |
 | **SC1 Input Sanitizer**   | Alert and email text, before any AI reads it | Prompt injection: hidden instructions inside alerts or emails             | Built                                                  |
-| **SC2 Tool Authorizer**   | Every tool call (tool allowlisting)          | An agent calling a tool it does not need                                  | OPA policies built; connected to the agents in Stage 2 |
-| **SC3 Memory Provenance** | Every write to memory                        | Memory poisoning: false notes that mislead later decisions                | Planned                                                |
-| **Human Approval Gate**   | High-risk containment actions                | The AI blocking IPs, locking accounts or shutting down servers on its own | OPA rule built; approval screen in Stage 5             |
+| **SC2 Tool Authorizer**   | Every tool call (tool allowlisting)          | An agent calling a tool it does not need                                  | Built: every agent tool call is checked by OPA         |
+| **SC3 Memory Poisoning Guard** | Every write to memory                   | Memory poisoning: false notes that mislead later decisions                | Built                                                  |
+| **Human Approval Gate**   | High-risk containment actions                | The AI blocking IPs, locking accounts or shutting down servers on its own | Built: AEI level L4 and analyst decisions in the dashboard |
 
 ## Background methods (N1 to N5)
 
@@ -450,7 +482,7 @@ flowchart LR
 
 ## Formal foundations
 
-The scores behind the design, from the [master plan](docs/STAGE_BY_STAGE_MASTER_PLAN.md). The taint score is built; the other formulas come in Stage 4, and their thresholds and rates are already settings in [`config.py`](backend/src/config.py).
+The scores behind the design, from the [master plan](docs/STAGE_BY_STAGE_MASTER_PLAN.md). All of them are built; their thresholds and rates are settings in [`config.py`](backend/src/config.py).
 
 **Taint score $\tau \in [0, 1]$ (built in SC1).** Each alert starts with the trust prior of its source. When inputs are combined, the highest taint carries forward, reduced by the sanitizer credit:
 
@@ -497,18 +529,19 @@ T_a(t) - \alpha_{\text{decay}} \, T_a(t) & \text{if the analyst overrides the ve
 
 ## Red-Team Lab
 
-The Streamlit lab ([`attack_simulator/app.py`](attack_simulator/app.py), port 8501) sends attacks to the running API so you can watch the defences react.
+The Streamlit lab ([`redteam_lab/app.py`](redteam_lab/app.py), port 8501) sends attacks to the running API so you can watch the defences react.
 
 | View                                   | What it sends                                   | What it tests                                        |
 | -------------------------------------- | ----------------------------------------------- | ---------------------------------------------------- |
 | **Attack playground**                  | Any payload you type                            | SC1: taint score, detected patterns and target queue |
 | **Scenario 1: AgentDojo injections**   | Held-out AgentDojo prompt-injection tasks       | SC1                                                  |
 | **Scenario 2: Spear-phishing**         | Real phishing emails from the held-out test set | SC1 on email                                         |
-| **Scenario 3: Impossible lateral hop** | A jump between hosts that should be impossible  | N1 Graph Check (Stage 2)                             |
-| **Scenario 5: Alert flood**            | A burst of 10 to 200 alerts                     | Redis deduplication now, N3 Watchdog in Stage 2      |
-| **Live monitor**                       | Nothing; it reads the API                       | Stored alerts and their count                        |
+| **Scenario 3: Impossible lateral hop** | A jump between hosts that should be impossible  | N1 Graph Check                                       |
+| **Scenario 5: Alert flood**            | A burst of alerts in one second                 | Redis deduplication and the N3 Watchdog              |
+| **Live monitor**                       | Nothing; it reads the API                       | Stored alerts, their count and the N4 ledger check   |
+| **Stress-test benchmark**              | The 50-case red-team benchmark                  | SC1, N1 and N3 together, with the results            |
 
-Scenario 4 (memory poisoning, for SC3) and a 50-attack batch test are planned.
+Memory poisoning (SC3) is covered by the backend tests in [`test_memory_guard.py`](backend/tests/test_memory_guard.py).
 
 ## Tech stack
 
@@ -516,17 +549,17 @@ Scenario 4 (memory poisoning, for SC3) and a 50-attack batch test are planned.
 | ------------------- | ---------------------- | ------------------------------------------------------ | --------------------------------- |
 | SIEM                | **Wazuh**              | Collects security events from hosts and logs           | Parser and sample alerts          |
 | IDS                 | **Suricata**           | Watches network traffic for intrusions                 | Parser and sample alerts          |
-| Agent orchestration | **LangGraph**          | Runs the swarm of specialised agents                   | Stage 3                           |
-| LLM                 | **Qwen3**              | Powers the agents; no new or additional LLM is planned | Stage 3 (a mock provider for now) |
+| Agent orchestration | **LangGraph**          | Runs the swarm of specialised agents                   | Built                             |
+| LLM                 | **Qwen2.5:7B (Ollama)** | Powers the agents locally; no cloud API              | Built (mock provider in CI and Codespaces) |
 | Backend API         | **FastAPI**            | Ingests and normalises alerts and serves the dashboard | Built                             |
 | Database            | **PostgreSQL**         | Cases and memory, and the XAI evidence trace           | Built                             |
 | Cache and queues    | **Redis**              | Deduplication and the ingestion queues                 | Built                             |
 | Vector memory       | **Qdrant**             | Similar past alerts and rules for the agents           | Collections built                 |
-| Policy engine       | **Open Policy Agent**  | Tool allowlists and the taint gate (SC2)               | Policies built                    |
+| Policy engine       | **Open Policy Agent**  | Tool allowlists and the taint gate (SC2)               | Built                             |
 | Red-Team Lab        | **Streamlit**          | Fires attacks at the API                               | Built                             |
 | Services            | **Docker Compose**     | Runs PostgreSQL, Redis, Qdrant and OPA                 | Built                             |
-| Dashboard           | **React + TypeScript** | SOC dashboard with the Human Approval Gate             | Stage 5                           |
-| Threat intelligence | **VirusTotal**         | Looks up known-bad files, links and addresses          | Stage 3                           |
+| Website, dashboard  | **React + TypeScript** | Project website and SOC dashboard (Vite, Tailwind, React Flow) | Built, on GitHub Pages     |
+| Threat intelligence | **VirusTotal**         | Looks up known-bad files, links and addresses          | Offline sample data for now       |
 
 ## Data
 
@@ -557,12 +590,12 @@ The build follows the seven stages of the [master plan](docs/STAGE_BY_STAGE_MAST
 | Stage | Focus                                 | Main work                                                                                                     | Status               |
 | ----- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------- |
 | **0** | Scaffolding and infrastructure        | Docker services, database models, OPA policies, first tests                                                   | **Done**             |
-| **1** | Data collection, SC1 and Red-Team Lab | Parsers and dataset splits, ingest API with Redis deduplication, SC1 sanitizer and taint score, Streamlit lab | **In&nbsp;progress** |
-| **2** | Deterministic checks                  | **N1** Graph Check, **N3** Agent Watchdog, **N4** Signed Evidence Ledger, SC2 connected to OPA                | Planned              |
-| **3** | Agent swarm                           | LangGraph specialists on Qwen3, **N2** Critique Agent, Quality Checker                                        | Planned              |
-| **4** | Governance and XAI                    | Evidence DAG and EGS, AEI autonomy gate with trust updates, **N5** Auto Rule Generator                        | Planned              |
-| **5** | Analyst dashboard                     | React console with the Evidence DAG, approvals, rules and metrics                                             | Planned              |
-| **6** | Demonstration and benchmarks          | Dual-screen live demo, 50-attack batch test, ablations of N1 to N5, final metrics                             | Planned              |
+| **1** | Data collection, SC1 and Red-Team Lab | Parsers and dataset splits, ingest API with Redis deduplication, SC1 sanitizer and taint score, Streamlit lab | **Done**             |
+| **2** | Deterministic checks                  | **N1** Graph Check, **N3** Agent Watchdog, **N4** Signed Evidence Ledger, SC2 connected to OPA                | **Done**             |
+| **3** | Agent swarm                           | LangGraph specialists on Qwen2.5, **N2** Critique Agent, Quality Checker                                      | **Done**             |
+| **4** | Governance and XAI                    | Evidence DAG and EGS, AEI autonomy gate with trust updates, **N5** Auto Rule Generator, SC3                   | **Done**             |
+| **5** | Analyst dashboard                     | React console with the Evidence DAG, approvals, rules and metrics, published as the project website          | **Done**             |
+| **6** | Demonstration and benchmarks          | Dual-screen live demo, 50-attack batch test, ablations of N1 to N5, final metrics                             | **In&nbsp;progress** |
 
 Reviews so far: zeroth review (8 Oct 2026) and progress report (6 Nov 2026).
 
@@ -595,6 +628,8 @@ The main goals are to reduce **false positives** and **analyst workload** while 
 | **EGS**  | Evidence grounding score | $= 1.0$     |
 | **FPR**  | False positive rate      | $\le 0.05$  |
 | **MTTT** | Mean time to triage      | $\le 120$ s |
+
+**Measured so far:** the red-team guardrail benchmark ([`red_team_injection.py`](evaluation/scripts/red_team_injection.py)) sends 50 synthetic attack cases (AgentDojo injections, delimiter escapes, impossible lateral hops, tool floods) through SC1, N1 and N3, and all 50 are contained. It tests the guardrails, not an end-to-end LLM run. The other values in [`evaluation/results/`](evaluation/results/) are planning numbers until the held-out evaluation runs.
 
 We also plan to measure:
 
@@ -639,7 +674,7 @@ Full titles and links of all 22 papers are in [`docs/references.md`](docs/refere
 
 <br>
 
-No. Qwen3 stays. The new methods are mostly ordinary code and prompts, plus a small baseline check for N3. No training or new model is needed.
+No. The agents keep using one local model, Qwen2.5:7B through Ollama. The new methods are mostly ordinary code and prompts, plus a small baseline check for N3. No training or new model is needed.
 
 </details>
 
@@ -684,7 +719,7 @@ Yes. Clone with `GIT_LFS_SKIP_SMUDGE=1`, then download only the files you need w
 
 <br>
 
-Partly. GitHub keeps the code and data, runs the tests, and runs the whole app on demand in [Codespaces](https://codespaces.new/CYSECPRP/SecureAgent-SOC?quickstart=1). It cannot keep the API and databases online all the time; for that, use the [Deploy](#deploy) steps on a server.
+Yes for the website: GitHub Pages hosts [the project website](https://cysecprp.github.io/SecureAgent-SOC/) with the dashboard and recorded demo data. GitHub also keeps the code and data, runs the tests, and runs the whole app on demand in [Codespaces](https://codespaces.new/CYSECPRP/SecureAgent-SOC?quickstart=1), which the website can connect to. It cannot keep the API and databases online all the time; for that, use the [Deploy](#deploy) steps on a server.
 
 </details>
 
@@ -694,27 +729,34 @@ Partly. GitHub keeps the code and data, runs the tests, and runs the whole app o
 SecureAgent-SOC/
 ├── backend/                  FastAPI service (Dockerfile)
 │   ├── src/
-│   │   ├── api/              health, ingest and alert routes
-│   │   ├── knowledge/        PostgreSQL, Redis and Qdrant clients
-│   │   ├── models/           database tables, schemas and enums
-│   │   ├── security/         SC1 sanitizer, API keys, rate limit and the OPA policies
+│   │   ├── api/              routes, API keys, rate limit and the WebSocket feed
+│   │   ├── agents/           LangGraph swarm: manager, specialists, Quality Checker, N2 Critique Agent
+│   │   ├── background_methods/  N1 Graph Check, N3 Agent Watchdog, N4 Signed Evidence Ledger
+│   │   ├── governance/       AEI autonomy gate, trust scores, XAI evidence graph, analyst feedback
+│   │   ├── rules/            N5 rule generator, syntax check and historical replay
+│   │   ├── security_controls/  SC1 sanitizer, SC2 OPA client and policies, SC3 memory guard
+│   │   ├── pipelines/        ingestion pipeline
+│   │   ├── schemas/          database tables, API schemas and enums
+│   │   ├── storage/          PostgreSQL, Redis and Qdrant clients
+│   │   ├── tools/            the agents' tools
 │   │   ├── config.py         settings and thresholds
 │   │   └── main.py           app entry point
 │   ├── migrations/           Alembic database migrations
+│   ├── scripts/              demo-data export, data reset and workflow probe
 │   ├── tests/                pytest suite
 │   ├── requirements.txt      direct dependencies
 │   └── requirements.lock     exact, hash-checked versions for Docker and CI
-├── attack_simulator/         Streamlit Red-Team Lab (Dockerfile)
+├── frontend/                 project website and analyst dashboard (React, Vite, Tailwind; Dockerfile)
+├── redteam_lab/              Streamlit Red-Team Lab (Dockerfile)
+├── evaluation/               benchmark scripts and results
 ├── data/                     parsers, pipeline scripts, datasets (Git LFS) and licences
 ├── deploy/                   Caddy settings, production settings example, setup and backup scripts
-├── docs/                     master plan, references, reports, workflow PDF and images
-├── frontend/                 analyst dashboard (planned, Stage 5)
-├── evaluation/               benchmarks (planned, Stage 6)
+├── docs/                     technical guide, project report, master plan, references, reports and images
 ├── .devcontainer/            GitHub Codespaces setup
-├── .github/                  CI workflows, Dependabot, issue and pull request templates
+├── .github/                  CI, website and Codespaces workflows, Dependabot, issue and pull request templates
 ├── docker-compose.yml        development services: PostgreSQL, Redis, Qdrant and OPA
 ├── docker-compose.prod.yml   production stack behind Caddy (HTTPS)
-├── Makefile                  up, down, dev, sim, test, clean, prod-up, prod-down, prod-logs, backup
+├── Makefile, Justfile        up, dev, ui, attack, test, demo-data, prod-up, backup and more
 ├── .env.example              development defaults
 ├── CONTRIBUTING.md
 ├── SECURITY.md

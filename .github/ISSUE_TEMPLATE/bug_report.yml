@@ -16,8 +16,12 @@ body:
         - Backend API (FastAPI)
         - Input sanitizer and taint tracker (SC1)
         - OPA policies (SC2)
+        - Memory poisoning guard (SC3)
+        - Agent swarm and critique agent (N2)
+        - Background methods (N1, N3, N4, N5)
+        - Website and dashboard (frontend/)
         - Data pipeline (data/)
-        - Attack simulator (Streamlit)
+        - Red-Team Lab (Streamlit)
         - Docker services
         - Documentation
         - Other

@@ -420,24 +420,24 @@ flowchart LR
 
 **What was done:**
 
-1. **Docker Compose Microservices** — Defined and verified in [docker-compose.yml](file:///G:/SecureAgent_SOC/docker-compose.yml):
+1. **Docker Compose Microservices** — Defined and verified in [docker-compose.yml](../docker-compose.yml):
    - PostgreSQL 16 Alpine on port `5432` with health checks
    - Redis 7 Alpine on port `6379` with health checks
    - Qdrant v1.11.0 on ports `6333`/`6334`
    - OPA v0.68.0 on port `8181` serving Rego policies
 
-2. **FastAPI Backend Application** — [backend/src/main.py](file:///G:/SecureAgent_SOC/backend/src/main.py):
+2. **FastAPI Backend Application** — [backend/src/main.py](../backend/src/main.py):
    - Async lifespan manager initializing DB, Redis, and Qdrant on startup
    - CORS middleware configured for frontend origins
    - API v1 router mounted at `/api/v1`
    - Root endpoint exposing project metadata and N1–N5 method names
 
-3. **Configuration Management** — [backend/src/config.py](file:///G:/SecureAgent_SOC/backend/src/config.py):
+3. **Configuration Management** — [backend/src/config.py](../backend/src/config.py):
    - Pydantic `BaseSettings` with `.env` file loading
    - 54 configuration parameters covering all services, LLM settings, and governance thresholds
    - Computed validators for async/sync database URLs
 
-4. **SQLAlchemy ORM Database Models** — [backend/src/models/database.py](file:///G:/SecureAgent_SOC/backend/src/models/database.py):
+4. **SQLAlchemy ORM Database Models** — [backend/src/schemas/orm_tables.py](../backend/src/schemas/orm_tables.py):
    - 6 tables designed and implemented:
 
    | Table | Purpose | Key Fields |
@@ -449,26 +449,26 @@ flowchart LR
    | `agent_metrics` | N3 watchdog + trust tracking | trust_score, is_frozen, avg_entropy |
    | `generated_rules` | N5 auto-generated rules | rule_type, backtest_fpr, status |
 
-5. **Enumerations** — [backend/src/models/enums.py](file:///G:/SecureAgent_SOC/backend/src/models/enums.py):
+5. **Enumerations** — [backend/src/schemas/enums.py](../backend/src/schemas/enums.py):
    - 8 enum classes: `AlertSeverity`, `AlertStatus`, `TelemetrySource`, `IncidentStatus`, `AutonomyLevel`, `AgentRole`, `TaintLevel`, `VerdictDecision`
 
-6. **Pydantic API Schemas** — [backend/src/models/schemas.py](file:///G:/SecureAgent_SOC/backend/src/models/schemas.py):
+6. **Pydantic API Schemas** — [backend/src/schemas/api_schemas.py](../backend/src/schemas/api_schemas.py):
    - 15 schema models for request/response serialization across health checks, alert ingestion, evidence DAGs, ledger audit results, incident management, trust tracking, and rule deployment
 
 7. **OPA Rego Security Policies**:
-   - [tool_access.rego](file:///G:/SecureAgent_SOC/backend/src/security/opa_policies/tool_access.rego) — Whitelist-based tool authorization per agent role (6 roles × 4–6 tools each)
-   - [taint_lineage.rego](file:///G:/SecureAgent_SOC/backend/src/security/opa_policies/taint_lineage.rego) — Blocks critical tools (`isolate_host`, `block_firewall_ip`, `disable_user_account`, `revoke_session_token`) when $\tau > 0.40$ unless human-approved
+   - [tool_access.rego](../backend/src/security_controls/sc2_opa_policies/tool_access.rego) — Whitelist-based tool authorization per agent role (6 roles × 4–6 tools each)
+   - [taint_lineage.rego](../backend/src/security_controls/sc2_opa_policies/taint_lineage.rego) — Blocks critical tools (`isolate_host`, `block_firewall_ip`, `disable_user_account`, `revoke_session_token`) when $\tau > 0.40$ unless human-approved
 
 8. **Knowledge Layer Clients**:
-   - [db.py](file:///G:/SecureAgent_SOC/backend/src/knowledge/db.py) — Async SQLAlchemy engine with connection pooling (10 + 20 overflow)
-   - [vector.py](file:///G:/SecureAgent_SOC/backend/src/knowledge/vector.py) — Qdrant client with 384-dim cosine similarity collections (`soc_alerts`, `soc_rules`)
-   - [cache.py](file:///G:/SecureAgent_SOC/backend/src/knowledge/cache.py) — Async Redis client with 5-second timeout
+   - [postgres_db.py](../backend/src/storage/postgres_db.py) — Async SQLAlchemy engine with connection pooling (10 + 20 overflow)
+   - [qdrant_vector.py](../backend/src/storage/qdrant_vector.py) — Qdrant client with 384-dim cosine similarity collections (`soc_alerts`, `soc_rules`)
+   - [redis_cache.py](../backend/src/storage/redis_cache.py) — Async Redis client with 5-second timeout
 
 9. **Automated Test Suite** — 100% pass in 0.20 seconds:
-   - [test_api.py](file:///G:/SecureAgent_SOC/backend/tests/test_api.py)
-   - [test_database.py](file:///G:/SecureAgent_SOC/backend/tests/test_database.py)
-   - [test_opa.py](file:///G:/SecureAgent_SOC/backend/tests/test_opa.py)
-   - Test fixtures with dependency injection overrides in [conftest.py](file:///G:/SecureAgent_SOC/backend/tests/conftest.py)
+   - [test_api.py](../backend/tests/test_api.py)
+   - [test_database.py](../backend/tests/test_database.py)
+   - [test_opa.py](../backend/tests/test_opa.py)
+   - Test fixtures with dependency injection overrides in [conftest.py](../backend/tests/conftest.py)
 
 ---
 
@@ -484,7 +484,7 @@ All 7 raw datasets downloaded, 6 parsers implemented, 91,263 records processed, 
 
 #### 2. Security Control 1 (SC1): Input Sanitizer & Taint Tracker ✅
 
-Fully implemented in [backend/src/security/sanitizer.py](file:///G:/SecureAgent_SOC/backend/src/security/sanitizer.py):
+Fully implemented in [backend/src/security_controls/sc1_sanitizer.py](../backend/src/security_controls/sc1_sanitizer.py):
 
 **Key capabilities:**
 
@@ -511,7 +511,7 @@ Fully implemented in [backend/src/security/sanitizer.py](file:///G:/SecureAgent_
 
 #### 3. Layer 1 Ingestion API Endpoint ✅
 
-Fully implemented in [backend/src/api/v1/router.py](file:///G:/SecureAgent_SOC/backend/src/api/v1/router.py):
+Fully implemented in [backend/src/api/v1/router.py](../backend/src/api/v1/router.py):
 
 **`POST /api/v1/ingest`** — The primary Layer 1 ingestion endpoint:
 
@@ -529,7 +529,7 @@ Step 4: Push alert ID → Redis Priority Queue (priority if τ ≥ 0.8 or CRITIC
 
 #### 4. Red-Team Attack Simulation Lab ✅
 
-Fully implemented in [attack_simulator/app.py](file:///G:/SecureAgent_SOC/attack_simulator/app.py) — a comprehensive Streamlit application with 6 interactive views:
+Fully implemented in [redteam_lab/app.py](../redteam_lab/app.py) — a comprehensive Streamlit application with 6 interactive views:
 
 | View | Description | Tests |
 |:---|:---|:---|
@@ -548,7 +548,7 @@ Fully implemented in [attack_simulator/app.py](file:///G:/SecureAgent_SOC/attack
 
 #### 5. Ingestion & Sanitizer Tests ✅
 
-- [test_sanitizer.py](file:///G:/SecureAgent_SOC/backend/tests/test_sanitizer.py) — 7 test cases:
+- [test_sanitizer.py](../backend/tests/test_sanitizer.py) — 7 test cases:
   - Spotlighting text wrapping
   - Delimiter evasion neutralization
   - 6 prompt injection variant detection (4 malicious, 2 benign)
@@ -557,7 +557,7 @@ Fully implemented in [attack_simulator/app.py](file:///G:/SecureAgent_SOC/attack
   - Internal Wazuh low-taint verification ($\tau = 0.10$)
   - Compromised Wazuh with injection detection ($\tau = 1.0$)
 
-- [test_ingestion.py](file:///G:/SecureAgent_SOC/backend/tests/test_ingestion.py) — End-to-end ingestion pipeline test:
+- [test_ingestion.py](../backend/tests/test_ingestion.py) — End-to-end ingestion pipeline test:
   - Clean email ingestion ($\tau = 0.70$, standard queue)
   - Duplicate detection (Redis deduplication)
   - Malicious injection detection ($\tau = 1.0$, priority queue)
@@ -778,11 +778,11 @@ The **Live Ingestion & Security Monitor** view provides real-time visibility int
 
 | Test File | Tests | Coverage Area |
 |:---|:---:|:---|
-| [test_sanitizer.py](file:///G:/SecureAgent_SOC/backend/tests/test_sanitizer.py) | 7 | SC1 spotlighting, delimiter evasion, injection detection (6 variants), taint scoring |
-| [test_ingestion.py](file:///G:/SecureAgent_SOC/backend/tests/test_ingestion.py) | 4 | End-to-end pipeline: clean ingest, deduplication, injection detection, alert retrieval |
-| [test_api.py](file:///G:/SecureAgent_SOC/backend/tests/test_api.py) | — | Health check, root endpoint verification |
-| [test_database.py](file:///G:/SecureAgent_SOC/backend/tests/test_database.py) | — | ORM model creation, relationships, cascade operations |
-| [test_opa.py](file:///G:/SecureAgent_SOC/backend/tests/test_opa.py) | — | OPA policy evaluation for tool access and taint gating |
+| [test_sanitizer.py](../backend/tests/test_sanitizer.py) | 7 | SC1 spotlighting, delimiter evasion, injection detection (6 variants), taint scoring |
+| [test_ingestion.py](../backend/tests/test_ingestion.py) | 4 | End-to-end pipeline: clean ingest, deduplication, injection detection, alert retrieval |
+| [test_api.py](../backend/tests/test_api.py) | — | Health check, root endpoint verification |
+| [test_database.py](../backend/tests/test_database.py) | — | ORM model creation, relationships, cascade operations |
+| [test_opa.py](../backend/tests/test_opa.py) | — | OPA policy evaluation for tool access and taint gating |
 
 ### 11.2 Test Infrastructure
 
@@ -797,7 +797,7 @@ The **Live Ingestion & Security Monitor** view provides real-time visibility int
 
 ### 12.1 Docker Compose Stack
 
-Defined in [docker-compose.yml](file:///G:/SecureAgent_SOC/docker-compose.yml):
+Defined in [docker-compose.yml](../docker-compose.yml):
 
 | Service | Image | Port | Health Check | Volume |
 |:---|:---|:---:|:---|:---|
@@ -819,7 +819,7 @@ Defined in [docker-compose.yml](file:///G:/SecureAgent_SOC/docker-compose.yml):
 
 ### 12.3 Environment Configuration
 
-[.env](file:///G:/SecureAgent_SOC/.env) contains 54 configuration variables organized into 7 sections:
+[.env](../.env.example) (template: `.env.example`) contains 54 configuration variables organized into 7 sections:
 - Project & Environment
 - Security & CORS
 - PostgreSQL (sync + async URLs)

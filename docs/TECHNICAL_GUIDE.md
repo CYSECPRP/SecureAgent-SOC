@@ -1,4 +1,6 @@
-# 🛡️ SecureAgent-SOC
+# 🛡️ SecureAgent-SOC technical guide
+
+> The project overview, the [website](https://cysecprp.github.io/SecureAgent-SOC/), Codespaces and deployment are in the [main README](../README.md). This guide documents the modules, the API and the settings.
 
 **An Automated Multi-Agent Security Operations Center Framework with Five Novel Background Verification Methods**
 
@@ -118,7 +120,7 @@ Specialist claims: "Adversary moved from DMZ web server to Database primary"
 N1 verdict:        REJECTED — no edge exists in G_CMDB between 10.0.1.0/24 and 10.0.3.0/24
 ```
 
-**Key files:** [`cmdb_topology.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/background_methods/n1_graph_check/cmdb_topology.py), [`path_validator.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/background_methods/n1_graph_check/path_validator.py)
+**Key files:** [`cmdb_topology.py`](../backend/src/background_methods/n1_graph_check/cmdb_topology.py), [`path_validator.py`](../backend/src/background_methods/n1_graph_check/path_validator.py)
 
 ---
 
@@ -132,7 +134,7 @@ N1 verdict:        REJECTED — no edge exists in G_CMDB between 10.0.1.0/24 and
 2. **LLM Cross-Examination** — An independent LLM call reviews the hypothesis for logical consistency
 3. **Rebuttal Loop** — If `OBJECTION`, the specialist revises; after 2 rounds, unresolved disputes escalate to humans
 
-**Key files:** [`critique_agent.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/agents/critique_agent.py), [`quality_checker.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/agents/quality_checker.py)
+**Key files:** [`critique_agent.py`](../backend/src/agents/critique_agent.py), [`quality_checker.py`](../backend/src/agents/quality_checker.py)
 
 ---
 
@@ -146,7 +148,7 @@ N1 verdict:        REJECTED — no edge exists in G_CMDB between 10.0.1.0/24 and
 - Automatically **freezes** agents exceeding thresholds
 - Admin interface for manual unfreeze with audit trail
 
-**Key file:** [`behavioral_monitor.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/background_methods/n3_agent_watchdog/behavioral_monitor.py)
+**Key file:** [`behavioral_monitor.py`](../backend/src/background_methods/n3_agent_watchdog/behavioral_monitor.py)
 
 ---
 
@@ -158,9 +160,9 @@ N1 verdict:        REJECTED — no edge exists in G_CMDB between 10.0.1.0/24 and
 - **SHA-256 Hash Chain** — Each entry's hash includes the previous entry's hash
 - **Ed25519 Digital Signatures** — Every entry is signed with a private key
 - **Full-Chain Verification** — Validates both hash continuity and signature authenticity
-- Stored as JSONL at [`data/ledger/evidence_ledger.jsonl`](file:///media/shiva/New%20Volume/SecureAgent_SOC/data/ledger/evidence_ledger.jsonl)
+- Stored as JSONL at [`data/ledger/evidence_ledger.jsonl`](../data/README.md#5-runtime-data)
 
-**Key files:** [`hash_chain.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/background_methods/n4_evidence_ledger/hash_chain.py), [`crypto_signer.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/background_methods/n4_evidence_ledger/crypto_signer.py), [`chain_verifier.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/background_methods/n4_evidence_ledger/chain_verifier.py)
+**Key files:** [`hash_chain.py`](../backend/src/background_methods/n4_evidence_ledger/hash_chain.py), [`crypto_signer.py`](../backend/src/background_methods/n4_evidence_ledger/crypto_signer.py), [`chain_verifier.py`](../backend/src/background_methods/n4_evidence_ledger/chain_verifier.py)
 
 ---
 
@@ -175,7 +177,7 @@ N1 verdict:        REJECTED — no edge exists in G_CMDB between 10.0.1.0/24 and
 
 Includes syntax validation and historical replay backtesting before deployment.
 
-**Key files:** [`rule_generator.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/rules/rule_generator.py), [`syntax_validator.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/rules/syntax_validator.py), [`historical_replay.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/rules/historical_replay.py)
+**Key files:** [`rule_generator.py`](../backend/src/rules/rule_generator.py), [`syntax_validator.py`](../backend/src/rules/syntax_validator.py), [`historical_replay.py`](../backend/src/rules/historical_replay.py)
 
 ---
 
@@ -197,7 +199,7 @@ Computes a continuous **taint score** τ ∈ [0, 1] based on source trust level 
 - Adversarial benchmark: τ = 1.00
 - Injection detected: +0.50 penalty
 
-**Key file:** [`sc1_sanitizer.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/security_controls/sc1_sanitizer.py)
+**Key file:** [`sc1_sanitizer.py`](../backend/src/security_controls/sc1_sanitizer.py)
 
 ### SC2: OPA Policy Engine
 
@@ -206,7 +208,7 @@ Two Rego policies enforced via Open Policy Agent:
 1. **Tool Access Control** (`tool_access.rego`) — Role-based whitelist: each agent can only use its designated tools
 2. **Taint Lineage** (`taint_lineage.rego`) — Critical tools (host isolation, firewall blocking) require `human_approved = true` when τ > 0.40
 
-**Key files:** [`opa_client.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/security_controls/opa_client.py), [`tool_access.rego`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/security_controls/sc2_opa_policies/tool_access.rego), [`taint_lineage.rego`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/security_controls/sc2_opa_policies/taint_lineage.rego)
+**Key files:** [`opa_client.py`](../backend/src/security_controls/opa_client.py), [`tool_access.rego`](../backend/src/security_controls/sc2_opa_policies/tool_access.rego), [`taint_lineage.rego`](../backend/src/security_controls/sc2_opa_policies/taint_lineage.rego)
 
 ### SC3: Memory Poisoning Guard
 
@@ -217,7 +219,7 @@ Write-time gate protecting persistent SOC memory (verdicts, XAI DAG cache, Qdran
 3. **Evidence-Backed Writes** — Blocks verdicts when `EGS < 1.0` or severe claims lack verified evidence nodes
 4. **Cross-Session Downgrade Protection** — Blocks autonomous downgrades of prior `MALICIOUS` incidents or immutable IoCs to `BENIGN`
 
-**Key file:** [`sc3_memory_guard.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/security_controls/sc3_memory_guard.py)
+**Key file:** [`sc3_memory_guard.py`](../backend/src/security_controls/sc3_memory_guard.py)
 
 ---
 
@@ -260,7 +262,7 @@ The four-tier autonomy framework determines how much human oversight each decisi
 | **L3** | Recommend | EGS<1.0 or taint>threshold | Present recommendation, await approval |
 | **L4** | Escalate | Critical/irreversible action on high-taint input | Full human review required |
 
-**Key file:** [`autonomy_gate.py`](file:///media/shiva/New%20Volume/SecureAgent_SOC/backend/src/governance/autonomy_gate.py)
+**Key file:** [`autonomy_gate.py`](../backend/src/governance/autonomy_gate.py)
 
 ---
 
@@ -692,7 +694,11 @@ All configuration is managed via environment variables (`.env`) or `backend/src/
 | | `TAINT_CONTAINMENT_THRESHOLD` | `0.40` | Taint gate for critical tools |
 | | `MAX_CRITIQUE_ROUNDS` | `2` | Max N2 debate rounds |
 | **API** | `API_V1_PREFIX` | `/api/v1` | API version prefix |
-| | `ALLOWED_ORIGINS` | `localhost:5173,3000` | CORS allowed origins |
+| | `ALLOWED_ORIGINS` | `localhost:5173,3000` and `https://cysecprp.github.io` | CORS allowed origins (the website on GitHub Pages may call the API) |
+| | `API_KEYS` | empty | Comma-separated keys for the `X-API-Key` header; empty leaves the API open (development only) |
+| | `RATE_LIMIT_PER_MINUTE` | `0` | `/ingest` requests per key per minute; `0` turns the limit off |
+| | `AUTO_CREATE_TABLES` | `true` | Create tables at start-up; production uses Alembic migrations instead |
+| **Production** | `ENVIRONMENT` | `development` | `production` refuses default secrets, missing or short API keys and `DEBUG=true` |
 
 ---
 

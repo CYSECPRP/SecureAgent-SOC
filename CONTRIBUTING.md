@@ -6,29 +6,32 @@ Thank you for helping. SecureAgent-SOC is a four-person university research proj
 
 The quickest way is [GitHub Codespaces](https://codespaces.new/CYSECPRP/SecureAgent-SOC?quickstart=1): it installs everything and starts the services for you.
 
-On your own computer you need Python 3.12, Docker with Compose v2 and [Git LFS](https://git-lfs.com). The `Makefile` targets assume Linux, macOS or WSL.
+On your own computer you need Python 3.12, Node.js 22, Docker with Compose v2 and [Git LFS](https://git-lfs.com). The `Makefile` targets assume Linux, macOS or WSL (on Windows, the `Justfile` has the same recipes).
 
 ```bash
 git lfs install
 git clone https://github.com/CYSECPRP/SecureAgent-SOC.git
 cd SecureAgent-SOC
+cp .env.example .env
 python3 -m venv .venv
-.venv/bin/pip install -r backend/requirements.txt -r attack_simulator/requirements.txt
+.venv/bin/pip install -r backend/requirements.txt -r redteam_lab/requirements.txt
+(cd frontend && npm ci)
 ```
 
 Do not need the datasets? Clone with `GIT_LFS_SKIP_SMUDGE=1` to skip about 535 MB of downloads (see [`data/README.md`](data/README.md)).
 
 ## Run the tests
 
-The tests talk to real PostgreSQL, Redis and OPA services, and they expect the database tables to exist.
+The tests talk to real PostgreSQL, Redis and OPA services, and they expect the database tables to exist. Use `LLM_PROVIDER=mock` in `.env` unless Ollama is running.
 
 ```bash
 make up    # start PostgreSQL, Redis, Qdrant and OPA in Docker
 make dev   # start the API once: it creates the tables on start-up (stop it with Ctrl+C)
 make test  # run the backend test suite
+make ui    # run the website and dashboard on http://localhost:5173
 ```
 
-The same tests run on every push and pull request in [GitHub Actions](.github/workflows/ci.yml).
+The same tests, the website build and the production stack run on every push and pull request in [GitHub Actions](.github/workflows/ci.yml).
 
 ## Make a change
 
@@ -42,18 +45,19 @@ The same tests run on every push and pull request in [GitHub Actions](.github/wo
 
 - Python follows [PEP 8](https://peps.python.org/pep-0008/), with type hints on new functions.
 - Keep FastAPI routes thin and put the logic in modules under `backend/src/`.
-- New endpoints need `Depends(require_api_key)` unless they must stay public like `/api/v1/health`.
-- Never commit secrets. `.env` is ignored by Git; put safe defaults in `.env.example`.
+- New routers are included in `backend/src/api/v1/pipeline.py` with `dependencies=protected` (API key) unless they must stay public like `/api/v1/health`.
+- The website calls the API through `frontend/src/api/client.ts`. When an endpoint the website uses changes, run `make demo-data` against a running backend so the demo mode stays in step.
+- Never commit secrets. `.env` is ignored by Git; put safe defaults in `.env.example` (the settings test checks both files list the same keys).
 
 ## Packages and database changes
 
-- Add packages to `requirements.txt`, then rebuild the lock file that Docker and CI install from (same for `attack_simulator/`):
+- Add packages to `requirements.txt`, then rebuild the lock file that Docker and CI install from (same for `redteam_lab/`):
 
   ```bash
   uv pip compile backend/requirements.txt --universal --python-version 3.12 --generate-hashes -o backend/requirements.lock
   ```
 
-- After changing `backend/src/models/database.py`, add a migration with `make up` running, review the generated file and commit it:
+- After changing `backend/src/schemas/orm_tables.py`, add a migration with `make up` running, review the generated file and commit it:
 
   ```bash
   cd backend && ../.venv/bin/alembic revision --autogenerate -m "describe the change"

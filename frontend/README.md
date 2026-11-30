@@ -1,6 +1,35 @@
-# Frontend — Blue-Team Analyst Security Dashboard
+# Frontend — Project Website & Blue-Team Analyst Dashboard
 
-A React + TypeScript single-page application providing the **Security Defense Console** for SOC analysts. Built with Vite, styled with Tailwind CSS, and featuring real-time WebSocket telemetry.
+A React + TypeScript single-page application with two parts:
+
+- **Project website** (`/`): what SecureAgent-SOC is, how it works, the safeguards, results, team and documents.
+- **Security Defense Console** (`/dashboard`): the analyst dashboard, built with Vite, styled with Tailwind CSS, with real-time WebSocket telemetry.
+
+Published on GitHub Pages: **https://cysecprp.github.io/SecureAgent-SOC/**
+
+---
+
+## Live backend or recorded demo
+
+The dashboard talks to the API through `src/api/client.ts`. The data-source button in the top bar switches between:
+
+| Mode              | Where the data comes from                                                                                                                                                                                                                                           | Default on                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| **Live backend**  | Any SecureAgent-SOC API: `/api/v1` on the same server (Vite proxy, Codespaces, production Caddy) or a full URL such as a public codespace port `https://<name>-8000.app.github.dev`. An optional API key is sent as `X-API-Key` (and `?api_key=` on the WebSocket). | `npm run dev`, Docker image |
+| **Recorded demo** | `public/demo/snapshot.json`: real API answers for ten synthetic alerts, recorded by `backend/scripts/export_demo_data.py` and replayed by `src/api/demo.ts`.                                                                                                        | GitHub Pages build          |
+
+The backend must allow the website's origin in `ALLOWED_ORIGINS` (the default includes `https://cysecprp.github.io`).
+
+### Refresh the demo data
+
+When an endpoint the dashboard uses changes, record new demo data from a running backend and commit it:
+
+```bash
+make up && make dev            # services and API (LLM_PROVIDER=mock keeps it deterministic)
+make demo-data                 # writes frontend/public/demo/snapshot.json
+```
+
+The `Demo data from the live API` job in CI does the same on every push to `main` and uploads the file as the `demo-snapshot` artifact.
 
 ---
 
@@ -8,16 +37,26 @@ A React + TypeScript single-page application providing the **Security Defense Co
 
 ```
 frontend/
+├── public/
+│   ├── demo/snapshot.json       # Recorded API answers for demo mode
+│   └── images/workflow.png      # Workflow diagram on the website
 ├── src/
 │   ├── main.tsx                 # React entry point
-│   ├── App.tsx                  # Root component with tab navigation
+│   ├── App.tsx                  # Routes: / (website), /dashboard/* (console)
 │   ├── index.css                # Global styles & Tailwind imports
+│   ├── lib/router.tsx           # Small path router (works under the Pages base path)
+│   ├── site/                    # Project website: HomePage, content, demo preview
+│   ├── console/ConsoleApp.tsx   # Dashboard shell: navigation, data-source banner
 │   ├── api/
 │   │   ├── client.ts            # Axios API client (all backend calls)
+│   │   ├── connection.ts        # Live/demo mode, API address and key
+│   │   ├── demo.ts              # Demo-mode adapter that replays snapshot.json
+│   │   ├── websocket.ts         # Live event feed
 │   │   └── types.ts             # TypeScript interfaces for API responses
 │   ├── components/
-│   │   ├── Navbar.tsx           # Top navigation bar with status pills
-│   │   └── Sidebar.tsx          # Left navigation sidebar
+│   │   ├── Navbar.tsx           # Top bar with live health and the data-source button
+│   │   ├── Sidebar.tsx          # Left navigation (tab strip on phones)
+│   │   └── ConnectionDialog.tsx # Choose demo data or a live backend
 │   └── pages/
 │       ├── DashboardPage.tsx    # Security overview with KPI cards
 │       ├── AlertsPage.tsx       # Live security alerts feed
@@ -25,8 +64,9 @@ frontend/
 │       ├── RulesPage.tsx        # Detection rule management
 │       ├── TopologyPage.tsx     # Network topology visualization
 │       └── LedgerPage.tsx       # Tamper-proof audit log viewer
+├── Dockerfile                   # Production image: the built site served by Caddy
 ├── package.json                 # Dependencies & scripts
-├── vite.config.ts               # Vite dev server with API proxy
+├── vite.config.ts               # Base path, API proxy, GitHub Pages 404 fallback
 ├── tailwind.config.js           # Custom SOC color palette
 ├── tsconfig.json                # TypeScript configuration
 └── index.html                   # HTML shell
@@ -36,28 +76,30 @@ frontend/
 
 ## Tech Stack
 
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| Framework | React 18 | Component-based UI |
-| Language | TypeScript 5.7 | Type safety |
-| Build Tool | Vite 6.1 | Fast HMR dev server |
-| Styling | Tailwind CSS 3.4 | Utility-first CSS |
+| Component       | Technology                 | Purpose                         |
+| --------------- | -------------------------- | ------------------------------- |
+| Framework       | React 18                   | Component-based UI              |
+| Language        | TypeScript 5.7             | Type safety                     |
+| Build Tool      | Vite 6.1                   | Fast HMR dev server             |
+| Styling         | Tailwind CSS 3.4           | Utility-first CSS               |
 | Graph Rendering | @xyflow/react (React Flow) | XAI reasoning DAG visualization |
-| HTTP Client | Axios | Backend API communication |
-| Icons | Lucide React | Consistent icon set |
-| Fonts | Inter + JetBrains Mono | UI text + monospace code |
+| HTTP Client     | Axios                      | Backend API communication       |
+| Icons           | Lucide React               | Consistent icon set             |
+| Fonts           | Inter + JetBrains Mono     | UI text + monospace code        |
 
 ---
 
 ## Pages
 
 ### 🏠 Dashboard (`DashboardPage.tsx`)
+
 - **KPI Cards** — Active alerts, mean triage time, containment rate, auto-close rate
 - **Alert severity distribution** breakdown
 - **System health indicators** — Backend, Redis, Qdrant, OPA, LLM status
 - Quick navigation to alerts feed
 
 ### 🔔 Alerts (`AlertsPage.tsx`)
+
 - **Real-time alert feed** with 5-second auto-refresh
 - **Source filter tabs** — All Feeds, Host Logs, Network Traffic, Email, Auth Logs
 - **Search** by IP address, hostname, alert ID
@@ -65,6 +107,7 @@ frontend/
 - Color-coded severity badges and taint score indicators
 
 ### 🔍 Investigation (`IncidentDetailsPage.tsx`)
+
 - **XAI Reasoning DAG** — Interactive React Flow graph showing evidence → claim → critique → verdict chain
 - **Evidence panel** — All collected evidence nodes with tool provenance
 - **Agent debate transcript** — Full critique/rebuttal history
@@ -72,16 +115,19 @@ frontend/
 - **Auto-rule generation** — One-click Sigma/Suricata/YARA rule synthesis from incident IoCs
 
 ### 📜 Rules (`RulesPage.tsx`)
+
 - **Generated rules list** with syntax highlighting
 - **Backtest results** — True/false positive counts, coverage scores
 - **Deploy workflow** — Push validated rules to Sigma/Suricata/YARA engines
 
 ### 🗺️ Topology (`TopologyPage.tsx`)
+
 - **Network topology visualization** — Hosts, subnets, firewall rules
 - **Path validation tool** — Test attack paths between any two hosts
 - Displays N1 SSE validation results
 
 ### 🔐 Ledger (`LedgerPage.tsx`)
+
 - **Evidence ledger viewer** — Signed entries with hash chain
 - **Chain verification** — One-click full integrity verification
 - Shows Ed25519 signatures, SHA-256 hashes, entry timestamps
@@ -92,12 +138,20 @@ frontend/
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
-# Dashboard available at http://localhost:5173
+# Website at http://localhost:5173, dashboard at http://localhost:5173/dashboard
 ```
 
-The Vite dev server proxies `/api` requests to `http://localhost:8000` and `/ws` to `ws://localhost:8000`.
+The Vite dev server proxies `/api` (HTTP and WebSocket) to `http://localhost:8000` and `/ws` to `ws://localhost:8000`.
+
+### GitHub Pages build
+
+`.github/workflows/pages.yml` builds with `VITE_BASE=/SecureAgent-SOC/` and `VITE_DEFAULT_MODE=demo` and publishes `dist/`. The build also writes `404.html` (a copy of `index.html`) so links such as `/SecureAgent-SOC/dashboard/alerts` open directly.
+
+```bash
+VITE_BASE=/SecureAgent-SOC/ VITE_DEFAULT_MODE=demo npm run build && npx vite preview --base /SecureAgent-SOC/
+```
 
 ---
 
@@ -105,12 +159,12 @@ The Vite dev server proxies `/api` requests to `http://localhost:8000` and `/ws`
 
 The SOC-specific dark color palette in `tailwind.config.js`:
 
-| Token | Color | Hex | Usage |
-|-------|-------|-----|-------|
-| `soc-bg` | Near-black | `#030712` | Page background |
-| `soc-surface` | Dark slate | `#0f172a` | Card backgrounds |
-| `soc-cyan` | Cyan | `#06b6d4` | Primary accent, active states |
-| `soc-emerald` | Green | `#10b981` | Success, verified, benign |
-| `soc-rose` | Red | `#f43f5e` | Critical, malicious, errors |
-| `soc-amber` | Amber | `#f59e0b` | Warnings, suspicious |
-| `soc-purple` | Purple | `#a855f7` | AI/LLM indicators |
+| Token         | Color      | Hex       | Usage                         |
+| ------------- | ---------- | --------- | ----------------------------- |
+| `soc-bg`      | Near-black | `#030712` | Page background               |
+| `soc-surface` | Dark slate | `#0f172a` | Card backgrounds              |
+| `soc-cyan`    | Cyan       | `#06b6d4` | Primary accent, active states |
+| `soc-emerald` | Green      | `#10b981` | Success, verified, benign     |
+| `soc-rose`    | Red        | `#f43f5e` | Critical, malicious, errors   |
+| `soc-amber`   | Amber      | `#f59e0b` | Warnings, suspicious          |
+| `soc-purple`  | Purple     | `#a855f7` | AI/LLM indicators             |

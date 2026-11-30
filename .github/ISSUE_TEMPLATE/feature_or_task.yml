@@ -51,4 +51,4 @@ body:
       description: How will we know it is finished? Tests, metrics or demo steps.
       placeholder: |
         - [ ] Unit tests in backend/tests/
-        - [ ] Scenario works in the attack simulator
+        - [ ] Scenario works in the Red-Team Lab
