@@ -5,22 +5,29 @@
   },
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:4": {},
-    "ghcr.io/devcontainers/features/git-lfs:1": {}
+    "ghcr.io/devcontainers/features/git-lfs:1": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
   },
   "hostRequirements": {
     "memory": "8gb"
   },
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "postStartCommand": "bash .devcontainer/post-start.sh",
-  "forwardPorts": [8000, 8501],
+  "forwardPorts": [5173, 8000, 8501],
   "portsAttributes": {
+    "5173": {
+      "label": "Website",
+      "onAutoForward": "openBrowser"
+    },
     "8000": {
       "label": "API",
       "onAutoForward": "notify"
     },
     "8501": {
       "label": "Red-Team Lab",
-      "onAutoForward": "openBrowser"
+      "onAutoForward": "notify"
     }
   },
   "customizations": {

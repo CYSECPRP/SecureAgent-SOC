@@ -6,7 +6,8 @@ on:
     paths:
       - ".devcontainer/**"
       - "backend/requirements.txt"
-      - "attack_simulator/requirements.txt"
+      - "redteam_lab/requirements.txt"
+      - "frontend/package-lock.json"
       - "docker-compose.yml"
       - ".github/workflows/codespaces.yml"
   pull_request:
@@ -14,7 +15,8 @@ on:
     paths:
       - ".devcontainer/**"
       - "backend/requirements.txt"
-      - "attack_simulator/requirements.txt"
+      - "redteam_lab/requirements.txt"
+      - "frontend/package-lock.json"
       - "docker-compose.yml"
       - ".github/workflows/codespaces.yml"
   workflow_dispatch:
@@ -42,6 +44,11 @@ jobs:
           push: never
           runCmd: |
             set -euo pipefail
-            .venv/bin/python -c "import fastapi, streamlit; print('packages installed')"
+            .venv/bin/python -c "import fastapi, streamlit, langgraph; print('packages installed')"
+            test -x frontend/node_modules/.bin/vite
+            grep -q '^LLM_PROVIDER=mock$' .env
             head -c 1 data/splits/evaluation/agentdojo_adversarial_injections.jsonl | grep -q '{'
             test "$(docker compose ps --status running --services | sort | tr '\n' ' ')" = "opa postgres qdrant redis "
+            curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8000/api/v1/health
+            curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://localhost:5173/ | grep -q '<div id="root">'
+            curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8501/_stcore/health

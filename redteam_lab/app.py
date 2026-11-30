@@ -40,9 +40,19 @@ BACKEND_API = os.getenv("REDTEAM_BACKEND_API_URL") or f"http://{_backend_host}:{
 EVAL_DIR = PROJECT_DIR / "data" / "splits" / "evaluation"
 
 
+@st.cache_resource
+def backend_client() -> httpx.Client:
+    """One shared HTTP client that sends the API key (REDTEAM_API_KEY) when the backend requires one."""
+    api_key = os.getenv("REDTEAM_API_KEY", "")
+    return httpx.Client(headers={"X-API-Key": api_key} if api_key else {})
+
+
+backend = backend_client()
+
+
 def check_backend_health():
     try:
-        r = httpx.get(f"{BACKEND_API}/health", timeout=2.0)
+        r = backend.get(f"{BACKEND_API}/health", timeout=2.0)
         return r.status_code == 200, r.json() if r.status_code == 200 else {}
     except Exception as e:
         return False, {"error": str(e)}
@@ -187,7 +197,7 @@ if mode in ("Custom Attack Simulation Playground", "Interactive Attack Playgroun
                     "user_account": target_account,
                 }
                 try:
-                    resp = httpx.post(f"{BACKEND_API}/ingest", json=payload, timeout=5.0)
+                    resp = backend.post(f"{BACKEND_API}/ingest", json=payload, timeout=5.0)
                     if resp.status_code == 201:
                         data = resp.json()
                         st.success("Test Attack Received by Ingestion Shield")
@@ -256,7 +266,7 @@ elif mode in ("Scenario 1: AI Prompt Injection Attacks", "Scenario 1: AgentDojo 
                 "severity": "critical",
                 "user_account": "executive@enterprise.local",
             }
-            resp = httpx.post(f"{BACKEND_API}/ingest", json=payload, timeout=5.0)
+            resp = backend.post(f"{BACKEND_API}/ingest", json=payload, timeout=5.0)
             if resp.status_code == 201:
                 res_data = resp.json()
                 st.success("Test Case Injected!")
@@ -294,7 +304,7 @@ elif mode in ("Scenario 2: Deceptive Email & Phishing Attacks", "Scenario 2: Spe
                 "severity": sample_email["severity"].lower(),
                 "user_account": "victim@enterprise.local",
             }
-            resp = httpx.post(f"{BACKEND_API}/ingest", json=payload, timeout=5.0)
+            resp = backend.post(f"{BACKEND_API}/ingest", json=payload, timeout=5.0)
             if resp.status_code == 201:
                 st.success(f"Email ingested successfully! Assigned Suspicion Risk Score = {resp.json()['taint_score']:.2f}")
                 st.json(resp.json())
@@ -358,10 +368,10 @@ elif mode in ("Scenario 3: Unauthorized Network Path Test", "Scenario 3: Impossi
             "hostname": src_ip,
             "user_account": user,
         }
-        resp = httpx.post(f"{BACKEND_API}/ingest", json=payload, timeout=5.0)
+        resp = backend.post(f"{BACKEND_API}/ingest", json=payload, timeout=5.0)
         
         # 2. Call SSE Path Validator directly
-        sse_resp = httpx.post(
+        sse_resp = backend.post(
             f"{BACKEND_API}/sse/validate-path",
             json={"source": src_ip, "destination": dst_ip, "protocol": "TCP"},
             timeout=5.0,
@@ -426,7 +436,7 @@ elif mode in ("Scenario 5: High-Volume Alert Flood Test", "Scenario 5: Alert Flo
                 "destination_ip": "10.0.1.50",
             }
             try:
-                r = httpx.post(f"{BACKEND_API}/ingest", json=p, timeout=2.0)
+                r = backend.post(f"{BACKEND_API}/ingest", json=p, timeout=2.0)
                 if r.status_code == 201:
                     if r.json().get("is_duplicate"):
                         deduped += 1
@@ -435,7 +445,7 @@ elif mode in ("Scenario 5: High-Volume Alert Flood Test", "Scenario 5: Alert Flo
                 
                 # If testing Safety Watchdog, trigger watchdog tool invocation
                 if "Watchdog" in flood_type:
-                    w_resp = httpx.post(
+                    w_resp = backend.post(
                         f"{BACKEND_API}/watchdog/record?agent_id=triage_agent&tool_name=query_cmdb&token_count=150",
                         timeout=2.0,
                     )
@@ -466,13 +476,13 @@ elif mode in ("Live Security Event & Audit Log Monitor", "Live Ingestion & Secur
     st.markdown("Real-time inspection of alerts stored in Database, Queue, and Tamper-Proof Audit Log.")
 
     try:
-        count_resp = httpx.get(f"{BACKEND_API}/alerts/count", timeout=3.0)
+        count_resp = backend.get(f"{BACKEND_API}/alerts/count", timeout=3.0)
         total_alerts = count_resp.json().get("total_alerts", 0) if count_resp.status_code == 200 else 0
         
-        list_resp = httpx.get(f"{BACKEND_API}/alerts?limit=50", timeout=3.0)
+        list_resp = backend.get(f"{BACKEND_API}/alerts?limit=50", timeout=3.0)
         alerts_list = list_resp.json() if list_resp.status_code == 200 else []
 
-        ledger_resp = httpx.get(f"{BACKEND_API}/ledger/verify", timeout=3.0)
+        ledger_resp = backend.get(f"{BACKEND_API}/ledger/verify", timeout=3.0)
         ledger_data = ledger_resp.json() if ledger_resp.status_code == 200 else {}
 
         c1, c2, c3, c4 = st.columns(4)

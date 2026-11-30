@@ -40,6 +40,7 @@ RATE_LIMIT_PER_MINUTE=600
 EOF
 
 echo "Created .env (readable only by you). Keep it secret and back it up."
+echo "Website:       https://$domain  (open Settings and paste the API_KEYS value to see live data)"
 echo "API docs:      https://$domain/docs"
 echo "Red-Team Lab:  https://lab.$domain  (user: $lab_user, password: $lab_password)"
 echo "Sensor key:    the API_KEYS value in .env, sent as the X-API-Key header"

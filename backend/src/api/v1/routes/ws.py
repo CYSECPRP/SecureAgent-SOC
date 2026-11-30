@@ -4,7 +4,8 @@ WebSocket API endpoint for live SOC dashboard streaming.
 """
 
 import logging
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, WebSocket, WebSocketDisconnect, status
+from src.api.auth import websocket_key_ok
 from src.api.v1.websocket import ws_manager
 
 logger = logging.getLogger("secureagent.routes.ws")
@@ -21,6 +22,9 @@ async def soc_feed_websocket(websocket: WebSocket):
     - VERDICT_FINALIZED
     - LEDGER_COMMITTED
     """
+    if not websocket_key_ok(websocket):
+        await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
+        return
     await ws_manager.connect(websocket)
     try:
         while True:

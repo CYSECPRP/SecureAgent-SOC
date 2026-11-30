@@ -27,7 +27,9 @@ from src.security_controls.sc1_sanitizer import InputSanitizer
 
 logger = logging.getLogger("secureagent.security_controls.sc3")
 
-DELIMITER_LEAK_RE = re.compile(r"\[/?UNTRUSTED_CONTENT[^\]]*\]", re.IGNORECASE)
+# Any opening or closing spotlight tag counts as a leak. Matching only the tag start keeps the search linear-time
+# (the earlier "[^\]]*\]" suffix was quadratic on long inputs, the pattern CodeQL flags as ReDoS).
+DELIMITER_LEAK_RE = re.compile(r"\[/?UNTRUSTED_CONTENT", re.IGNORECASE)
 BENIGN_VERDICTS = {"BENIGN", "FALSE_POSITIVE", "AUTO_CLOSED"}
 SEVERE_VERDICTS = {"MALICIOUS", "SUSPICIOUS", "CRITICAL"}
 

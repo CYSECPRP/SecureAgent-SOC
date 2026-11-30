@@ -1,11 +1,19 @@
 from pathlib import Path
 from typing import List, Optional
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Resolve repository root .env reliably regardless of current working directory
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ROOT_ENV_FILE = PROJECT_ROOT / ".env"
+
+# Development defaults. The production check below refuses them and the CHANGE_ME placeholders of .env.example.
+DEV_SECRET_KEY = "change-me-in-env"
+DEV_POSTGRES_PASSWORD = "secureagent_secret_2026"
+
+
+def _is_placeholder(value: str, dev_default: str) -> bool:
+    return value == dev_default or "change_me" in value.lower().replace("-", "_")
 
 
 class Settings(BaseSettings):
@@ -26,17 +34,23 @@ class Settings(BaseSettings):
     BACKEND_PORT: int = 8000
 
     # Security & Tokens
-    SECRET_KEY: str = "change-me-in-env"
+    SECRET_KEY: str = DEV_SECRET_KEY
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 1 day
     ALLOWED_ORIGINS: List[str] = [
         "http://localhost:5173",
         "http://localhost:3000",
         "http://127.0.0.1:5173",
+        "https://cysecprp.github.io",  # project website on GitHub Pages
     ]
+
+    # API access: comma-separated keys sent as the X-API-Key header; empty leaves the API open (development only)
+    API_KEYS: str = ""
+    RATE_LIMIT_PER_MINUTE: int = 0  # /ingest requests per key per minute; 0 turns the limit off
+    AUTO_CREATE_TABLES: bool = True  # production runs Alembic migrations instead
 
     # PostgreSQL Database
     POSTGRES_USER: str = "secureagent"
-    POSTGRES_PASSWORD: str = "secureagent_secret_2026"
+    POSTGRES_PASSWORD: str = DEV_POSTGRES_PASSWORD
     POSTGRES_SERVER: str = "localhost"
     POSTGRES_PORT: int = 5432
     POSTGRES_DB: str = "secureagent_soc"
@@ -130,6 +144,29 @@ class Settings(BaseSettings):
             p = Path(configured.strip())
             return p if p.is_absolute() else PROJECT_ROOT / p
         return PROJECT_ROOT / default_relative
+
+    @property
+    def api_keys(self) -> List[str]:
+        return [key.strip() for key in self.API_KEYS.split(",") if key.strip()]
+
+    @model_validator(mode="after")
+    def refuse_unsafe_production_settings(self) -> "Settings":
+        if self.ENVIRONMENT.lower() != "production":
+            return self
+        problems = []
+        if _is_placeholder(self.SECRET_KEY, DEV_SECRET_KEY) or len(self.SECRET_KEY) < 32:
+            problems.append("SECRET_KEY must be a random value of at least 32 characters")
+        if _is_placeholder(self.POSTGRES_PASSWORD, DEV_POSTGRES_PASSWORD):
+            problems.append("POSTGRES_PASSWORD must not be the development default")
+        if not self.api_keys:
+            problems.append("API_KEYS must contain at least one key")
+        elif any(len(key) < 24 for key in self.api_keys):
+            problems.append("every API key must be at least 24 characters")
+        if self.DEBUG:
+            problems.append("DEBUG must be false")
+        if problems:
+            raise ValueError("Unsafe production settings: " + "; ".join(problems))
+        return self
 
 
 settings = Settings()

@@ -6,7 +6,7 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from src.config import settings
-from src.models.database import Base
+from src.schemas.orm_tables import Base
 
 config = context.config
 if config.config_file_name is not None:

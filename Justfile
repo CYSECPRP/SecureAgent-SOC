@@ -46,7 +46,7 @@ dev:
 
 # Run Streamlit Red-Team Attack Simulation Lab on :8501
 sim:
-    {{python}} -m streamlit run attack_simulator/app.py --server.port 8501
+    {{python}} -m streamlit run redteam_lab/app.py --server.port 8501
 
 # Run Stage 5 Blue-Team Analyst Dashboard on :5173
 ui:

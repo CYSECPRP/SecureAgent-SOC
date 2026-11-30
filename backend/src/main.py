@@ -9,7 +9,7 @@ import logging
 import time
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
-from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -17,6 +17,7 @@ from src.config import settings
 from src.storage.postgres_db import init_db
 from src.storage.redis_cache import get_redis_client, close_redis
 from src.storage.qdrant_vector import init_qdrant_collections, close_qdrant
+from src.api.auth import websocket_key_ok
 from src.api.v1.router import api_v1_router
 from src.api.v1.websocket import ws_manager
 from src.utils.timing import timing_registry
@@ -31,10 +32,14 @@ logger = logging.getLogger("secureagent.main")
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     logger.info("Initializing SecureAgent-SOC services...")
-    try:
-        await init_db()
-    except Exception as e:
-        logger.warning(f"Database deferred: {e}")
+    if not settings.api_keys:
+        logger.warning("API_KEYS is empty: the API accepts requests without a key. Set API_KEYS before exposing it.")
+    # Production runs Alembic migrations instead of creating tables here.
+    if settings.AUTO_CREATE_TABLES:
+        try:
+            await init_db()
+        except Exception as e:
+            logger.warning(f"Database deferred: {e}")
     try:
         redis = await get_redis_client()
         await redis.ping()
@@ -101,6 +106,9 @@ app.include_router(api_v1_router, prefix=settings.API_V1_PREFIX)
 @app.websocket("/ws/soc-feed")
 async def websocket_soc_feed(websocket: WebSocket):
     """Live WebSocket feed streaming telemetry and triage events to frontend console."""
+    if not websocket_key_ok(websocket):
+        await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
+        return
     await ws_manager.connect(websocket)
     try:
         while True:

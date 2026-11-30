@@ -1,6 +1,7 @@
 # Virtual Environment
 .venv/
 venv/
+venv_*/
 ENV/
 
 # Python Cache & Bytecode
@@ -8,26 +9,39 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.egg-info/
 
-# Testing & Coverage
+# Testing, Coverage & Linters
 .pytest_cache/
 .coverage
 htmlcov/
+.mypy_cache/
+.ruff_cache/
 
 # Environment Variables & Secrets
 .env
+.env.*
 !.env.example
 
 # IDE & OS
 .vscode/
 .idea/
+.cursor/
 .DS_Store
+Thumbs.db
 
 # Frontend
-frontend/node_modules/
+node_modules/
 frontend/dist/
 frontend/.tmp/
+*.tsbuildinfo
+
+# Runtime data written by the backend: signing key, evidence ledger, analyst feedback (never commit)
+data/keys/
+data/ledger/
+data/lora_feedback.jsonl
 
 # Data & Logs
 *.log
+backups/
 

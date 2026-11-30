@@ -11,7 +11,8 @@ updates:
   - package-ecosystem: docker
     directories:
       - /backend
-      - /attack_simulator
+      - /redteam_lab
+      - /frontend
     schedule:
       interval: weekly
     # The lock files are compiled for Python 3.12; move to a new Python version on purpose, not by bot.
@@ -27,3 +28,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    groups:
+      website:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
