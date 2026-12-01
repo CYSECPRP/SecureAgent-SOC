@@ -545,21 +545,21 @@ Memory poisoning (SC3) is covered by the backend tests in [`test_memory_guard.py
 
 ## Tech stack
 
-| Part                | Technology              | Role                                                           | Status                                     |
-| ------------------- | ----------------------- | -------------------------------------------------------------- | ------------------------------------------ |
-| SIEM                | **Wazuh**               | Collects security events from hosts and logs                   | Parser and sample alerts                   |
-| IDS                 | **Suricata**            | Watches network traffic for intrusions                         | Parser and sample alerts                   |
-| Agent orchestration | **LangGraph**           | Runs the swarm of specialised agents                           | Built                                      |
-| LLM                 | **Qwen2.5:7B (Ollama)** | Powers the agents locally; no cloud API                        | Built (mock provider in CI and Codespaces) |
-| Backend API         | **FastAPI**             | Ingests and normalises alerts and serves the dashboard         | Built                                      |
-| Database            | **PostgreSQL**          | Cases and memory, and the XAI evidence trace                   | Built                                      |
-| Cache and queues    | **Redis**               | Deduplication and the ingestion queues                         | Built                                      |
-| Vector memory       | **Qdrant**              | Similar past alerts and rules for the agents                   | Collections built                          |
-| Policy engine       | **Open Policy Agent**   | Tool allowlists and the taint gate (SC2)                       | Built                                      |
-| Red-Team Lab        | **Streamlit**           | Fires attacks at the API                                       | Built                                      |
-| Services            | **Docker Compose**      | Runs PostgreSQL, Redis, Qdrant and OPA                         | Built                                      |
+| Part                | Technology              | Role                                                                        | Status                                     |
+| ------------------- | ----------------------- | --------------------------------------------------------------------------- | ------------------------------------------ |
+| SIEM                | **Wazuh**               | Collects security events from hosts and logs                                | Parser and sample alerts                   |
+| IDS                 | **Suricata**            | Watches network traffic for intrusions                                      | Parser and sample alerts                   |
+| Agent orchestration | **LangGraph**           | Runs the swarm of specialised agents                                        | Built                                      |
+| LLM                 | **Qwen2.5:7B (Ollama)** | Powers the agents locally; no cloud API                                     | Built (mock provider in CI and Codespaces) |
+| Backend API         | **FastAPI**             | Ingests and normalises alerts and serves the dashboard                      | Built                                      |
+| Database            | **PostgreSQL**          | Cases and memory, and the XAI evidence trace                                | Built                                      |
+| Cache and queues    | **Redis**               | Deduplication and the ingestion queues                                      | Built                                      |
+| Vector memory       | **Qdrant**              | Similar past alerts and rules for the agents                                | Collections built                          |
+| Policy engine       | **Open Policy Agent**   | Tool allowlists and the taint gate (SC2)                                    | Built                                      |
+| Red-Team Lab        | **Streamlit**           | Fires attacks at the API                                                    | Built                                      |
+| Services            | **Docker Compose**      | Runs PostgreSQL, Redis, Qdrant and OPA                                      | Built                                      |
 | Website, dashboard  | **React + TypeScript**  | Project website and SOC dashboard (Vite, GSAP, WebGL, Tailwind, React Flow) | Built, on GitHub Pages                     |
-| Threat intelligence | **VirusTotal**          | Looks up known-bad files, links and addresses                  | Offline sample data for now                |
+| Threat intelligence | **VirusTotal**          | Looks up known-bad files, links and addresses                               | Offline sample data for now                |
 
 ## Data
 

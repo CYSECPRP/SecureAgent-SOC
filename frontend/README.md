@@ -83,18 +83,18 @@ frontend/
 
 ## Tech Stack
 
-| Component       | Technology                 | Purpose                         |
-| --------------- | -------------------------- | ------------------------------- |
-| Framework       | React 18                   | Component-based UI              |
-| Language        | TypeScript 5.7             | Type safety                     |
-| Build Tool      | Vite 6.1                   | Fast HMR dev server             |
-| Styling         | CSS Modules + Tailwind CSS 3.4 | Website sections; dashboard pages |
-| Motion          | GSAP 3 (ScrollTrigger), Lenis | Scroll animation, smooth scrolling |
-| Graphics        | WebGL (worker), Canvas 2D, d3-geo | Dither shader, ridges, dotted globe |
-| Graph Rendering | @xyflow/react (React Flow) | XAI reasoning DAG visualization |
-| HTTP Client     | Axios                      | Backend API communication       |
-| Icons           | Lucide React + inline SVG  | Dashboard and website icons     |
-| Fonts           | Big Shoulders Display, Geist, Geist Mono, Unbounded (Fontsource, self-hosted) | Display, text, labels, wordmark |
+| Component       | Technology                                                                    | Purpose                             |
+| --------------- | ----------------------------------------------------------------------------- | ----------------------------------- |
+| Framework       | React 18                                                                      | Component-based UI                  |
+| Language        | TypeScript 5.7                                                                | Type safety                         |
+| Build Tool      | Vite 6.1                                                                      | Fast HMR dev server                 |
+| Styling         | CSS Modules + Tailwind CSS 3.4                                                | Website sections; dashboard pages   |
+| Motion          | GSAP 3 (ScrollTrigger), Lenis                                                 | Scroll animation, smooth scrolling  |
+| Graphics        | WebGL (worker), Canvas 2D, d3-geo                                             | Dither shader, ridges, dotted globe |
+| Graph Rendering | @xyflow/react (React Flow)                                                    | XAI reasoning DAG visualization     |
+| HTTP Client     | Axios                                                                         | Backend API communication           |
+| Icons           | Lucide React + inline SVG                                                     | Dashboard and website icons         |
+| Fonts           | Big Shoulders Display, Geist, Geist Mono, Unbounded (Fontsource, self-hosted) | Display, text, labels, wordmark     |
 
 ---
 
