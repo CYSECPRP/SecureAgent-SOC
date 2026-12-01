@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ScrollText, Play, CheckCircle2, AlertOctagon, Terminal, Flame, UploadCloud } from 'lucide-react';
 import { generateRule, backtestRule, deployRule } from '../api/client';
 import { GeneratedRule } from '../api/types';
+import TypeOut from '../console/fx/TypeOut';
 
 const formatApprovalStatus = (st: string) => {
   switch (st) {
@@ -139,7 +140,7 @@ export const RulesPage: React.FC = () => {
               </span>
             </div>
             <pre className="p-4 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-slate-200 overflow-x-auto leading-relaxed max-h-[360px]">
-              {generatedRule.rule_content}
+              <TypeOut text={generatedRule.rule_content} />
             </pre>
           </div>
 

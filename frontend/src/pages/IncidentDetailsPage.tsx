@@ -168,7 +168,7 @@ export const IncidentDetailsPage: React.FC<IncidentDetailsPageProps> = ({ triage
               <span>{isRefreshing ? 'Refreshing...' : 'Re-run AI Swarm'}</span>
             </button>
           )}
-          <div className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-right">
+          <div className="verdict-stamp px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-right">
             <span className="text-[10px] text-slate-400 block font-sans uppercase">AI Specialist Conclusion</span>
             <span className="text-sm font-bold text-rose-400 font-mono">
               {final_verdict?.decision || 'INVESTIGATED'} ({final_verdict?.severity || 'HIGH'})

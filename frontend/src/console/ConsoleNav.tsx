@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import { useConnection } from '../api/connection';
 import { dashboardViews, site, tabPath, type DashboardView } from '../site/content';
 import { pad } from '../lib/format';
@@ -15,45 +16,60 @@ const defaultLabUrl = () => {
   return `${protocol}//lab.${host}`;
 };
 
-/** Numbered index of the dashboard views, styled like the project site's hero index. */
+/** Numbered index of the dashboard views; a marker slides to the open one. */
 export function ConsoleNav({ currentTab }: { currentTab: NavTab }) {
   const connection = useConnection();
   const labUrl = import.meta.env.VITE_REDTEAM_LAB_URL || defaultLabUrl();
   const labAvailable = connection.mode === 'live' && connection.apiBase.startsWith('/');
+  const listRef = useRef<HTMLDivElement>(null);
+  const markerRef = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const marker = markerRef.current;
+    if (!list || !marker) return;
+    const place = () => {
+      const active = list.querySelector<HTMLElement>('[aria-current="page"]');
+      marker.style.opacity = active ? '1' : '0';
+      if (!active) return;
+      marker.style.transform = `translateY(${active.offsetTop}px)`;
+      marker.style.height = `${active.offsetHeight}px`;
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [currentTab]);
 
   return (
     <aside className={styles.sidebar}>
       <nav aria-label="Dashboard">
         <p className={styles.indexHead}>
-          <span>Index</span>
-          <span>{pad(dashboardViews.length)} views</span>
+          <span>Views</span>
+          <span>{pad(dashboardViews.length)}</span>
         </p>
-        <ul>
-          {dashboardViews.map((view, index) => (
-            <li key={view.tab}>
-              <Link
-                to={tabPath(view.tab)}
-                className={styles.navLink}
-                aria-current={currentTab === view.tab ? 'page' : undefined}
-              >
-                <span>
-                  <span className={styles.navNum}>{pad(index + 1)}</span>
-                  {view.short}
-                </span>
-                <Icon name="arrow-right" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div ref={listRef} className={styles.navList}>
+          <span ref={markerRef} className={styles.marker} aria-hidden="true" />
+          <ul>
+            {dashboardViews.map((view, index) => (
+              <li key={view.tab}>
+                <Link
+                  to={tabPath(view.tab)}
+                  className={styles.navLink}
+                  aria-current={currentTab === view.tab ? 'page' : undefined}
+                >
+                  <span>
+                    <span className={styles.navNum}>{pad(index + 1)}</span>
+                    {view.short}
+                  </span>
+                  <Icon name="arrow-right" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
 
       <div className={styles.labBox}>
-        <span className={styles.plus} data-pos="tl" aria-hidden="true">
-          +
-        </span>
-        <span className={styles.plus} data-pos="br" aria-hidden="true">
-          +
-        </span>
         <p className={styles.labTitle}>Red-team lab</p>
         {labAvailable ? (
           <>

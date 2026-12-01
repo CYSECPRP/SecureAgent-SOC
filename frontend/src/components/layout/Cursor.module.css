@@ -4,6 +4,7 @@
   z-index: 140;
   pointer-events: none;
   opacity: 0;
+  mix-blend-mode: difference;
   transition: opacity 0.3s var(--ease-out);
 }
 
@@ -21,9 +22,9 @@
 .ring {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--paper-60);
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 50%;
   transition:
     width 0.35s var(--ease-out),
@@ -35,16 +36,17 @@
 .dot {
   width: 5px;
   height: 5px;
-  background: var(--accent);
+  border-radius: 50%;
+  background: #ffffff;
   transition: opacity 0.25s var(--ease-out);
 }
 
 .label {
-  color: var(--ink);
+  color: #000000;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
@@ -55,17 +57,16 @@
 }
 
 .cursor[data-hover='true'] .ring {
-  width: 54px;
-  height: 54px;
-  border-color: var(--accent);
-  background: rgba(var(--accent-rgb), 0.08);
+  width: 48px;
+  height: 48px;
+  border-color: #ffffff;
 }
 
 .cursor[data-label='true'] .ring {
-  width: 84px;
-  height: 84px;
-  border-color: var(--accent);
-  background: var(--accent);
+  width: 80px;
+  height: 80px;
+  border-color: #ffffff;
+  background: #ffffff;
 }
 
 .cursor[data-label='true'] .label {

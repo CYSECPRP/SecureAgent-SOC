@@ -7,8 +7,12 @@
   flex-direction: column;
   width: min(600px, calc(100vw - 2 * var(--frame) - 36px));
   height: min(440px, calc(100vh - var(--header-h) - 120px));
-  border: 1px solid rgba(var(--accent-rgb), 0.55);
-  background: rgba(5, 5, 5, 0.97);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(8, 8, 8, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
   font-family: var(--font-mono);
   font-size: 12.5px;
@@ -38,14 +42,14 @@
 }
 
 .lights span {
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--line-strong);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .lights span:first-child {
-  border-color: var(--accent);
-  background: var(--accent);
+  background: var(--critical);
 }
 
 .title {
@@ -117,7 +121,7 @@
 }
 
 .lineError {
-  color: #ff6b6b;
+  color: var(--critical);
 }
 
 .prompt {

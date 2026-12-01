@@ -9,7 +9,6 @@ import {
 import { describeBackend, getConnection, normalizeApiBase, setConnection } from '../../api/connection';
 import { loadSnapshot } from '../../api/demo';
 import type { Alert } from '../../api/types';
-import { captureFlag, FLAG_CODES, FLAG_HINTS, FLAG_IDS, getFlags, setMode, submitFlag } from '../../lib/flags';
 import { pad } from '../../lib/format';
 import { formatLocalDate } from '../../lib/time';
 import {
@@ -17,8 +16,8 @@ import {
   CODESPACES,
   dashboardViews,
   docs,
-  focusAreas,
   guidance,
+  howItWorks,
   lab,
   result,
   run,
@@ -68,9 +67,6 @@ const COMMANDS = [
   'run',
   'ls',
   'cat',
-  'flags',
-  'submit',
-  'theme',
   'history',
   'date',
   'echo',
@@ -108,8 +104,6 @@ const HELP: [string, string][] = [
   ['connect <url> [key], demo', 'switch the data source'],
   ['docs, repo, run', 'reports, code and how to run it'],
   ['ls, cat <file>', 'explore the file system'],
-  ['flags, submit <flag>', 'capture-the-flag progress'],
-  ['theme <green|red>', 'switch the accent (red is earned)'],
   ['history, date, echo, clear, exit', 'the usual'],
 ];
 
@@ -335,9 +329,6 @@ function readFile(file: string): CommandResult {
       };
     case 'stack.txt':
       return { lines: stack.map((group) => out(`${group.title}: ${group.items.join(', ')}`)) };
-    case '.flag':
-      captureFlag('terminal');
-      return { lines: [accent(FLAG_CODES.terminal)] };
     case 'safeguards':
     case 'safeguards/':
       return { lines: [error(`cat: ${file}: is a directory`), muted("try 'safeguards'")] };
@@ -368,7 +359,7 @@ export function runCommand(raw: string, context: CommandContext): CommandResult 
       return { lines: [out(about.lead), muted(about.paragraphs[1])] };
     case 'layers':
       return {
-        lines: focusAreas.flatMap((area) => [accent(`${area.tag} ${area.title}`), out(`  ${area.text}`)]),
+        lines: howItWorks.steps.flatMap((step) => [accent(`${step.id} · ${step.title}`), out(`  ${step.text}`)]),
       };
     case 'team':
       return {
@@ -452,41 +443,11 @@ export function runCommand(raw: string, context: CommandContext): CommandResult 
     case 'ls': {
       const all = args.some((flag) => flag.startsWith('-') && flag.includes('a'));
       return {
-        lines: [out((all ? ['.', '..', '.flag', ...FILES] : FILES).join('   '))],
+        lines: [out((all ? ['.', '..', ...FILES] : FILES).join('   '))],
       };
     }
     case 'cat':
       return readFile(argument);
-    case 'flags': {
-      const captured = getFlags();
-      return {
-        lines: [
-          accent(`flags captured: ${captured.length} / ${FLAG_IDS.length}`),
-          ...FLAG_IDS.map((id) =>
-            captured.includes(id) ? out(`  [x] ${FLAG_CODES[id]}`) : muted(`  [ ] ${FLAG_HINTS[id]}`),
-          ),
-        ],
-      };
-    }
-    case 'submit': {
-      const id = submitFlag(argument);
-      if (!id) return { lines: [error('invalid flag')] };
-      captureFlag(id);
-      return { lines: [accent(`accepted: ${FLAG_CODES[id]}`)] };
-    }
-    case 'theme':
-      if (argument === 'red') {
-        return setMode('redteam')
-          ? { lines: [accent('red-team mode engaged')] }
-          : {
-              lines: [error('access denied: capture all 3 flags first'), muted("type 'flags' for hints")],
-            };
-      }
-      if (argument === 'green' || argument === 'default') {
-        setMode('default');
-        return { lines: [accent('accent reset to terminal green')] };
-      }
-      return { lines: [error('usage: theme <green|red>')] };
     case 'history':
       return {
         lines: context.history.map((entry, index) => out(`  ${String(index + 1).padStart(3)}  ${entry}`)),
@@ -535,8 +496,7 @@ export function complete(value: string) {
     return match ? `attack ${match}` : value;
   }
   if (first === 'cat') {
-    const files = second.startsWith('.') ? ['.flag'] : ['readme.txt', 'team.txt', 'stack.txt'];
-    const match = pick(files, second);
+    const match = pick(['readme.txt', 'team.txt', 'stack.txt'], second);
     return match ? `cat ${match}` : value;
   }
   return value;

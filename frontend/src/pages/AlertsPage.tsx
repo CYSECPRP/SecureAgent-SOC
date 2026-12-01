@@ -151,6 +151,7 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onSelectIncident }) => {
                     </td>
                     <td className="py-3 px-4">
                       <span
+                        data-sev={alert.severity}
                         className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono ${
                           alert.severity === 'critical'
                             ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40'

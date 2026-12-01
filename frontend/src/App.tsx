@@ -6,7 +6,6 @@ import Header from './components/layout/Header';
 import Preloader from './components/layout/Preloader';
 import RouteEffects, { isDashboardPath } from './components/layout/RouteEffects';
 import ScrollProgress from './components/layout/ScrollProgress';
-import Toaster from './components/layout/Toaster';
 import { usePath } from './lib/router';
 import { useTerminal } from './lib/terminal';
 import { HomePage } from './site/HomePage';
@@ -71,8 +70,6 @@ export const App: React.FC = () => {
       )}
       <FloatingControls />
       <TerminalHost />
-      <Toaster />
-      <div className="crt" aria-hidden="true" />
     </>
   );
 };

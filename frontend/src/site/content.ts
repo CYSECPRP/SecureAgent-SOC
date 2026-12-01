@@ -31,17 +31,15 @@ export const site = {
 export const hero = {
   status: 'Final-year project · Group 12 · 2026-27',
   label: 'Autonomous SOC research project',
-  headline: ['Trusted AI triage', 'from alert', 'to verdict'],
-  lead: 'An autonomous Security Operations Center: AI agents investigate every alert, while five verification methods and three security controls keep the evidence real, contain prompt injection and sign every decision into a tamper-evident ledger.',
-  info: [
-    ['SecureAgent-SOC', 'Group 12 · DSU'],
-    ['Bengaluru', 'Karnataka, India'],
-    ['Multi-agent alert triage', 'N1–N5 checks · SC1–SC3 controls'],
-  ] as const,
+  headline: ['Trusted AI triage,', 'from alert to verdict'],
+  lead: 'A swarm of AI agents investigates every security alert, while five verification methods and three security controls keep each verdict grounded, contained and signed.',
+  stats: [
+    { value: 1, decimals: 2, label: 'Containment rate · TCR' },
+    { value: 0, decimals: 2, label: 'Attack success rate · ASR' },
+    { value: 8, decimals: 0, label: 'Safeguards on every verdict' },
+  ],
   footer: 'Final-year project — Group 12 — 2026-27',
 };
-
-export const marqueeWords = ['Triage', 'Verify', 'Contain'];
 
 export const bootLines = ['init agent swarm', 'load opa policies', 'verify ledger chain', 'replay soc feed', 'ready'];
 
@@ -74,28 +72,44 @@ export const result = {
   script: blob('evaluation/scripts/red_team_injection.py'),
 };
 
-export type FocusVisual = 'burst' | 'ridges' | 'servers';
+export type PipelineStage = 'ingest' | 'agents' | 'verify' | 'govern';
 
-export const focusAreas: { tag: string; title: string; text: string; visual: FocusVisual }[] = [
-  {
-    tag: '#01 · INGEST',
-    title: 'Ingestion & taint tracking',
-    text: 'Wazuh, Suricata, email and authentication alerts arrive through one API. SC1 neutralises injection tricks, gives every input a taint score τ from 0 to 1, removes duplicates and queues by priority.',
-    visual: 'burst',
-  },
-  {
-    tag: '#02 · AGENTS',
-    title: 'Agent swarm & verification',
-    text: 'A LangGraph manager routes each alert to the phishing, triage, malware or threat-intel specialist. OPA authorizes every tool call, a critique agent reviews the answer and N1 checks the attack path.',
-    visual: 'ridges',
-  },
-  {
-    tag: '#03 · GOVERN',
-    title: 'Governance & audit trail',
-    text: 'The Autonomy Escalation Index decides: close automatically, send to an analyst or require approval. The reasoning is signed into the ledger, and confirmed attacks become new detection rules.',
-    visual: 'servers',
-  },
-];
+export type Step = { id: string; title: string; text: string; guards: string[]; stage: PipelineStage };
+
+export const howItWorks: { heading: string; lead: string; steps: Step[] } = {
+  heading: 'From alert to signed verdict',
+  lead: 'Every alert takes the same four steps. The agents do the investigating; the guardrails decide what they are allowed to trust.',
+  steps: [
+    {
+      id: '01',
+      title: 'Ingest & taint',
+      text: 'Wazuh, Suricata, email and authentication alerts arrive through one API. SC1 neutralises injection tricks, gives every input a taint score τ from 0 to 1, drops duplicates and queues by priority.',
+      guards: ['SC1'],
+      stage: 'ingest',
+    },
+    {
+      id: '02',
+      title: 'Agent swarm',
+      text: 'A LangGraph manager routes each alert to the phishing, triage, malware or threat-intel specialist. OPA authorizes every tool call against the taint of the input behind it.',
+      guards: ['SC2'],
+      stage: 'agents',
+    },
+    {
+      id: '03',
+      title: 'Verify',
+      text: 'N1 tests the claimed attack path on the asset graph, a critique agent challenges the verdict, N3 watches agent behaviour and SC3 keeps tainted conclusions out of memory.',
+      guards: ['N1', 'N2', 'N3', 'SC3'],
+      stage: 'verify',
+    },
+    {
+      id: '04',
+      title: 'Decide, sign & learn',
+      text: 'The Autonomy Escalation Index closes, escalates or asks for approval. Every step is hash-chained and signed into the ledger, and confirmed attacks become new detection rules.',
+      guards: ['N4', 'N5'],
+      stage: 'govern',
+    },
+  ],
+};
 
 export type SkillGroup = { title: string; items: string[] };
 

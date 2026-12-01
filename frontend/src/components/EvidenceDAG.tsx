@@ -51,7 +51,7 @@ export const EvidenceDAG: React.FC<EvidenceDAGProps> = ({ xaiDag }) => {
 
   // Transform backend ReactFlow nodes to styled React Flow nodes
   const flowNodes: Node[] = useMemo(() => {
-    return rawNodes.map((n) => {
+    return rawNodes.map((n, index) => {
       const isEvidence = n.data?.nodeType === 'evidence' || n.id.startsWith('E');
       const isCritique = n.data?.nodeType === 'critique' || n.id.startsWith('CR');
       const isClaim = (n.data?.nodeType === 'claim' || n.id.startsWith('C')) && !isCritique;
@@ -102,8 +102,9 @@ export const EvidenceDAG: React.FC<EvidenceDAGProps> = ({ xaiDag }) => {
           borderRadius: '12px',
           borderWidth: '1px',
           backdropFilter: 'blur(8px)',
+          animationDelay: `${index * 140}ms`,
         },
-        className: `${borderColor}`,
+        className: `${borderColor} dag-node`,
       };
     });
   }, [rawNodes]);
@@ -114,10 +115,10 @@ export const EvidenceDAG: React.FC<EvidenceDAGProps> = ({ xaiDag }) => {
       source: e.source,
       target: e.target,
       animated: true,
-      style: { stroke: '#3dff8f', strokeWidth: 2 },
+      style: { stroke: 'rgba(255, 255, 255, 0.5)', strokeWidth: 1.5 },
       markerEnd: {
         type: MarkerType.ArrowClosed,
-        color: '#3dff8f',
+        color: 'rgba(255, 255, 255, 0.6)',
       },
     }));
   }, [rawEdges]);

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ShieldCheck, Lock, CheckCircle2, AlertOctagon, Hash, Key, Clock, FileCode } from 'lucide-react';
 import { getLedgerRecords, verifyLedger } from '../api/client';
 import { LedgerVerification } from '../api/types';
+import LedgerChain from '../console/fx/LedgerChain';
 
 const formatLedgerAction = (action: string) => {
   switch (action) {
@@ -105,6 +106,8 @@ export const LedgerPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {records.length > 0 && <LedgerChain entries={records} />}
 
       {/* Block Explorer */}
       <div className="space-y-3">

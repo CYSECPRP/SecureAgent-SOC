@@ -1,0 +1,86 @@
+.pipeline {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wire {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1.2;
+  transition: stroke 0.5s var(--ease-out);
+}
+
+.pulse {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 0.12 0.88;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+  animation: flow 2.2s linear infinite;
+}
+
+.node rect {
+  fill: #0a0a0a;
+  stroke: rgba(255, 255, 255, 0.14);
+  transition:
+    stroke 0.5s var(--ease-out),
+    fill 0.5s var(--ease-out);
+}
+
+.node text {
+  fill: rgba(237, 237, 237, 0.45);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  transition: fill 0.5s var(--ease-out);
+}
+
+/* One rule per stage; "all" lights everything (reduced motion). */
+.pipeline[data-active='all'] .wire,
+.pipeline[data-active='ingest'] [data-stages~='ingest'] .wire,
+.pipeline[data-active='agents'] [data-stages~='agents'] .wire,
+.pipeline[data-active='verify'] [data-stages~='verify'] .wire,
+.pipeline[data-active='govern'] [data-stages~='govern'] .wire {
+  stroke: rgba(255, 255, 255, 0.32);
+}
+
+.pipeline[data-active='all'] .pulse,
+.pipeline[data-active='ingest'] [data-stages~='ingest'] .pulse,
+.pipeline[data-active='agents'] [data-stages~='agents'] .pulse,
+.pipeline[data-active='verify'] [data-stages~='verify'] .pulse,
+.pipeline[data-active='govern'] [data-stages~='govern'] .pulse {
+  opacity: 1;
+}
+
+.pipeline[data-active='all'] .node rect,
+.pipeline[data-active='ingest'] .node[data-stages~='ingest'] rect,
+.pipeline[data-active='agents'] .node[data-stages~='agents'] rect,
+.pipeline[data-active='verify'] .node[data-stages~='verify'] rect,
+.pipeline[data-active='govern'] .node[data-stages~='govern'] rect {
+  fill: #141414;
+  stroke: rgba(255, 255, 255, 0.7);
+}
+
+.pipeline[data-active='all'] .node text,
+.pipeline[data-active='ingest'] .node[data-stages~='ingest'] text,
+.pipeline[data-active='agents'] .node[data-stages~='agents'] text,
+.pipeline[data-active='verify'] .node[data-stages~='verify'] text,
+.pipeline[data-active='govern'] .node[data-stages~='govern'] text {
+  fill: #ededed;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    display: none;
+  }
+}

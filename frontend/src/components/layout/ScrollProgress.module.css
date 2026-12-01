@@ -1,12 +1,11 @@
 .bar {
   position: fixed;
-  top: var(--frame);
-  right: var(--frame);
-  left: var(--frame);
+  top: 0;
+  right: 0;
+  left: 0;
   z-index: 81;
-  height: 2px;
-  background: var(--accent);
-  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.6);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), #ffffff);
   transform: scaleX(0);
   transform-origin: left center;
   pointer-events: none;

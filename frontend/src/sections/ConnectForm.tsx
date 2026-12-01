@@ -3,7 +3,6 @@ import { checkConnection } from '../api/client';
 import { DEFAULT_API_BASE, describeBackend, normalizeApiBase, setConnection, useConnection } from '../api/connection';
 import { navigate } from '../lib/router';
 import Button from '../components/ui/Button';
-import FlagButton from '../components/ui/FlagButton';
 import styles from './ConnectForm.module.css';
 
 type Status = { kind: 'idle' | 'sending' | 'sent' | 'error'; message: string };
@@ -37,25 +36,18 @@ export default function ConnectForm() {
   };
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate>
-      <span className={styles.plus} data-pos="tl" aria-hidden="true">
-        +
-      </span>
-      <span className={styles.plus} data-pos="br" aria-hidden="true">
-        +
-      </span>
+    <form className={styles.form} onSubmit={onSubmit} noValidate aria-labelledby="connect-title">
       <div className={styles.head}>
-        <span>
-          &gt; connect_backend<span className={styles.caret}>_</span>
-        </span>
-        <FlagButton id="connect" />
+        <h3 id="connect-title" className={styles.title}>
+          Connect a backend
+        </h3>
+        <p className={styles.hint}>
+          Data source now: {connection.mode === 'demo' ? 'recorded demo' : `live · ${describeBackend(connection)}`}
+        </p>
       </div>
-      <p className={styles.hint}>
-        Data source now: {connection.mode === 'demo' ? 'recorded demo' : `live · ${describeBackend(connection)}`}
-      </p>
 
       <label className={styles.field}>
-        <span className={styles.label}>01 · Backend address</span>
+        <span className={styles.label}>Backend address</span>
         <input
           className={styles.input}
           name="api"
@@ -70,7 +62,7 @@ export default function ConnectForm() {
       </label>
 
       <label className={styles.field}>
-        <span className={styles.label}>02 · API key (optional)</span>
+        <span className={styles.label}>API key (optional)</span>
         <input
           className={styles.input}
           name="key"

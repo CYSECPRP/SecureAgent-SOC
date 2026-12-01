@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { DashboardPage } from '../pages/DashboardPage';
 import { AlertsPage } from '../pages/AlertsPage';
 import { IncidentDetailsPage } from '../pages/IncidentDetailsPage';
@@ -16,6 +16,7 @@ import { dashboardViews, site } from '../site/content';
 import ConnectionDialog from './ConnectionDialog';
 import ConsoleHeader from './ConsoleHeader';
 import { ConsoleNav, ConsoleTabs, TABS, type NavTab } from './ConsoleNav';
+import { useConsoleMotion } from './fx/useConsoleMotion';
 import styles from './Console.module.css';
 
 /** "/dashboard/investigation/<alert id>" -> tab "investigation" and the alert id. */
@@ -37,6 +38,8 @@ export const ConsoleApp: React.FC<{ path: string }> = ({ path }) => {
   const [reachable, setReachable] = useState(true);
   const [needsKey, setNeedsKey] = useState(false);
   const [recordedAt, setRecordedAt] = useState<string | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  useConsoleMotion(mainRef);
 
   const label = dashboardViews.find((view) => view.tab === tab)?.short ?? 'Dashboard';
   useDocumentTitle(`${label} — ${site.name} dashboard`);
@@ -99,7 +102,7 @@ export const ConsoleApp: React.FC<{ path: string }> = ({ path }) => {
       <ConsoleTabs currentTab={tab} />
       <div className={styles.layout}>
         <ConsoleNav currentTab={tab} />
-        <main id="main" tabIndex={-1} className={`${styles.main} console-main`}>
+        <main id="main" ref={mainRef} tabIndex={-1} className={`${styles.main} console-main`}>
           {connection.mode === 'demo' ? (
             <div className={styles.banner}>
               <p className={styles.bannerText}>
@@ -150,7 +153,11 @@ export const ConsoleApp: React.FC<{ path: string }> = ({ path }) => {
             </div>
           ) : null}
 
-          <div key={`${connection.mode}|${connection.apiBase}|${connection.apiKey ? 'key' : ''}`}>
+          <div
+            key={`${tab}|${connection.mode}|${connection.apiBase}|${connection.apiKey ? 'key' : ''}`}
+            className={styles.page}
+            data-page=""
+          >
             {tab === 'dashboard' && <DashboardPage onNavigateToAlerts={() => navigate('/dashboard/alerts')} />}
             {tab === 'alerts' && <AlertsPage onSelectIncident={handleSelectIncident} />}
             {tab === 'investigation' && (

@@ -95,7 +95,7 @@ function AlertsBody({ data }: { data: Snapshot }) {
           const taint = Number(alert.taint_score) || 0;
           const action = data.triage?.[alert.id]?.autonomy_evaluation?.action;
           return (
-            <tr key={alert.id} data-tone={taint >= 0.8 || injected.has(alert.id) ? 'allow' : undefined}>
+            <tr key={alert.id} data-tone={taint >= 0.8 || injected.has(alert.id) ? 'isolate' : undefined}>
               <td>{alert.source}</td>
               <td>{alert.severity}</td>
               <td>{taint.toFixed(2)}</td>
@@ -206,21 +206,13 @@ const BODIES: Record<CoverKind, Body> = {
   ledger: LedgerBody,
 };
 
-/** A dashboard view in miniature, drawn from the recorded demo data. */
-export default function DashboardCover({ kind, large = false }: { kind: CoverKind; large?: boolean }) {
+/** A dashboard view in miniature, drawn from the recorded demo data. It fills its container. */
+export default function DashboardCover({ kind }: { kind: CoverKind }) {
   const data = useSnapshot();
   const Body = BODIES[kind];
   return (
-    <div className={[styles.cover, large ? styles.large : ''].join(' ')} aria-hidden="true">
-      <div className={styles.chrome}>
-        <span className={styles.lights}>
-          <span />
-          <span />
-          <span />
-        </span>
-        <span className={styles.title}>{CHROME[kind]}</span>
-        <span className={styles.state}>recorded</span>
-      </div>
+    <div className={styles.cover} aria-hidden="true">
+      <p className={styles.chrome}>{CHROME[kind]}</p>
       <div className={styles.body}>
         {data ? (
           <Body data={data} />

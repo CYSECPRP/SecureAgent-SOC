@@ -2,22 +2,19 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--paper-80);
+  color: var(--paper-60);
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.square {
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  animation: blink 1.6s steps(2, jump-none) infinite;
+.index {
+  color: var(--paper);
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0.15;
-  }
+.rule {
+  width: 24px;
+  height: 1px;
+  background: var(--line-strong);
 }
