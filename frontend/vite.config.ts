@@ -11,7 +11,7 @@ const spaPages = (): Plugin => ({
   name: 'spa-pages',
   apply: 'build',
   writeBundle(options) {
-    const outDir = options.dir ?? path.resolve(__dirname, 'dist');
+    const outDir = options.dir ?? path.resolve(import.meta.dirname, 'dist');
     const index = path.join(outDir, 'index.html');
     const copies = [
       '404.html',
@@ -50,7 +50,7 @@ const preloadFonts = (base: string): Plugin => ({
 });
 
 export default defineConfig(({ mode }) => {
-  const rootDir = path.resolve(__dirname, '..');
+  const rootDir = path.resolve(import.meta.dirname, '..');
   const env = loadEnv(mode, rootDir, '');
   // "/" for a server or Codespaces, "/SecureAgent-SOC/" for GitHub Pages (set by the workflow).
   const base = env.VITE_BASE || '/';
