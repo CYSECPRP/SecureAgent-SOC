@@ -35,6 +35,7 @@ export const ConsoleApp: React.FC<{ path: string }> = ({ path }) => {
   const [currentIncident, setCurrentIncident] = useState<TriageResponse | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [reachable, setReachable] = useState(true);
+  const [needsKey, setNeedsKey] = useState(false);
   const [recordedAt, setRecordedAt] = useState<string | null>(null);
 
   const label = dashboardViews.find((view) => view.tab === tab)?.short ?? 'Dashboard';
@@ -44,6 +45,7 @@ export const ConsoleApp: React.FC<{ path: string }> = ({ path }) => {
   useEffect(() => {
     setCurrentIncident(null);
     setReachable(true);
+    setNeedsKey(false);
     if (connection.mode === 'demo') {
       loadSnapshot()
         .then((snapshot) => setRecordedAt(snapshot.meta?.generated_at ?? null))
@@ -93,7 +95,11 @@ export const ConsoleApp: React.FC<{ path: string }> = ({ path }) => {
 
   return (
     <div className={styles.console}>
-      <ConsoleHeader onOpenConnection={() => setDialogOpen(true)} onReachable={setReachable} />
+      <ConsoleHeader
+        onOpenConnection={() => setDialogOpen(true)}
+        onReachable={setReachable}
+        onNeedsKey={setNeedsKey}
+      />
       <ConsoleTabs currentTab={tab} />
       <div className={styles.layout}>
         <ConsoleNav currentTab={tab} />
@@ -131,6 +137,20 @@ export const ConsoleApp: React.FC<{ path: string }> = ({ path }) => {
                   Settings
                 </button>
               </div>
+            </div>
+          ) : null}
+          {connection.mode === 'live' && reachable && needsKey ? (
+            <div className={styles.banner} data-kind="offline">
+              <p className={styles.bannerText}>
+                <span className={styles.bannerMark}>Key</span>
+                <span>
+                  The backend at {describeBackend(connection)} needs an API key. Keys are not saved, so enter it again
+                  after a reload.
+                </span>
+              </p>
+              <button type="button" className={styles.bannerButton} onClick={() => setDialogOpen(true)}>
+                Enter API key →
+              </button>
             </div>
           ) : null}
 

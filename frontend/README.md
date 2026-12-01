@@ -20,7 +20,7 @@ The dashboard talks to the API through `src/api/client.ts`. The data-source butt
 | **Live backend**  | Any SecureAgent-SOC API: `/api/v1` on the same server (Vite proxy, Codespaces, production Caddy) or a full URL such as a public codespace port `https://<name>-8000.app.github.dev`. An optional API key is sent as `X-API-Key` (and `?api_key=` on the WebSocket). | `npm run dev`, Docker image |
 | **Recorded demo** | `public/demo/snapshot.json`: real API answers for ten synthetic alerts, recorded by `backend/scripts/export_demo_data.py` and replayed by `src/api/demo.ts`.                                                                                                        | GitHub Pages build          |
 
-The backend must allow the website's origin in `ALLOWED_ORIGINS` (the default includes `https://cysecprp.github.io`).
+The backend must allow the website's origin in `ALLOWED_ORIGINS` (the default includes `https://cysecprp.github.io`). The API key is kept in memory only, never in browser storage, so it is entered again after a reload.
 
 ### Refresh the demo data
 

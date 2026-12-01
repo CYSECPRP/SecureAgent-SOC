@@ -7,7 +7,7 @@ export interface ConnectionSettings {
   mode: Mode;
   /** API base, for example "/api/v1" (same server) or "https://example-8000.app.github.dev/api/v1". */
   apiBase: string;
-  /** Optional X-API-Key. Kept for this browser session only. */
+  /** Optional X-API-Key. Held in memory only, never in browser storage, so a reload asks for it again. */
   apiKey: string;
 }
 
@@ -15,7 +15,8 @@ export const DEFAULT_API_BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 const DEFAULT_MODE: Mode = import.meta.env.VITE_DEFAULT_MODE === 'demo' ? 'demo' : 'live';
 
 const SETTINGS_KEY = 'secureagent.connection';
-const API_KEY_KEY = 'secureagent.apiKey';
+// Earlier versions kept the API key in sessionStorage under this name.
+const LEGACY_API_KEY_KEY = 'secureagent.apiKey';
 
 function load(): ConnectionSettings {
   const settings: ConnectionSettings = {
@@ -24,10 +25,10 @@ function load(): ConnectionSettings {
     apiKey: '',
   };
   try {
+    window.sessionStorage.removeItem(LEGACY_API_KEY_KEY);
     const saved = JSON.parse(window.localStorage.getItem(SETTINGS_KEY) || '{}');
     if (saved.mode === 'live' || saved.mode === 'demo') settings.mode = saved.mode;
     if (typeof saved.apiBase === 'string' && saved.apiBase) settings.apiBase = saved.apiBase;
-    settings.apiKey = window.sessionStorage.getItem(API_KEY_KEY) || '';
   } catch {
     // Storage can be blocked (private mode); the defaults still work.
   }
@@ -45,8 +46,6 @@ export function setConnection(next: Partial<ConnectionSettings>): void {
   current = { ...current, ...next };
   try {
     window.localStorage.setItem(SETTINGS_KEY, JSON.stringify({ mode: current.mode, apiBase: current.apiBase }));
-    if (current.apiKey) window.sessionStorage.setItem(API_KEY_KEY, current.apiKey);
-    else window.sessionStorage.removeItem(API_KEY_KEY);
   } catch {
     // Not fatal: the settings still apply until the page is closed.
   }

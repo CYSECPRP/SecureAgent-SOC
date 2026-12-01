@@ -81,7 +81,7 @@ export default function ConnectForm() {
           value={apiKey}
           onChange={(event) => setApiKey(event.target.value)}
         />
-        <span className={styles.hint}>Kept in this browser tab only.</span>
+        <span className={styles.hint}>Not saved: enter it again after a reload.</span>
       </label>
 
       <div className={styles.actions}>

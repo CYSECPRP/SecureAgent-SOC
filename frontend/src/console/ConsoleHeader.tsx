@@ -18,10 +18,12 @@ type Props = {
   onOpenConnection: () => void;
   /** Called with false when the live backend cannot be reached. */
   onReachable?: (reachable: boolean) => void;
+  /** Called with true when the live backend refuses requests for a missing or wrong API key. */
+  onNeedsKey?: (needsKey: boolean) => void;
 };
 
 /** Top bar of the dashboard: back to the site, backend health, audit-log status and the data source. */
-export default function ConsoleHeader({ onOpenConnection, onReachable }: Props) {
+export default function ConsoleHeader({ onOpenConnection, onReachable, onNeedsKey }: Props) {
   const connection = useConnection();
   const [health, setHealth] = useState<HealthCheckResponse | null>(null);
   const [ledger, setLedger] = useState<LedgerVerification | null>(null);
@@ -43,9 +45,13 @@ export default function ConsoleHeader({ onOpenConnection, onReachable }: Props) 
       }
       try {
         const result = await verifyLedger();
-        if (active) setLedger(result);
-      } catch {
-        if (active) setLedger(null);
+        if (!active) return;
+        setLedger(result);
+        onNeedsKey?.(false);
+      } catch (error: any) {
+        if (!active) return;
+        setLedger(null);
+        onNeedsKey?.(error?.response?.status === 401);
       }
     };
 

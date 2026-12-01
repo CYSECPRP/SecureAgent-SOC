@@ -129,7 +129,7 @@ export default function ConnectionDialog({ open, onClose }: { open: boolean; onC
                 onChange={(event) => setApiKey(event.target.value)}
                 autoComplete="off"
               />
-              <span className={styles.hint}>Kept in this browser tab only.</span>
+              <span className={styles.hint}>Not saved: enter it again after a reload.</span>
             </label>
             <ol className={styles.steps}>
               <li>
