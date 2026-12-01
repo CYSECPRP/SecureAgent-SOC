@@ -1,0 +1,38 @@
+.visual,
+.line {
+  display: block;
+}
+
+.word {
+  display: inline-block;
+  margin: -0.08em -0.02em -0.12em;
+  padding: 0.08em 0.02em 0.12em;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.char {
+  display: inline-block;
+}
+
+.visual[data-revealed] .word {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visual[data-split='pending'] .char {
+    translate: 0 118%;
+  }
+
+  .visual[data-split='in'] .char {
+    animation: rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--split-delay, 0s) + var(--i, 0) * 16ms);
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 118%;
+  }
+}

@@ -1,8 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { AlertTriangle, Database, Settings2 } from 'lucide-react';
-import { Navbar } from '../components/Navbar';
-import { MobileTabs, NavTab, Sidebar, menuItems } from '../components/Sidebar';
-import { ConnectionDialog } from '../components/ConnectionDialog';
 import { DashboardPage } from '../pages/DashboardPage';
 import { AlertsPage } from '../pages/AlertsPage';
 import { IncidentDetailsPage } from '../pages/IncidentDetailsPage';
@@ -15,14 +11,17 @@ import { getCachedTriage, triageAlert } from '../api/client';
 import { describeBackend, setConnection, useConnection } from '../api/connection';
 import { loadSnapshot } from '../api/demo';
 import { navigate } from '../lib/router';
-
-const TABS = menuItems.map((item) => item.id);
+import { useDocumentTitle } from '../lib/useDocumentTitle';
+import { dashboardViews, site } from '../site/content';
+import ConnectionDialog from './ConnectionDialog';
+import ConsoleHeader from './ConsoleHeader';
+import { ConsoleNav, ConsoleTabs, TABS, type NavTab } from './ConsoleNav';
+import styles from './Console.module.css';
 
 /** "/dashboard/investigation/<alert id>" -> tab "investigation" and the alert id. */
 function parseConsolePath(path: string): { tab: NavTab; alertId?: string } {
   const [, tab, alertId] = path.split('/').filter(Boolean);
-  if (!tab) return { tab: 'dashboard' };
-  if (!TABS.includes(tab as NavTab)) return { tab: 'dashboard' };
+  if (!tab || !TABS.includes(tab as NavTab)) return { tab: 'dashboard' };
   return {
     tab: tab as NavTab,
     alertId: tab === 'investigation' && alertId ? decodeURIComponent(alertId) : undefined,
@@ -38,10 +37,8 @@ export const ConsoleApp: React.FC<{ path: string }> = ({ path }) => {
   const [reachable, setReachable] = useState(true);
   const [recordedAt, setRecordedAt] = useState<string | null>(null);
 
-  useEffect(() => {
-    const label = menuItems.find((item) => item.id === tab)?.short ?? 'Dashboard';
-    document.title = `${label} | SecureAgent-SOC dashboard`;
-  }, [tab]);
+  const label = dashboardViews.find((view) => view.tab === tab)?.short ?? 'Dashboard';
+  useDocumentTitle(`${label} — ${site.name} dashboard`);
 
   // A new data source means new data: forget the open incident and recheck reachability.
   useEffect(() => {
@@ -95,56 +92,47 @@ export const ConsoleApp: React.FC<{ path: string }> = ({ path }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 flex flex-col font-sans">
-      <Navbar onOpenConnection={() => setDialogOpen(true)} onReachable={setReachable} />
-      <MobileTabs currentTab={tab} />
-      <div className="flex-1 flex overflow-hidden">
-        <Sidebar currentTab={tab} />
-        <main className="flex-1 p-4 md:p-6 overflow-y-auto max-h-[calc(100vh-4rem)]">
-          {connection.mode === 'demo' && (
-            <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-950/20 px-4 py-3 text-xs text-amber-200">
-              <div className="flex items-start gap-2">
-                <Database className="w-4 h-4 shrink-0 mt-0.5 text-amber-300" />
+    <div className={styles.console}>
+      <ConsoleHeader onOpenConnection={() => setDialogOpen(true)} onReachable={setReachable} />
+      <ConsoleTabs currentTab={tab} />
+      <div className={styles.layout}>
+        <ConsoleNav currentTab={tab} />
+        <main id="main" tabIndex={-1} className={`${styles.main} console-main`}>
+          {connection.mode === 'demo' ? (
+            <div className={styles.banner}>
+              <p className={styles.bannerText}>
+                <span className={styles.bannerMark}>Rec</span>
                 <span>
-                  <b>Recorded demo.</b> Every screen shows real answers from the SecureAgent-SOC API for ten synthetic
-                  sample alerts
-                  {recordedAt ? ` (recorded ${new Date(recordedAt).toLocaleDateString()})` : ''}. Nothing here changes
-                  any data.
+                  Recorded demo · real API answers for ten synthetic alerts
+                  {recordedAt
+                    ? ` · ${new Date(recordedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
+                    : ''}
                 </span>
-              </div>
-              <button
-                onClick={() => setDialogOpen(true)}
-                className="shrink-0 px-3 py-1.5 rounded-lg border border-amber-500/40 hover:bg-amber-900/40 font-semibold"
-              >
-                Connect a live backend
+              </p>
+              <button type="button" className={styles.bannerButton} onClick={() => setDialogOpen(true)}>
+                Connect a live backend →
               </button>
             </div>
-          )}
-          {connection.mode === 'live' && !reachable && (
-            <div className="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-950/20 px-4 py-3 text-xs text-rose-200">
-              <div className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-300" />
+          ) : null}
+          {connection.mode === 'live' && !reachable ? (
+            <div className={styles.banner} data-kind="offline">
+              <p className={styles.bannerText}>
+                <span className={styles.bannerMark}>Off</span>
                 <span>
-                  Cannot reach the backend at <b>{describeBackend(connection)}</b>. Start it (Codespaces,{' '}
-                  <code>make dev</code> or the production stack) or look at the recorded demo.
+                  Cannot reach the backend at {describeBackend(connection)}. Start it (Codespaces, make dev or the
+                  production stack) or use the recorded demo.
                 </span>
-              </div>
-              <div className="flex gap-2 shrink-0">
-                <button
-                  onClick={() => setConnection({ mode: 'demo' })}
-                  className="px-3 py-1.5 rounded-lg bg-rose-500/20 border border-rose-500/40 hover:bg-rose-500/30 font-semibold"
-                >
+              </p>
+              <div className={styles.bannerActions}>
+                <button type="button" className={styles.bannerButton} onClick={() => setConnection({ mode: 'demo' })}>
                   Use demo data
                 </button>
-                <button
-                  onClick={() => setDialogOpen(true)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 flex items-center gap-1"
-                >
-                  <Settings2 className="w-3.5 h-3.5" /> Settings
+                <button type="button" className={styles.bannerButton} onClick={() => setDialogOpen(true)}>
+                  Settings
                 </button>
               </div>
             </div>
-          )}
+          ) : null}
 
           <div key={`${connection.mode}|${connection.apiBase}|${connection.apiKey ? 'key' : ''}`}>
             {tab === 'dashboard' && <DashboardPage onNavigateToAlerts={() => navigate('/dashboard/alerts')} />}
