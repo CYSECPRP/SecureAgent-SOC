@@ -95,11 +95,7 @@ export const ConsoleApp: React.FC<{ path: string }> = ({ path }) => {
 
   return (
     <div className={styles.console}>
-      <ConsoleHeader
-        onOpenConnection={() => setDialogOpen(true)}
-        onReachable={setReachable}
-        onNeedsKey={setNeedsKey}
-      />
+      <ConsoleHeader onOpenConnection={() => setDialogOpen(true)} onReachable={setReachable} onNeedsKey={setNeedsKey} />
       <ConsoleTabs currentTab={tab} />
       <div className={styles.layout}>
         <ConsoleNav currentTab={tab} />
