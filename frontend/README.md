@@ -5,7 +5,12 @@ A React + TypeScript single-page application with two parts:
 - **Project website** (`/`): what SecureAgent-SOC is, how it works, the safeguards, results, the dashboard views, the red-team lab and how to run it.
 - **Security Defense Console** (`/dashboard`): the analyst dashboard, built with Vite, styled with Tailwind CSS, with real-time WebSocket telemetry.
 
-Both share one design system, adapted from [cysecprp.github.io](https://cysecprp.github.io/): ink and paper with a single accent (red in the unlockable red-team mode), Big Shoulders Display, Geist and Geist Mono, GSAP scroll animation, Lenis smooth scrolling, a WebGL dither canvas and an in-page terminal (`help`, `alerts`, `triage 1`, `ledger`, `attack s3`, ...). The dashboard pages keep their Tailwind classes; `tailwind.config.js` maps their palette, fonts and corners onto the same design.
+Both share one minimal design system: black and grey surfaces, white text, Geist and Geist Mono, and colour only where it means something (muted red for critical, amber for high). Motion comes from GSAP (scroll reveals, a pinned "How it works" walkthrough, counters), Lenis smooth scrolling and three.js:
+
+- **Hero:** the agent swarm in 3D. Five specialist agents (Triage, Phishing, Malware, Threat intel, Critic) orbit the SOC core; clean alerts are triaged to a verdict, tainted ones stop at the input shield.
+- **Dashboard:** the same core reacts to the event feed, KPI cards count up and draw their charts, the network map is an interactive 3D view of the subnets, and the audit log checks its hash chain block by block.
+
+The in-page terminal stays (`help`, `alerts`, `triage 1`, `ledger`, `attack s3`, ...). Animations are skipped when the system asks for reduced motion; without WebGL the hero shows a still drawing of the swarm and the network map is left out. The dashboard pages keep their Tailwind classes; `tailwind.config.js` maps their palette and fonts onto the same design.
 
 Published on GitHub Pages: **https://cysecprp.github.io/SecureAgent-SOC/**
 
@@ -46,12 +51,13 @@ frontend/
 ├── src/
 │   ├── main.tsx                 # React entry point, style order
 │   ├── App.tsx                  # Routes: / (website), /dashboard/* (console), shared cursor and terminal
-│   ├── index.css                # Tailwind, the dashboard's accent variables and typography
-│   ├── styles/global.css        # Design tokens, viewport frame, CRT lines, reveals
+│   ├── index.css                # Tailwind, the dashboard's accent variables, typography and dashboard motion
+│   ├── styles/global.css        # Design tokens, layout, reveals
 │   ├── site/                    # HomePage, NotFoundPage and all website text (content.ts)
-│   ├── sections/                # Website sections: Hero, Marquee, About, Stack, Safeguards, Results, Dashboard, Lab, Run
-│   ├── console/                 # Dashboard shell: ConsoleApp, header, index, data-source dialog
-│   ├── lib/                     # Router, GSAP + Lenis setup, boot screen, flags, magnify, scramble, stores
+│   ├── sections/                # Website sections: Hero, HowItWorks, Safeguards, Results, Dashboard, Run
+│   ├── console/                 # Dashboard shell: ConsoleApp, header, nav, data-source dialog
+│   │   └── fx/                  # Dashboard motion: counters, sparklines, demo replay, typed text, hash-chain check
+│   ├── lib/                     # Router, GSAP + Lenis setup, boot screen, scramble, stores
 │   ├── api/
 │   │   ├── client.ts            # Axios API client (all backend calls)
 │   │   ├── connection.ts        # Live/demo mode, API address and key
@@ -59,22 +65,22 @@ frontend/
 │   │   ├── websocket.ts         # Live event feed
 │   │   └── types.ts             # TypeScript interfaces for API responses
 │   ├── components/
-│   │   ├── layout/              # Header, Footer, Preloader, Cursor, scroll progress, toasts
-│   │   ├── ui/                  # Button, Chip, Counter, SplitText, ScrambleText, MagnifyText, ...
-│   │   ├── visuals/             # Dither shader (WebGL worker), globe, ridges, packet burst, dashboard covers
+│   │   ├── layout/              # Header, Footer, Preloader, Cursor, scroll progress, floating controls
+│   │   ├── ui/                  # Button, Chip, Counter, SplitText, ScrambleText, ...
+│   │   ├── visuals/             # agent-core/ (3D hero), network-map/ (3D network map), pipeline, dashboard cover
 │   │   ├── terminal/            # The in-page terminal and its commands
-│   │   └── ...                  # Dashboard widgets: MetricCard, EvidenceDAG, CritiqueDebate, AutonomyGateBar
+│   │   └── ...                  # Dashboard widgets: EvidenceDAG, CritiqueDebate, AutonomyGateBar
 │   └── pages/
-│       ├── DashboardPage.tsx    # Security overview with KPI cards
+│       ├── DashboardPage.tsx    # Overview: 3D agent core, animated KPI cards, recent events, activity feed
 │       ├── AlertsPage.tsx       # Live security alerts feed
 │       ├── IncidentDetailsPage.tsx # Incident investigation & XAI-DAG
 │       ├── RulesPage.tsx        # Detection rule management
-│       ├── TopologyPage.tsx     # Network topology visualization
+│       ├── TopologyPage.tsx     # 3D network map and attack path checker
 │       └── LedgerPage.tsx       # Tamper-proof audit log viewer
 ├── Dockerfile                   # Production image: the built site served by Caddy
 ├── package.json                 # Dependencies & scripts
 ├── vite.config.ts               # Base path, API proxy, font preloads, GitHub Pages route copies
-├── tailwind.config.js           # Dashboard palette, fonts and square corners from the site design
+├── tailwind.config.js           # Dashboard palette and fonts from the site design
 ├── tsconfig.json                # TypeScript configuration
 └── index.html                   # HTML shell
 ```
@@ -83,18 +89,18 @@ frontend/
 
 ## Tech Stack
 
-| Component       | Technology                                                                    | Purpose                             |
-| --------------- | ----------------------------------------------------------------------------- | ----------------------------------- |
-| Framework       | React 18                                                                      | Component-based UI                  |
-| Language        | TypeScript 5.7                                                                | Type safety                         |
-| Build Tool      | Vite 6.1                                                                      | Fast HMR dev server                 |
-| Styling         | CSS Modules + Tailwind CSS 3.4                                                | Website sections; dashboard pages   |
-| Motion          | GSAP 3 (ScrollTrigger), Lenis                                                 | Scroll animation, smooth scrolling  |
-| Graphics        | WebGL (worker), Canvas 2D, d3-geo                                             | Dither shader, ridges, dotted globe |
-| Graph Rendering | @xyflow/react (React Flow)                                                    | XAI reasoning DAG visualization     |
-| HTTP Client     | Axios                                                                         | Backend API communication           |
-| Icons           | Lucide React + inline SVG                                                     | Dashboard and website icons         |
-| Fonts           | Big Shoulders Display, Geist, Geist Mono, Unbounded (Fontsource, self-hosted) | Display, text, labels, wordmark     |
+| Component       | Technology                                  | Purpose                                   |
+| --------------- | ------------------------------------------- | ----------------------------------------- |
+| Framework       | React 18                                    | Component-based UI                        |
+| Language        | TypeScript 7.0                              | Type safety                               |
+| Build Tool      | Vite 8                                      | Fast HMR dev server                       |
+| Styling         | CSS Modules + Tailwind CSS 3.4              | Website sections; dashboard pages         |
+| Motion          | GSAP 3 (ScrollTrigger), Lenis               | Scroll animation, counters, smooth scroll |
+| 3D              | three.js (WebGL)                            | Agent swarm hero, 3D network map          |
+| Graph Rendering | @xyflow/react (React Flow)                  | XAI reasoning DAG visualization           |
+| HTTP Client     | Axios                                       | Backend API communication                 |
+| Icons           | Lucide React + inline SVG                   | Dashboard and website icons               |
+| Fonts           | Geist, Geist Mono (Fontsource, self-hosted) | Text and headings; labels, data and code  |
 
 ---
 
@@ -102,10 +108,11 @@ frontend/
 
 ### 🏠 Dashboard (`DashboardPage.tsx`)
 
-- **KPI Cards** — Active alerts, mean triage time, containment rate, auto-close rate
-- **Alert severity distribution** breakdown
-- **System health indicators** — Backend, Redis, Qdrant, OPA, LLM status
-- Quick navigation to alerts feed
+- **Live agent core** — The 3D agent swarm from the website, reacting to each incoming event
+- **KPI cards** — Monitored security events, untrusted inputs isolated, evidence grounding and signed audit records, with counters and small charts that animate in
+- **Recent security events** with severity and risk (τ) bars
+- **Activity feed** — The live WebSocket feed, or a replay of the recorded run in demo mode
+- **System health** in the top bar — Database, queues, memory and audit log status
 
 ### 🔔 Alerts (`AlertsPage.tsx`)
 
@@ -117,7 +124,7 @@ frontend/
 
 ### 🔍 Investigation (`IncidentDetailsPage.tsx`)
 
-- **XAI Reasoning DAG** — Interactive React Flow graph showing evidence → claim → critique → verdict chain
+- **XAI Reasoning DAG** — Interactive React Flow graph showing evidence → claim → critique → verdict chain; nodes appear in order
 - **Evidence panel** — All collected evidence nodes with tool provenance
 - **Agent debate transcript** — Full critique/rebuttal history
 - **Analyst feedback** — CONFIRM or OVERRIDE verdict with comments
@@ -125,20 +132,22 @@ frontend/
 
 ### 📜 Rules (`RulesPage.tsx`)
 
-- **Generated rules list** with syntax highlighting
+- **Generated rules list** with syntax highlighting; a newly generated rule types out
 - **Backtest results** — True/false positive counts, coverage scores
 - **Deploy workflow** — Push validated rules to Sigma/Suricata/YARA engines
 
 ### 🗺️ Topology (`TopologyPage.tsx`)
 
-- **Network topology visualization** — Hosts, subnets, firewall rules
-- **Path validation tool** — Test attack paths between any two hosts
+- **3D network map** — Subnets as platforms and hosts sized by criticality; drag to turn it, click a host to pick it
+- **Path validation tool** — Test attack paths between any two hosts; the map animates the verified route or shows where the connection is blocked
+- **Recorded paths** — One-click examples in demo mode
 - Displays N1 SSE validation results
 
 ### 🔐 Ledger (`LedgerPage.tsx`)
 
 - **Evidence ledger viewer** — Signed entries with hash chain
 - **Chain verification** — One-click full integrity verification
+- **Hash chain** — Checks in the browser, block by block, that every entry stores the hash of the one before it
 - Shows Ed25519 signatures, SHA-256 hashes, entry timestamps
 
 ---
@@ -166,14 +175,11 @@ VITE_BASE=/SecureAgent-SOC/ VITE_DEFAULT_MODE=demo npm run build && npx vite pre
 
 ## Custom Theme
 
-The SOC-specific dark color palette in `tailwind.config.js`:
+`tailwind.config.js` maps the dashboard's Tailwind colour names onto the grey and black design:
 
-| Token         | Color      | Hex       | Usage                         |
-| ------------- | ---------- | --------- | ----------------------------- |
-| `soc-bg`      | Near-black | `#030712` | Page background               |
-| `soc-surface` | Dark slate | `#0f172a` | Card backgrounds              |
-| `soc-cyan`    | Cyan       | `#06b6d4` | Primary accent, active states |
-| `soc-emerald` | Green      | `#10b981` | Success, verified, benign     |
-| `soc-rose`    | Red        | `#f43f5e` | Critical, malicious, errors   |
-| `soc-amber`   | Amber      | `#f59e0b` | Warnings, suspicious          |
-| `soc-purple`  | Purple     | `#a855f7` | AI/LLM indicators             |
+| Tailwind colour   | Becomes                                                | Usage                               |
+| ----------------- | ------------------------------------------------------ | ----------------------------------- |
+| `slate`, `purple` | Neutral greys, `#fafafa` to `#0a0a0a`                  | Surfaces, borders, text             |
+| `cyan`, `emerald` | Bright greys up to white (`--accent-*` in `index.css`) | Highlights, active states, verified |
+| `rose`            | Muted red, `#e5636a` at 400                            | Critical, malicious, errors         |
+| `amber`           | Muted amber, `#d6a24a` at 400                          | High, suspicious, needs review      |
