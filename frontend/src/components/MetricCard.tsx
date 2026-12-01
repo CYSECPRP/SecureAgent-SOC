@@ -37,7 +37,9 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   };
 
   return (
-    <div className={`p-4 rounded-xl border backdrop-blur-md transition-all duration-300 hover:scale-[1.01] ${variantStyles[variant]}`}>
+    <div
+      className={`p-4 rounded-xl border backdrop-blur-md transition-all duration-300 hover:scale-[1.01] ${variantStyles[variant]}`}
+    >
       <div className="flex items-center justify-between">
         <span className="text-xs uppercase font-medium tracking-wider text-slate-400">{title}</span>
         <div className={`p-2 rounded-lg border ${iconBgStyles[variant]}`}>
@@ -56,4 +58,3 @@ export const MetricCard: React.FC<MetricCardProps> = ({
     </div>
   );
 };
-

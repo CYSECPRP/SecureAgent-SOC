@@ -114,7 +114,7 @@ export const AutonomyGateBar: React.FC<AutonomyGateBarProps> = ({ evaluation }) 
         <div className="p-2.5 rounded-lg bg-slate-950/60 border border-slate-800/80">
           <div className="text-slate-400 text-[11px]">AI Reliability Rating</div>
           <div className="text-sm font-bold text-white mt-0.5 font-mono">
-            {(breakdown.raw_trust).toFixed(2)}{' '}
+            {breakdown.raw_trust.toFixed(2)}{' '}
             <span className="text-[10px] text-slate-400 font-normal font-sans">(40% Weight)</span>
           </div>
         </div>
@@ -152,4 +152,3 @@ export const AutonomyGateBar: React.FC<AutonomyGateBarProps> = ({ evaluation }) 
     </div>
   );
 };
-

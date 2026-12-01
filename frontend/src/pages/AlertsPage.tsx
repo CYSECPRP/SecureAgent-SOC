@@ -1,14 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  BellRing,
-  Filter,
-  Play,
-  Flame,
-  Search,
-  ExternalLink,
-  CheckCircle2,
-  AlertTriangle,
-} from 'lucide-react';
+import { BellRing, Filter, Play, Flame, Search, ExternalLink, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { getAlerts, triageAlert } from '../api/client';
 import { Alert, TriageResponse } from '../api/types';
 
@@ -18,11 +9,16 @@ interface AlertsPageProps {
 
 const formatSource = (source: string) => {
   switch (source?.toLowerCase()) {
-    case 'wazuh': return 'Host Logs';
-    case 'suricata': return 'Network Traffic';
-    case 'email': return 'Email';
-    case 'lanl': return 'Auth Logs';
-    default: return source ? source.toUpperCase() : 'Security Log';
+    case 'wazuh':
+      return 'Host Logs';
+    case 'suricata':
+      return 'Network Traffic';
+    case 'email':
+      return 'Email';
+    case 'lanl':
+      return 'Auth Logs';
+    default:
+      return source ? source.toUpperCase() : 'Security Log';
   }
 };
 
@@ -159,8 +155,8 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onSelectIncident }) => {
                           alert.severity === 'critical'
                             ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40'
                             : alert.severity === 'high'
-                            ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
-                            : 'bg-slate-800 text-slate-300'
+                              ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
+                              : 'bg-slate-800 text-slate-300'
                         }`}
                       >
                         {alert.severity.toUpperCase()}
@@ -174,23 +170,26 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onSelectIncident }) => {
                               alert.taint_score >= 0.8
                                 ? 'bg-rose-500'
                                 : alert.taint_score >= 0.4
-                                ? 'bg-amber-500'
-                                : 'bg-emerald-500'
+                                  ? 'bg-amber-500'
+                                  : 'bg-emerald-500'
                             }`}
                             style={{ width: `${alert.taint_score * 100}%` }}
                           />
                         </div>
-                        <span className={alert.taint_score >= 0.4 ? 'text-amber-400 font-bold font-mono' : 'text-slate-400 font-mono'}>
+                        <span
+                          className={
+                            alert.taint_score >= 0.4 ? 'text-amber-400 font-bold font-mono' : 'text-slate-400 font-mono'
+                          }
+                        >
                           {alert.taint_score.toFixed(2)}
                         </span>
                       </div>
                     </td>
                     <td className="py-3 px-4 font-mono">
-                      {alert.source_ip || 'External Origin'} &rarr; {alert.destination_ip || alert.hostname || 'Internal Asset'}
+                      {alert.source_ip || 'External Origin'} &rarr;{' '}
+                      {alert.destination_ip || alert.hostname || 'Internal Asset'}
                     </td>
-                    <td className="py-3 px-4 text-slate-400">
-                      {new Date(alert.created_at).toLocaleTimeString()}
-                    </td>
+                    <td className="py-3 px-4 text-slate-400">{new Date(alert.created_at).toLocaleTimeString()}</td>
                     <td className="py-3 px-4 text-right">
                       <button
                         onClick={() => handleTriage(alert.id)}
@@ -211,4 +210,3 @@ export const AlertsPage: React.FC<AlertsPageProps> = ({ onSelectIncident }) => {
     </div>
   );
 };
-

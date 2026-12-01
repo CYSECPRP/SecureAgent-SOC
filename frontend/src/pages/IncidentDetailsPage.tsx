@@ -184,11 +184,10 @@ export const IncidentDetailsPage: React.FC<IncidentDetailsPageProps> = ({ triage
             Human Reviewer Action
           </span>
           <span className="text-xs text-slate-300">
-            Confirming increases AI trust rating (<span className="text-emerald-400">+0.02</span>). Overriding marks false alarm and adjusts learning model (<span className="text-rose-400">-0.20</span>).
+            Confirming increases AI trust rating (<span className="text-emerald-400">+0.02</span>). Overriding marks
+            false alarm and adjusts learning model (<span className="text-rose-400">-0.20</span>).
           </span>
-          {feedbackStatus && (
-            <span className="block mt-1 text-xs text-emerald-400 font-mono">{feedbackStatus}</span>
-          )}
+          {feedbackStatus && <span className="block mt-1 text-xs text-emerald-400 font-mono">{feedbackStatus}</span>}
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -241,11 +240,26 @@ export const IncidentDetailsPage: React.FC<IncidentDetailsPageProps> = ({ triage
 
       {/* Stage-by-Stage Execution Runtime Breakdown */}
       {[
-        { title: 'Fast Triage Execution Runtime (<0.2s Path)', timings: execution_timings, barColor: 'bg-cyan-500', textColor: 'text-cyan-400', pillClass: 'bg-cyan-950/60 border-cyan-500/40 text-cyan-300' },
-        { title: 'Background Multi-Agent LLM Swarm Runtime', timings: swarm_timings, barColor: 'bg-purple-500', textColor: 'text-purple-400', pillClass: 'bg-purple-950/60 border-purple-500/40 text-purple-300' },
+        {
+          title: 'Fast Triage Execution Runtime (<0.2s Path)',
+          timings: execution_timings,
+          barColor: 'bg-cyan-500',
+          textColor: 'text-cyan-400',
+          pillClass: 'bg-cyan-950/60 border-cyan-500/40 text-cyan-300',
+        },
+        {
+          title: 'Background Multi-Agent LLM Swarm Runtime',
+          timings: swarm_timings,
+          barColor: 'bg-purple-500',
+          textColor: 'text-purple-400',
+          pillClass: 'bg-purple-950/60 border-purple-500/40 text-purple-300',
+        },
       ].map(({ title, timings, barColor, textColor, pillClass }) =>
         timings ? (
-          <div key={title} className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur-md space-y-4">
+          <div
+            key={title}
+            className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur-md space-y-4"
+          >
             <div className="flex items-center justify-between pb-2 border-b border-slate-800">
               <div className="flex items-center gap-2 text-sm font-semibold text-white">
                 <Clock className={`w-4 h-4 ${textColor}`} />
@@ -260,14 +274,14 @@ export const IncidentDetailsPage: React.FC<IncidentDetailsPageProps> = ({ triage
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {Object.entries(timings.stages_ms || {}).map(([stage, ms]) => {
-                const pct = timings.total_ms > 0
-                  ? Math.min(100, (ms / timings.total_ms) * 100)
-                  : 0;
+                const pct = timings.total_ms > 0 ? Math.min(100, (ms / timings.total_ms) * 100) : 0;
                 return (
                   <div key={stage} className="p-3 rounded-lg bg-slate-950/80 border border-slate-800/80 space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-mono">
                       <span className="text-slate-300">{stage}</span>
-                      <span className={`${textColor} font-semibold`}>{ms.toFixed(2)} ms ({pct.toFixed(1)}%)</span>
+                      <span className={`${textColor} font-semibold`}>
+                        {ms.toFixed(2)} ms ({pct.toFixed(1)}%)
+                      </span>
                     </div>
                     <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                       <div className={`h-full ${barColor} rounded-full`} style={{ width: `${Math.max(2, pct)}%` }} />
@@ -277,9 +291,8 @@ export const IncidentDetailsPage: React.FC<IncidentDetailsPageProps> = ({ triage
               })}
             </div>
           </div>
-        ) : null
+        ) : null,
       )}
     </div>
   );
 };
-

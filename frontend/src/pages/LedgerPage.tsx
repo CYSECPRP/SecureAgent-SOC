@@ -24,14 +24,22 @@ const formatLedgerAction = (action: string) => {
 
 const formatAgentId = (agentId: string) => {
   switch (agentId) {
-    case 'triage_agent': return 'AI Investigation Agent';
-    case 'critique_agent': return 'Independent Review Agent';
-    case 'phishing_agent': return 'Phishing Specialist Agent';
-    case 'malware_agent': return 'Malware Specialist Agent';
-    case 'threat_intel_agent': return 'Threat Intel Agent';
-    case 'lead_analyst': return 'Lead Security Reviewer';
-    case 'orchestrator': return 'Defense Coordinator';
-    default: return agentId ? agentId.replace(/_/g, ' ') : 'System';
+    case 'triage_agent':
+      return 'AI Investigation Agent';
+    case 'critique_agent':
+      return 'Independent Review Agent';
+    case 'phishing_agent':
+      return 'Phishing Specialist Agent';
+    case 'malware_agent':
+      return 'Malware Specialist Agent';
+    case 'threat_intel_agent':
+      return 'Threat Intel Agent';
+    case 'lead_analyst':
+      return 'Lead Security Reviewer';
+    case 'orchestrator':
+      return 'Defense Coordinator';
+    default:
+      return agentId ? agentId.replace(/_/g, ' ') : 'System';
   }
 };
 
@@ -79,7 +87,8 @@ export const LedgerPage: React.FC = () => {
           </div>
           <div>
             <h2 className="text-sm font-bold text-emerald-400 font-sans tracking-wide">
-              AUDIT LOG INTEGRITY: {ledgerVerification?.is_valid ? '100% VERIFIED (UNTOUCHED)' : 'AUDIT VERIFICATION FAILED'}
+              AUDIT LOG INTEGRITY:{' '}
+              {ledgerVerification?.is_valid ? '100% VERIFIED (UNTOUCHED)' : 'AUDIT VERIFICATION FAILED'}
             </h2>
             <p className="text-xs text-slate-300 mt-0.5">
               Initial Entry Verified &bull; Continuous Chain Links Verified &bull; Digital Signatures Validated
@@ -104,7 +113,9 @@ export const LedgerPage: React.FC = () => {
             <Hash className="w-4 h-4 text-cyan-400" />
             <span>Audit Entry Explorer (Recent 30 Entries)</span>
           </h2>
-          <span className="text-xs text-slate-400 font-sans">Initial Entry &rarr; Entry #{totalCount > 0 ? totalCount - 1 : 0}</span>
+          <span className="text-xs text-slate-400 font-sans">
+            Initial Entry &rarr; Entry #{totalCount > 0 ? totalCount - 1 : 0}
+          </span>
         </div>
 
         <div className="space-y-3 text-xs">
@@ -155,4 +166,3 @@ export const LedgerPage: React.FC = () => {
     </div>
   );
 };
-

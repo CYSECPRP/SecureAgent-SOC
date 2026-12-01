@@ -56,7 +56,8 @@ export const TopologyPage: React.FC = () => {
           <span>Network Asset Map &amp; Attack Path Checker</span>
         </h1>
         <p className="text-xs text-slate-400 mt-0.5">
-          Verifies whether network connections between computers are physically possible according to network architecture
+          Verifies whether network connections between computers are physically possible according to network
+          architecture
         </p>
       </div>
 
@@ -137,21 +138,30 @@ export const TopologyPage: React.FC = () => {
 
       {/* Enterprise Subnets & Hosts Inventory */}
       <div className="space-y-3">
-        <h2 className="text-sm font-semibold text-white">System Asset &amp; Server Inventory ({topology?.total_hosts || 0} Devices)</h2>
+        <h2 className="text-sm font-semibold text-white">
+          System Asset &amp; Server Inventory ({topology?.total_hosts || 0} Devices)
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs font-sans">
           {topology?.hosts?.map((host: any) => (
             <div key={host.ip} className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 space-y-2">
               <div className="flex items-center justify-between pb-1.5 border-b border-slate-800 font-mono">
                 <span className="font-bold text-cyan-300">{host.hostname}</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">
-                  {host.subnet}
-                </span>
+                <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">{host.subnet}</span>
               </div>
               <div className="text-slate-400 text-[11px] space-y-0.5">
-                <div>IP: <span className="text-slate-200 font-mono">{host.ip}</span></div>
-                <div>OS: <span className="text-slate-200">{host.os}</span></div>
-                <div>System Importance Level: <span className="text-amber-400 font-bold font-mono">{host.criticality}</span></div>
-                <div>Active Network Ports: <span className="text-slate-200 font-mono">{host.open_ports.join(', ')}</span></div>
+                <div>
+                  IP: <span className="text-slate-200 font-mono">{host.ip}</span>
+                </div>
+                <div>
+                  OS: <span className="text-slate-200">{host.os}</span>
+                </div>
+                <div>
+                  System Importance Level:{' '}
+                  <span className="text-amber-400 font-bold font-mono">{host.criticality}</span>
+                </div>
+                <div>
+                  Active Network Ports: <span className="text-slate-200 font-mono">{host.open_ports.join(', ')}</span>
+                </div>
               </div>
             </div>
           ))}
@@ -160,4 +170,3 @@ export const TopologyPage: React.FC = () => {
     </div>
   );
 };
-

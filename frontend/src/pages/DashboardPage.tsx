@@ -1,14 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ShieldAlert,
-  Flame,
-  CheckCircle2,
-  Clock,
-  Terminal,
-  Activity,
-  Layers,
-  Lock,
-} from 'lucide-react';
+import { ShieldAlert, Flame, CheckCircle2, Clock, Terminal, Activity, Layers, Lock } from 'lucide-react';
 import { MetricCard } from '../components/MetricCard';
 import { getAlerts, getAlertsCount, verifyLedger } from '../api/client';
 import { Alert, LedgerVerification } from '../api/types';
@@ -17,11 +8,16 @@ import { useConnection } from '../api/connection';
 
 const formatSource = (source: string) => {
   switch (source?.toLowerCase()) {
-    case 'wazuh': return 'Host Logs';
-    case 'suricata': return 'Network Traffic';
-    case 'email': return 'Email';
-    case 'lanl': return 'Auth Logs';
-    default: return source ? source.toUpperCase() : 'Security Log';
+    case 'wazuh':
+      return 'Host Logs';
+    case 'suricata':
+      return 'Network Traffic';
+    case 'email':
+      return 'Email';
+    case 'lanl':
+      return 'Auth Logs';
+    default:
+      return source ? source.toUpperCase() : 'Security Log';
   }
 };
 
@@ -77,8 +73,8 @@ export const DashboardPage: React.FC<{ onNavigateToAlerts: () => void }> = ({ on
             </span>
           </h1>
           <p className="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
-            AI Defense Agent Team protected by 5 Core Defense Safeguards:
-            Network Asset Verification, Two-Way Critique Review, Real-Time Guardrail Watchdog, Tamper-Proof Audit Log, and Automated Detection Rules.
+            AI Defense Agent Team protected by 5 Core Defense Safeguards: Network Asset Verification, Two-Way Critique
+            Review, Real-Time Guardrail Watchdog, Tamper-Proof Audit Log, and Automated Detection Rules.
           </p>
         </div>
         <button
@@ -142,28 +138,29 @@ export const DashboardPage: React.FC<{ onNavigateToAlerts: () => void }> = ({ on
                 <div key={alert.id} className="py-2.5 flex items-center justify-between text-xs">
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] text-cyan-300 font-bold">{formatSource(alert.source)}</span>
+                      <span className="font-mono text-[11px] text-cyan-300 font-bold">
+                        {formatSource(alert.source)}
+                      </span>
                       <span
                         className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${
                           alert.severity === 'critical'
                             ? 'bg-rose-500/20 text-rose-400'
                             : alert.severity === 'high'
-                            ? 'bg-amber-500/20 text-amber-400'
-                            : 'bg-slate-800 text-slate-300'
+                              ? 'bg-amber-500/20 text-amber-400'
+                              : 'bg-slate-800 text-slate-300'
                         }`}
                       >
                         {alert.severity.toUpperCase()}
                       </span>
                     </div>
                     <div className="text-slate-400 font-mono text-[11px]">
-                      {alert.source_ip || 'External Origin'} &rarr; {alert.destination_ip || alert.hostname || 'Internal Asset'}
+                      {alert.source_ip || 'External Origin'} &rarr;{' '}
+                      {alert.destination_ip || alert.hostname || 'Internal Asset'}
                     </div>
                   </div>
                   <div className="text-right font-mono">
                     <div className="text-xs text-amber-400">Risk Score: {alert.taint_score.toFixed(2)}</div>
-                    <div className="text-[10px] text-slate-400">
-                      {new Date(alert.created_at).toLocaleTimeString()}
-                    </div>
+                    <div className="text-[10px] text-slate-400">{new Date(alert.created_at).toLocaleTimeString()}</div>
                   </div>
                 </div>
               ))}
@@ -222,4 +219,3 @@ export const DashboardPage: React.FC<{ onNavigateToAlerts: () => void }> = ({ on
     </div>
   );
 };
-

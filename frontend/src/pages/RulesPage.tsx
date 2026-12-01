@@ -5,11 +5,16 @@ import { GeneratedRule } from '../api/types';
 
 const formatApprovalStatus = (st: string) => {
   switch (st) {
-    case 'PENDING_APPROVAL': return 'Pending Human Review';
-    case 'APPROVED_FOR_DEPLOYMENT': return 'Approved for Sensor Deployment';
-    case 'DEPLOYED': return 'Active & Deployed to Sensors';
-    case 'REJECTED': return 'Rejected';
-    default: return st;
+    case 'PENDING_APPROVAL':
+      return 'Pending Human Review';
+    case 'APPROVED_FOR_DEPLOYMENT':
+      return 'Approved for Sensor Deployment';
+    case 'DEPLOYED':
+      return 'Active & Deployed to Sensors';
+    case 'REJECTED':
+      return 'Rejected';
+    default:
+      return st;
   }
 };
 
@@ -71,7 +76,8 @@ export const RulesPage: React.FC = () => {
           <span>Automated Detection Rule Generator &amp; Historical Testing</span>
         </h1>
         <p className="text-xs text-slate-400 mt-0.5">
-          Automatically create detection rules from security incidents and test against historical logs to prevent false alarms
+          Automatically create detection rules from security incidents and test against historical logs to prevent false
+          alarms
         </p>
       </div>
 
@@ -99,7 +105,11 @@ export const RulesPage: React.FC = () => {
                       ruleType === t ? 'bg-purple-500/20 text-purple-400' : 'text-slate-400 hover:text-white'
                     }`}
                   >
-                    {t === 'sigma' ? 'System Logs (Sigma)' : t === 'suricata' ? 'Network (Suricata)' : 'File Pattern (YARA)'}
+                    {t === 'sigma'
+                      ? 'System Logs (Sigma)'
+                      : t === 'suricata'
+                        ? 'Network (Suricata)'
+                        : 'File Pattern (YARA)'}
                   </button>
                 ))}
               </div>
@@ -148,15 +158,21 @@ export const RulesPage: React.FC = () => {
                 </div>
                 <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex justify-between items-center">
                   <span className="text-slate-400">Tested Past Logs:</span>
-                  <span className="text-white font-bold font-mono">{generatedRule.backtest_total_events.toLocaleString()} events</span>
+                  <span className="text-white font-bold font-mono">
+                    {generatedRule.backtest_total_events.toLocaleString()} events
+                  </span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex justify-between items-center">
                   <span className="text-slate-400">False Alarm Rate:</span>
-                  <span className="text-emerald-400 font-bold font-mono">{(generatedRule.backtest_fpr * 100).toFixed(2)}%</span>
+                  <span className="text-emerald-400 font-bold font-mono">
+                    {(generatedRule.backtest_fpr * 100).toFixed(2)}%
+                  </span>
                 </div>
                 <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex justify-between items-center">
                   <span className="text-slate-400">Approval Status:</span>
-                  <span className="text-purple-400 font-bold font-sans">{formatApprovalStatus(generatedRule.status)}</span>
+                  <span className="text-purple-400 font-bold font-sans">
+                    {formatApprovalStatus(generatedRule.status)}
+                  </span>
                 </div>
                 {generatedRule.execution_timings && (
                   <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex justify-between items-center">
@@ -189,9 +205,7 @@ export const RulesPage: React.FC = () => {
               </button>
 
               {deployStatus && (
-                <div className="text-[11px] text-emerald-400 font-mono text-center pt-1">
-                  {deployStatus}
-                </div>
+                <div className="text-[11px] text-emerald-400 font-mono text-center pt-1">{deployStatus}</div>
               )}
             </div>
           </div>
@@ -200,4 +214,3 @@ export const RulesPage: React.FC = () => {
     </div>
   );
 };
-

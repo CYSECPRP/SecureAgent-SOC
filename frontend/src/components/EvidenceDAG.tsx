@@ -1,12 +1,5 @@
 import React, { useMemo } from 'react';
-import {
-  ReactFlow,
-  Background,
-  Controls,
-  Node,
-  Edge,
-  MarkerType,
-} from '@xyflow/react';
+import { ReactFlow, Background, Controls, Node, Edge, MarkerType } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { CheckCircle2, AlertOctagon, GitCommit } from 'lucide-react';
 import { XAIDAG } from '../api/types';
@@ -47,7 +40,9 @@ export const EvidenceDAG: React.FC<EvidenceDAGProps> = ({ xaiDag }) => {
     return (
       <div className="h-[480px] rounded-xl border border-slate-800 bg-slate-900/30 flex flex-col items-center justify-center text-slate-400 text-sm gap-2">
         <GitCommit className="w-8 h-8 text-slate-600 animate-pulse" />
-        <span>No visual investigation workflow generated yet. Select or investigate an incident to display the flow.</span>
+        <span>
+          No visual investigation workflow generated yet. Select or investigate an incident to display the flow.
+        </span>
       </div>
     );
   }
@@ -132,9 +127,7 @@ export const EvidenceDAG: React.FC<EvidenceDAGProps> = ({ xaiDag }) => {
       {/* Evidence Grounding Score (EGS) Bar */}
       <div className="px-5 py-3 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="text-xs font-semibold text-slate-300">
-            Evidence &amp; Findings Verification Flow
-          </div>
+          <div className="text-xs font-semibold text-slate-300">Evidence &amp; Findings Verification Flow</div>
           <span className="text-[10px] font-sans text-slate-400">
             Verification Check: Every finding must cite verified proof
           </span>
@@ -167,4 +160,3 @@ export const EvidenceDAG: React.FC<EvidenceDAGProps> = ({ xaiDag }) => {
     </div>
   );
 };
-
