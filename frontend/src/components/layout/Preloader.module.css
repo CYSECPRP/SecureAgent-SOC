@@ -2,29 +2,40 @@
   position: fixed;
   inset: 0;
   z-index: 150;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: calc(var(--frame) + 24px) calc(var(--frame) + var(--gutter));
-  background: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 24px var(--gutter);
+  background: radial-gradient(ellipse at center, #111111, var(--ink) 60%);
   color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
-.row {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
+.center {
+  display: grid;
+  gap: 28px;
+  width: min(360px, 100%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  animation: spin 2.4s var(--ease-out) infinite;
 }
 
 .lines {
   display: grid;
-  gap: 10px;
-  width: min(420px, 100%);
-  margin: 0 auto;
+  gap: 8px;
+  color: var(--paper-60);
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 
 .line {
@@ -40,40 +51,45 @@
 }
 
 .ok {
-  color: var(--accent);
+  color: var(--paper);
   opacity: 0;
-}
-
-.line::after {
-  content: '_';
-  margin-left: auto;
-  color: var(--accent);
-  animation: caret 0.8s steps(2, jump-none) infinite;
-}
-
-.line[data-done='true']::after {
-  display: none;
 }
 
 .line[data-done='true'] .ok {
   opacity: 1;
 }
 
-.bottom {
-  align-items: flex-end;
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.track {
+  flex: 1;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line-strong);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--paper);
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
 .counter {
-  font-family: var(--font-display);
-  font-size: clamp(96px, 16vw, 220px);
-  font-weight: 300;
-  line-height: 0.8;
-  letter-spacing: -0.02em;
+  color: var(--paper-60);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes caret {
-  50% {
-    opacity: 0;
+@keyframes spin {
+  to {
+    rotate: 360deg;
   }
 }
 

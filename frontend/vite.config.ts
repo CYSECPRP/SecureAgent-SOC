@@ -28,7 +28,7 @@ const spaPages = (): Plugin => ({
 });
 
 // The app renders text before CSS-discovered fonts arrive; preloading them stops the hero shifting when they swap in.
-const PRELOADED_FONTS = ['big-shoulders-display', 'geist', 'geist-mono', 'unbounded'];
+const PRELOADED_FONTS = ['geist', 'geist-mono'];
 
 const preloadFonts = (base: string): Plugin => ({
   name: 'preload-fonts',
@@ -66,6 +66,8 @@ export default defineConfig(({ mode }) => {
     build: {
       // Fonts stay separate files so they can be preloaded.
       assetsInlineLimit: (filePath: string) => (/\.(woff2?|ttf|otf)$/i.test(filePath) ? false : undefined),
+      // The three.js scene (~560 kB) is its own chunk, loaded only when a WebGL visual mounts.
+      chunkSizeWarningLimit: 600,
     },
     server: {
       port: vitePort,

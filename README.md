@@ -80,7 +80,7 @@ The full module guide, API reference and settings are in the [technical guide](d
 
 ## Website
 
-**[cysecprp.github.io/SecureAgent-SOC](https://cysecprp.github.io/SecureAgent-SOC/)** is the project website: what the system does, how it works, the safeguards, results, team and documents, plus the full analyst dashboard. It uses the same design as [cysecprp.github.io](https://cysecprp.github.io/) (Big Shoulders Display and Geist, GSAP scroll animation, a WebGL dither padlock) and has an in-page terminal: try `alerts`, `triage 1`, `ledger` or `attack s3`.
+**[cysecprp.github.io/SecureAgent-SOC](https://cysecprp.github.io/SecureAgent-SOC/)** is the project website: what the system does, how it works, the safeguards, results, team and documents, plus the full analyst dashboard. The design is minimal black and grey (Geist type, GSAP scroll animation) with three.js 3D: the hero shows the five specialist agents orbiting the SOC core, triaging clean alerts while the input shield stops tainted ones, and the dashboard has a live agent core, animated KPI cards, a 3D network map that traces each checked attack path and an audit log that checks its hash chain block by block. An in-page terminal is included: try `alerts`, `triage 1`, `ledger` or `attack s3`.
 
 - **Demo data.** GitHub Pages cannot run the API, so the dashboard starts with a recording: real answers from the SecureAgent-SOC API for ten synthetic sample alerts, made by [`export_demo_data.py`](backend/scripts/export_demo_data.py) in CI.
 - **Live data.** Use the **Run it** form on the home page, or the data-source button (top right of the dashboard): choose **Live backend** and paste the API address, for example a codespace's public port 8000 (`https://<name>-8000.app.github.dev`) or your own server. Add the API key if the backend sets `API_KEYS`; it is kept in memory only, so enter it again after a reload.
@@ -545,21 +545,21 @@ Memory poisoning (SC3) is covered by the backend tests in [`test_memory_guard.py
 
 ## Tech stack
 
-| Part                | Technology              | Role                                                                        | Status                                     |
-| ------------------- | ----------------------- | --------------------------------------------------------------------------- | ------------------------------------------ |
-| SIEM                | **Wazuh**               | Collects security events from hosts and logs                                | Parser and sample alerts                   |
-| IDS                 | **Suricata**            | Watches network traffic for intrusions                                      | Parser and sample alerts                   |
-| Agent orchestration | **LangGraph**           | Runs the swarm of specialised agents                                        | Built                                      |
-| LLM                 | **Qwen2.5:7B (Ollama)** | Powers the agents locally; no cloud API                                     | Built (mock provider in CI and Codespaces) |
-| Backend API         | **FastAPI**             | Ingests and normalises alerts and serves the dashboard                      | Built                                      |
-| Database            | **PostgreSQL**          | Cases and memory, and the XAI evidence trace                                | Built                                      |
-| Cache and queues    | **Redis**               | Deduplication and the ingestion queues                                      | Built                                      |
-| Vector memory       | **Qdrant**              | Similar past alerts and rules for the agents                                | Collections built                          |
-| Policy engine       | **Open Policy Agent**   | Tool allowlists and the taint gate (SC2)                                    | Built                                      |
-| Red-Team Lab        | **Streamlit**           | Fires attacks at the API                                                    | Built                                      |
-| Services            | **Docker Compose**      | Runs PostgreSQL, Redis, Qdrant and OPA                                      | Built                                      |
-| Website, dashboard  | **React + TypeScript**  | Project website and SOC dashboard (Vite, GSAP, WebGL, Tailwind, React Flow) | Built, on GitHub Pages                     |
-| Threat intelligence | **VirusTotal**          | Looks up known-bad files, links and addresses                               | Offline sample data for now                |
+| Part                | Technology              | Role                                                                   | Status                                     |
+| ------------------- | ----------------------- | ---------------------------------------------------------------------- | ------------------------------------------ |
+| SIEM                | **Wazuh**               | Collects security events from hosts and logs                           | Parser and sample alerts                   |
+| IDS                 | **Suricata**            | Watches network traffic for intrusions                                 | Parser and sample alerts                   |
+| Agent orchestration | **LangGraph**           | Runs the swarm of specialised agents                                   | Built                                      |
+| LLM                 | **Qwen2.5:7B (Ollama)** | Powers the agents locally; no cloud API                                | Built (mock provider in CI and Codespaces) |
+| Backend API         | **FastAPI**             | Ingests and normalises alerts and serves the dashboard                 | Built                                      |
+| Database            | **PostgreSQL**          | Cases and memory, and the XAI evidence trace                           | Built                                      |
+| Cache and queues    | **Redis**               | Deduplication and the ingestion queues                                 | Built                                      |
+| Vector memory       | **Qdrant**              | Similar past alerts and rules for the agents                           | Collections built                          |
+| Policy engine       | **Open Policy Agent**   | Tool allowlists and the taint gate (SC2)                               | Built                                      |
+| Red-Team Lab        | **Streamlit**           | Fires attacks at the API                                               | Built                                      |
+| Services            | **Docker Compose**      | Runs PostgreSQL, Redis, Qdrant and OPA                                 | Built                                      |
+| Website, dashboard  | **React + TypeScript**  | Website and SOC dashboard (Vite, GSAP, three.js, Tailwind, React Flow) | Built, on GitHub Pages                     |
+| Threat intelligence | **VirusTotal**          | Looks up known-bad files, links and addresses                          | Offline sample data for now                |
 
 ## Data
 

@@ -1,80 +1,75 @@
-import { blob, guidance, safeguards, team, tree, type Person } from '../site/content';
-import Chip from '../components/ui/Chip';
-import MagnifyText from '../components/ui/MagnifyText';
+import type { ComponentType, SVGProps } from 'react';
+import { Activity, BrainCircuit, FileCode2, KeyRound, Link2, MessagesSquare, ScanLine, Waypoints } from 'lucide-react';
+import { blob, safeguards, stack } from '../site/content';
+import { trackSpotlight } from '../lib/interactions';
 import Reveal from '../components/ui/Reveal';
+import SectionLabel from '../components/ui/SectionLabel';
 import SplitText from '../components/ui/SplitText';
 import styles from './Safeguards.module.css';
 
-const codeHref = (path: string) => (/\.[a-z]+$/.test(path) ? blob(path) : tree(path));
+const ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
+  N1: Waypoints,
+  N2: MessagesSquare,
+  N3: Activity,
+  N4: Link2,
+  N5: FileCode2,
+  SC1: ScanLine,
+  SC2: KeyRound,
+  SC3: BrainCircuit,
+};
 
-function People({ title, people }: { title: string; people: Person[] }) {
-  return (
-    <div>
-      <h4 className={styles.subhead}>{title}</h4>
-      <ul className={styles.entries}>
-        {people.map((person) => (
-          <li key={person.title} className={styles.entry}>
-            <p className={styles.entryPeriod}>
-              {person.href ? (
-                <a href={person.href} target="_blank" rel="noopener noreferrer">
-                  {person.meta} ↗
-                </a>
-              ) : (
-                person.meta
-              )}
-            </p>
-            <p className={styles.entryTitle}>{person.title}</p>
-            <p className={styles.entryOrg}>{person.org}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+const TECH = stack.flatMap((group) => group.items);
 
 export default function Safeguards() {
   return (
-    <div className={styles.experience}>
-      <header className={styles.head}>
-        <SplitText as="h3" text="How every verdict is checked" className={styles.title} />
-        <p className={styles.tag}>N1–N5 · SC1–SC3</p>
-      </header>
+    <section id="safeguards" className={styles.section} aria-labelledby="safeguards-title">
+      <div className="container">
+        <header className={styles.head}>
+          <SectionLabel index="02" label="Safeguards" />
+          <SplitText as="h2" id="safeguards-title" text="Checks the agents cannot skip" className={styles.title} />
+          <p className={styles.lead}>
+            Five verification methods and three security controls wrap every agent. Each one is a module you can read.
+          </p>
+        </header>
 
-      <ol className={styles.list}>
-        {safeguards.map((item) => (
-          <li key={item.id}>
-            <Reveal className={styles.row}>
-              <p className={styles.when}>
-                <span className={styles.number}>#{item.id}</span> · {item.kind}
-              </p>
-              <div className={styles.who}>
-                <h4 className={styles.role}>
-                  <MagnifyText text={item.title} strength={0.3} reach={1.6} />
-                </h4>
-                <p className={styles.company}>{item.where}</p>
-                <a className={styles.meta} href={codeHref(item.code)} target="_blank" rel="noopener noreferrer">
-                  {item.code.replace('backend/src/', 'src/')} ↗
-                </a>
-              </div>
-              <div className={styles.what}>
-                <p>{item.text}</p>
-                <ul className={styles.tags}>
-                  {item.tags.map((tag) => (
-                    <li key={tag}>
-                      <Chip>{tag}</Chip>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
-
-      <div className={styles.lower}>
-        <People title="Team · Group 12" people={team} />
-        <People title="Guidance" people={guidance} />
+        <ul className={styles.grid}>
+          {safeguards.map((item, index) => {
+            const IconComponent = ICONS[item.id] ?? ScanLine;
+            return (
+              <li key={item.id} className={styles.cell}>
+                <Reveal delay={(index % 4) * 0.08} className={styles.reveal}>
+                  <article className={`${styles.card} glow-card`} onPointerMove={trackSpotlight}>
+                    <div className={styles.cardHead}>
+                      <span className={styles.icon} aria-hidden="true">
+                        <IconComponent strokeWidth={1.5} />
+                      </span>
+                      <span className={styles.id}>{item.id}</span>
+                    </div>
+                    <h3 className={styles.cardTitle}>{item.title}</h3>
+                    <p className={styles.cardText}>{item.text}</p>
+                    <div className={styles.cardFoot}>
+                      <span>{item.kind}</span>
+                      <a href={blob(item.code)} target="_blank" rel="noopener noreferrer" className={styles.code}>
+                        Code ↗<span className="sr-only"> for {item.title}</span>
+                      </a>
+                    </div>
+                  </article>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-    </div>
+
+      <div className={styles.ticker} aria-label="Built with">
+        <ul className={styles.tickerTrack}>
+          {[...TECH, ...TECH].map((item, index) => (
+            <li key={`${item}-${index}`} aria-hidden={index >= TECH.length ? 'true' : undefined}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

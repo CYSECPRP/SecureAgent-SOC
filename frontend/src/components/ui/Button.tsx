@@ -2,7 +2,6 @@ import type { MouseEvent, ReactNode } from 'react';
 import { Link } from '../../lib/router';
 import { useMagnetic } from '../../lib/interactions';
 import Icon, { type IconName } from './Icon';
-import ScrambleText from './ScrambleText';
 import SectionLink from './SectionLink';
 import styles from './Button.module.css';
 
@@ -17,6 +16,8 @@ type Props = {
   type?: 'button' | 'submit';
   variant?: 'solid' | 'outline';
   icon?: IconName;
+  /** A light that runs around the button, for the one main action on a screen. */
+  beam?: boolean;
   className?: string;
   disabled?: boolean;
   ariaLabel?: string;
@@ -33,15 +34,16 @@ export default function Button({
   type = 'button',
   variant = 'outline',
   icon,
+  beam = false,
   className,
   disabled,
   ariaLabel,
 }: Props) {
-  const classes = [styles.button, styles[variant], className].filter(Boolean).join(' ');
-  const magnetic = useMagnetic();
+  const classes = [styles.button, styles[variant], beam ? styles.beam : '', className].filter(Boolean).join(' ');
+  const magnetic = useMagnetic(0.2);
   const content = (
     <>
-      <span className={styles.label}>{typeof children === 'string' ? <ScrambleText text={children} /> : children}</span>
+      <span className={styles.label}>{children}</span>
       {icon ? <Icon name={icon} className={styles.icon} /> : null}
     </>
   );

@@ -128,7 +128,7 @@ export function useTilt(maxDegrees = 7) {
   );
 }
 
-/** Pointer-move handler that feeds the cursor position to the global .spotlight glow. */
+/** Pointer-move handler that feeds the cursor position to the global .glow-card highlight. */
 export function trackSpotlight(event: ReactPointerEvent<HTMLElement>) {
   if (event.pointerType === 'touch') return;
   const target = event.currentTarget;

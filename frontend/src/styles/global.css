@@ -1,39 +1,42 @@
-@import '@fontsource-variable/big-shoulders-display';
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
-@import '@fontsource-variable/unbounded';
 @import 'lenis/dist/lenis.css';
 
 :root {
-  --ink: #050505;
-  --stage: #0b0b0b;
+  --ink: #000000;
+  --stage: #0a0a0a;
   --panel: #111111;
-  --paper: #f2f2ee;
-  --paper-80: rgba(242, 242, 238, 0.8);
-  --paper-60: rgba(242, 242, 238, 0.6);
-  --paper-40: rgba(242, 242, 238, 0.4);
-  --line: rgba(242, 242, 238, 0.12);
-  --line-strong: rgba(242, 242, 238, 0.28);
-  --accent: #3dff8f;
-  --accent-rgb: 61, 255, 143;
-  --accent-soft: rgba(var(--accent-rgb), 0.14);
-  --frame: 8px;
-  --gutter: clamp(18px, 2.8vw, 44px);
+  --raised: #171717;
+  --paper: #ededed;
+  --paper-80: rgba(237, 237, 237, 0.8);
+  --paper-60: rgba(237, 237, 237, 0.6);
+  --paper-40: rgba(237, 237, 237, 0.4);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --accent: #ffffff;
+  --accent-rgb: 255, 255, 255;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  /* The only hues on the site: alert severity. */
+  --critical: #e5636a;
+  --critical-rgb: 229, 99, 106;
+  --high: #d6a24a;
+  --high-rgb: 214, 162, 74;
+  --frame: 0px;
+  --gutter: clamp(18px, 4vw, 56px);
   --header-h: 64px;
-  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --max-w: 1200px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
   --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans);
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Consolas, monospace;
-  --font-wordmark: 'Unbounded Variable', 'Arial Black', sans-serif;
+  --font-wordmark: var(--font-sans);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --h1: clamp(52px, 6.4vw, 112px);
-  --h2: clamp(60px, 8.4vw, 140px);
-  --h3: clamp(42px, 4.6vw, 78px);
+  --h1: clamp(44px, 6.6vw, 100px);
+  --h2: clamp(34px, 4.6vw, 64px);
+  --h3: clamp(22px, 2.2vw, 30px);
   color-scheme: dark;
-}
-
-:root[data-mode='redteam'] {
-  --accent: #ff3b4a;
-  --accent-rgb: 255, 59, 74;
 }
 
 *,
@@ -60,7 +63,7 @@ body {
   color: var(--paper);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -114,41 +117,13 @@ ol {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--paper);
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 1px solid var(--accent);
+  outline: 2px solid rgba(255, 255, 255, 0.85);
   outline-offset: 3px;
-}
-
-/* Viewport frame */
-body::before,
-body::after {
-  content: '';
-  position: fixed;
-  pointer-events: none;
-  z-index: 80;
-}
-
-body::before {
-  inset: 0;
-  border: var(--frame) solid var(--ink);
-}
-
-body::after {
-  inset: var(--frame);
-  border: 1px solid var(--line);
-}
-
-/* CRT scanlines */
-.crt {
-  position: fixed;
-  inset: 0;
-  z-index: 75;
-  pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px);
 }
 
 .sr-only {
@@ -163,20 +138,40 @@ body::after {
   border: 0;
 }
 
+.container {
+  width: min(var(--max-w), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
 .mono {
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.5;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .display {
   font-family: var(--font-display);
-  font-weight: 300;
-  line-height: 0.86;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.text-gradient {
+  background: linear-gradient(180deg, #ffffff 25%, rgba(255, 255, 255, 0.42));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint grid that fades out toward the edges. */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
 }
 
 /* Letters swell toward the cursor; lib/magnify.ts drives --m from 0 to 1. */
@@ -188,7 +183,6 @@ body::after {
   scale: calc(1 + var(--m, 0) * var(--magnify, 0.26));
   translate: 0 calc(var(--m, 0) * -0.06em);
   transform-origin: 50% 85%;
-  color: color-mix(in srgb, var(--accent) calc(var(--m, 0) * 100%), currentColor);
 }
 
 /* Scroll reveals (components/ui/Reveal.tsx); an animation, so classes keep their own transitions. */
@@ -196,14 +190,14 @@ body::after {
   [data-reveal] {
     visibility: hidden;
     opacity: 0;
-    translate: 0 var(--reveal-y, 32px);
+    translate: 0 var(--reveal-y, 24px);
   }
 
   [data-reveal='in'] {
     visibility: visible;
     opacity: 1;
     translate: none;
-    animation: reveal-in 1.1s cubic-bezier(0.25, 1, 0.5, 1) both;
+    animation: reveal-in 0.9s cubic-bezier(0.25, 1, 0.5, 1) both;
     animation-delay: var(--reveal-delay, 0s);
   }
 }
@@ -212,46 +206,61 @@ body::after {
   from {
     visibility: hidden;
     opacity: 0;
-    translate: 0 var(--reveal-y, 32px);
+    translate: 0 var(--reveal-y, 24px);
   }
 }
 
-/* Cursor-following glow; trackSpotlight (lib/interactions.ts) feeds --spot-x / --spot-y. */
-.spotlight {
+/*
+ * Card whose border and surface light up around the cursor.
+ * trackSpotlight (lib/interactions.ts) feeds --spot-x / --spot-y.
+ */
+.glow-card {
   position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--stage);
 }
 
-.spotlight::before,
-.spotlight::after {
+.glow-card::before,
+.glow-card::after {
   content: '';
   position: absolute;
-  inset: 0;
   pointer-events: none;
+  border-radius: inherit;
   opacity: 0;
-  transition: opacity 0.5s var(--ease-out);
+  transition: opacity 0.4s var(--ease-out);
 }
 
-/* Painted under the cells, so only the 1px gaps between them light up. */
-.spotlight::before {
+.glow-card::before {
+  inset: -1px;
+  padding: 1px;
   background: radial-gradient(
-    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(var(--accent-rgb), 0.75),
-    transparent 70%
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.45),
+    transparent 45%
   );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
-.spotlight::after {
-  z-index: 2;
+.glow-card::after {
+  inset: 0;
   background: radial-gradient(
-    560px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(var(--accent-rgb), 0.07),
+    520px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.05),
     transparent 45%
   );
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .spotlight:hover::before,
-  .spotlight:hover::after {
+  .glow-card:hover::before,
+  .glow-card:hover::after {
     opacity: 1;
   }
 }
@@ -262,11 +271,12 @@ body::after {
   left: 16px;
   z-index: 200;
   padding: 10px 14px;
-  background: var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   transform: translateY(-300%);
 }
@@ -308,8 +318,6 @@ main {
     color: #000;
   }
 
-  body::before,
-  body::after,
   #root > :not(main) {
     display: none !important;
   }

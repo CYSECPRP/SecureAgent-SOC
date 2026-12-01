@@ -68,16 +68,8 @@ export default function ConnectionDialog({ open, onClose }: { open: boolean; onC
         className={styles.dialog}
         onClick={(event) => event.stopPropagation()}
       >
-        <span className={styles.plus} data-pos="tl" aria-hidden="true">
-          +
-        </span>
-        <span className={styles.plus} data-pos="br" aria-hidden="true">
-          +
-        </span>
         <div className={styles.dialogHead}>
-          <h2 id="connection-title">
-            &gt; data_source<span className={styles.caret}>_</span>
-          </h2>
+          <h2 id="connection-title">Data source</h2>
           <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
             <Icon name="close" />
           </button>

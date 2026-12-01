@@ -4,6 +4,7 @@ import { describeBackend, useConnection } from '../api/connection';
 import type { HealthCheckResponse, LedgerVerification } from '../api/types';
 import { site } from '../site/content';
 import { Link } from '../lib/router';
+import { BrandMark } from '../components/layout/Header';
 import Icon from '../components/ui/Icon';
 import ScrambleText from '../components/ui/ScrambleText';
 import styles from './Console.module.css';
@@ -69,9 +70,9 @@ export default function ConsoleHeader({ onOpenConnection, onReachable, onNeedsKe
   return (
     <header className={styles.header}>
       <Link to="/" className={styles.brand} title="Back to the project site">
-        <span className={styles.mark}>{site.monogram}</span>
+        <BrandMark className={styles.mark} />
         <span className={styles.brandText}>
-          <ScrambleText text={site.brand} highlight="." />
+          <ScrambleText text={site.shortName} />
           <span className={styles.back}>
             <Icon name="arrow-left" /> Project site
           </span>

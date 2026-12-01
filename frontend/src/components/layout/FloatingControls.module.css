@@ -1,14 +1,16 @@
 .top,
 .launcher {
   position: fixed;
-  bottom: calc(var(--frame) + 18px);
+  bottom: 18px;
   z-index: 90;
   border: 1px solid var(--line-strong);
-  background: rgba(5, 5, 5, 0.88);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--paper-80);
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   transition:
     border-color 0.3s var(--ease-out),
     color 0.3s var(--ease-out),
@@ -17,11 +19,11 @@
 }
 
 .top {
-  left: calc(var(--frame) + 18px);
+  left: 18px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
@@ -34,30 +36,30 @@
 }
 
 .launcher {
-  right: calc(var(--frame) + 18px);
+  right: 18px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: 44px;
-  padding: 0 16px 0 6px;
+  height: 42px;
+  padding: 0 16px 0 5px;
 }
 
 .badge {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  background: var(--accent);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--paper);
   color: var(--ink);
   font-weight: 600;
-  letter-spacing: 0;
 }
 
 .top:hover,
 .launcher:hover,
 .launcher[data-open='true'] {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--paper-60);
+  color: var(--paper);
 }
 
 @media (max-width: 640px) {
@@ -67,5 +69,10 @@
 
   .launcher {
     padding: 0 5px;
+  }
+
+  /* On phones the page edge is the text column, so back-to-top would cover the copy. */
+  .top {
+    display: none;
   }
 }

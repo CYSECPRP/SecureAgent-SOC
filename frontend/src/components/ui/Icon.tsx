@@ -23,7 +23,9 @@ export type IconName =
   | 'check'
   | 'lock'
   | 'alert'
-  | 'rocket';
+  | 'rocket'
+  | 'pause'
+  | 'play';
 
 const strokes: Partial<Record<IconName, string>> = {
   'arrow-right': 'M5 12h14M13 6l6 6-6 6',
@@ -48,6 +50,8 @@ const strokes: Partial<Record<IconName, string>> = {
   lock: 'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 15v2',
   alert: 'M12 3l10 18H2zM12 10v5M12 18v.01',
   rocket: 'M14 4c3-1.5 6-1 6-1s.5 3-1 6l-6 6-5-5zM9 10l-4-.5L3 12l4 1M14 15l.5 4L12 21l-1-4M6 18l-2 2',
+  pause: 'M9 6v12M15 6v12',
+  play: 'M8 5l11 7-11 7z',
 };
 
 // Brand marks from Simple Icons (CC0).

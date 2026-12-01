@@ -1,9 +1,0 @@
-.root,
-.word,
-.char {
-  display: inline-block;
-}
-
-.word {
-  white-space: nowrap;
-}

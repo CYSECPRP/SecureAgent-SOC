@@ -53,9 +53,7 @@ export const CritiqueDebate: React.FC<CritiqueDebateProps> = ({ history = [], cr
             <MessageSquareCode className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-white">
-              Self-Checking Review &amp; Critical Debate
-            </h3>
+            <h3 className="text-sm font-semibold text-white">Self-Checking Review &amp; Critical Debate</h3>
             <p className="text-xs text-slate-400">
               Structured deliberation between Investigating Specialist and Independent Reviewer
             </p>
@@ -85,7 +83,9 @@ export const CritiqueDebate: React.FC<CritiqueDebateProps> = ({ history = [], cr
                   ) : (
                     <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
                   )}
-                  <span>{toHumanWords(turn.agent).toUpperCase()} ({turn.role})</span>
+                  <span>
+                    {toHumanWords(turn.agent).toUpperCase()} ({turn.role})
+                  </span>
                 </div>
                 <span className="text-slate-400">Round {turn.round}</span>
               </div>
@@ -97,4 +97,3 @@ export const CritiqueDebate: React.FC<CritiqueDebateProps> = ({ history = [], cr
     </div>
   );
 };
-

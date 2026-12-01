@@ -17,7 +17,7 @@ type Props = {
   /** Reveal when scrolled into view; otherwise reveal immediately. */
   scroll?: boolean;
   delay?: number;
-  /** Letters swell toward the cursor; pass false to turn it off. */
+  /** Letters swell toward the cursor; off unless asked for. */
   magnify?: boolean | MagnifyOptions;
 };
 
@@ -29,7 +29,7 @@ export default function SplitText({
   play = true,
   scroll = true,
   delay = 0,
-  magnify = true,
+  magnify = false,
 }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const lines = typeof text === 'string' ? [text] : text;

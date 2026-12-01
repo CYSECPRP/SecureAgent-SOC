@@ -1,124 +1,167 @@
-import { useRef } from 'react';
-import { dashboardViews, blob, tabPath, type DashboardView } from '../site/content';
-import { pad } from '../lib/format';
-import { gsap, useGSAP } from '../lib/gsap';
-import { useTilt } from '../lib/interactions';
-import { Link } from '../lib/router';
+import { useEffect, useRef, useState } from 'react';
+import { blob, dashboardViews, site, tabPath } from '../site/content';
+import { gsap, MOTION_OK, useGSAP } from '../lib/gsap';
+import { useReducedMotion } from '../lib/media';
 import Button from '../components/ui/Button';
 import Chip from '../components/ui/Chip';
-import Icon from '../components/ui/Icon';
-import MagnifyText from '../components/ui/MagnifyText';
 import SectionLabel from '../components/ui/SectionLabel';
 import SplitText from '../components/ui/SplitText';
 import DashboardCover from '../components/visuals/DashboardCover';
 import styles from './Dashboard.module.css';
 
-function ViewCard({ view, index }: { view: DashboardView; index: number }) {
-  const tilt = useTilt();
-
-  return (
-    <article className={styles.card}>
-      <header className={styles.cardHead}>
-        <span>
-          {pad(index + 1)} / {pad(dashboardViews.length)}
-        </span>
-        <span>{view.type}</span>
-      </header>
-      <Link
-        ref={tilt}
-        to={tabPath(view.tab)}
-        className={styles.coverLink}
-        // The card's "Open view" button is the accessible route; this one is for pointer users.
-        aria-hidden="true"
-        tabIndex={-1}
-        data-cursor-label="Open"
-      >
-        <DashboardCover kind={view.cover} />
-      </Link>
-      <h3 className={styles.cardTitle}>
-        <MagnifyText text={view.title} strength={0.3} reach={1.6} />
-      </h3>
-      <p className={styles.cardText}>{view.summary}</p>
-      <div className={styles.tech}>
-        <h4 className="sr-only">Built on</h4>
-        <ul>
-          {view.chips.map((chip) => (
-            <li key={chip}>
-              <Chip>{chip}</Chip>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className={styles.cardActions}>
-        <Button to={tabPath(view.tab)} variant="solid">
-          Open view
-        </Button>
-        <Button href={blob(view.code)} external icon="arrow-up-right">
-          View code
-        </Button>
-      </div>
-    </article>
-  );
-}
+const CYCLE_MS = 4500;
+const tabId = (index: number) => `dashboard-tab-${dashboardViews[index].tab}`;
 
 export default function Dashboard() {
   const section = useRef<HTMLElement>(null);
-  const viewport = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [held, setHeld] = useState(false);
+  const reduced = useReducedMotion();
+  const view = dashboardViews[active];
+  const cycling = !held && !reduced;
 
+  // Walk through the six views until the visitor points at or focuses the player.
+  useEffect(() => {
+    if (!cycling) return;
+    const id = window.setTimeout(() => setActive((value) => (value + 1) % dashboardViews.length), CYCLE_MS);
+    return () => window.clearTimeout(id);
+  }, [cycling, active]);
+
+  // The window starts tilted back and straightens as it scrolls in.
   useGSAP(
     () => {
-      const sectionElement = section.current;
-      const viewportElement = viewport.current;
-      const trackElement = track.current;
-      if (!sectionElement || !viewportElement || !trackElement) return;
-
-      gsap.matchMedia().add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-        const distance = () => Math.max(0, trackElement.scrollWidth - viewportElement.clientWidth);
-        gsap.to(trackElement, {
-          x: () => -distance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionElement,
-            start: 'top top',
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 0.8,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
+      gsap.matchMedia().add(MOTION_OK, () => {
+        gsap.fromTo(
+          '[data-dashboard-window]',
+          { rotateX: 24, scale: 0.88, opacity: 0.4 },
+          {
+            rotateX: 0,
+            scale: 1,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: '[data-dashboard-stage]', start: 'top 92%', end: 'top 30%', scrub: 0.6 },
           },
-        });
+        );
       });
     },
     { scope: section },
   );
 
-  return (
-    <section id="dashboard" ref={section} className={styles.projects} aria-labelledby="dashboard-title">
-      <div className={styles.intro}>
-        <SectionLabel index="02" label="Dashboard" />
-        <SplitText as="h2" id="dashboard-title" text={['The analyst', 'dashboard']} className={styles.title} />
-        <p className={styles.text}>
-          Six views of the Blue-Team console. Here they replay answers recorded from the real API; connect your own
-          backend to watch it work live.
-        </p>
-        <p className={styles.hint}>
-          Scroll <Icon name="arrow-right" />
-        </p>
-      </div>
+  const select = (index: number, focus = false) => {
+    setActive(index);
+    if (focus) document.getElementById(tabId(index))?.focus();
+  };
 
-      <div ref={viewport} className={styles.viewport}>
-        <div ref={track} className={styles.track}>
-          {dashboardViews.map((view, index) => (
-            <ViewCard key={view.tab} view={view} index={index} />
-          ))}
-          <Link to="/dashboard" className={styles.all}>
-            <span className={styles.allLabel}>All views · {pad(dashboardViews.length)}</span>
-            <span className={styles.allTitle}>
-              <MagnifyText text="Open the dashboard" strength={0.3} />
-            </span>
-            <Icon name="arrow-right" className={styles.allIcon} />
-          </Link>
+  return (
+    <section id="dashboard" ref={section} className={styles.section} aria-labelledby="dashboard-title">
+      <div className="container">
+        <header className={styles.head}>
+          <SectionLabel index="04" label="Dashboard" />
+          <SplitText as="h2" id="dashboard-title" text="The analyst console" className={styles.title} />
+          <p className={styles.lead}>
+            Six views of the Blue-Team dashboard. Here they replay answers recorded from the real API; connect your own
+            backend to watch it work live.
+          </p>
+        </header>
+
+        <div
+          className={styles.player}
+          onPointerEnter={() => setHeld(true)}
+          onPointerLeave={() => setHeld(false)}
+          onFocus={() => setHeld(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeld(false);
+          }}
+        >
+          <div className={styles.tabs} role="tablist" aria-label="Dashboard views">
+            {dashboardViews.map((item, index) => (
+              <button
+                key={item.tab}
+                type="button"
+                role="tab"
+                id={tabId(index)}
+                aria-selected={index === active}
+                aria-controls="dashboard-panel"
+                tabIndex={index === active ? 0 : -1}
+                className={styles.tab}
+                onClick={() => select(index)}
+                onKeyDown={(event) => {
+                  const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+                  if (!step) return;
+                  event.preventDefault();
+                  select((index + step + dashboardViews.length) % dashboardViews.length, true);
+                }}
+              >
+                {item.short}
+                {index === active && cycling ? (
+                  <span key={active} className={styles.progress} aria-hidden="true" />
+                ) : null}
+              </button>
+            ))}
+          </div>
+
+          <div className={styles.stage} data-dashboard-stage="" aria-hidden="true">
+            <div className={styles.window} data-dashboard-window="">
+              <div className={styles.bar}>
+                <span className={styles.dots}>
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className={styles.url}>cysecprp.github.io/SecureAgent-SOC{tabPath(view.tab)}</span>
+                <span className={styles.badge}>Recorded demo</span>
+              </div>
+              <div className={styles.app}>
+                <div className={styles.side}>
+                  <p className={styles.brand}>{site.shortName}</p>
+                  {dashboardViews.map((item, index) => (
+                    <span key={item.tab} className={styles.sideItem} data-active={index === active ? '' : undefined}>
+                      {item.short}
+                    </span>
+                  ))}
+                </div>
+                <div className={styles.screen}>
+                  <div key={view.tab} className={styles.page}>
+                    <div className={styles.pageHead}>
+                      <p className={styles.pageTitle}>{view.title}</p>
+                      <span className={styles.pageType}>{view.type}</span>
+                    </div>
+                    <div className={styles.panel}>
+                      <DashboardCover kind={view.cover} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            key={view.tab}
+            id="dashboard-panel"
+            role="tabpanel"
+            aria-labelledby={tabId(active)}
+            className={styles.details}
+          >
+            <div>
+              <h3 className={styles.viewTitle}>{view.title}</h3>
+              <p className={styles.summary}>{view.summary}</p>
+              <ul className={styles.chips}>
+                {view.chips.map((chip) => (
+                  <li key={chip}>
+                    <Chip>{chip}</Chip>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={styles.actions}>
+              <Button to={tabPath(view.tab)} variant="solid" icon="arrow-up-right">
+                Open {view.short.toLowerCase()}
+              </Button>
+              <Button href={blob(view.code)} external>
+                View code
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
